@@ -234,6 +234,40 @@ def _save(path: str, data: bytes) -> None:
     os.replace(part, path)
 
 
+def _diagnose(room: str, dex: bytes, name: str) -> None:
+    """Print where this TikTok builds the first row of its settings screen.
+
+    The mod's settings-row rule is written against one build's obfuscated names. The
+    class ManagePostsVM keeps its real name, so the calls that mention it show what
+    this build calls the classes around it. Only a dex that holds that name is read.
+    """
+    if b"rvmpcompose/group/top/cell/ManagePostsVM" not in dex:
+        return
+    shown = 0
+    for base, _dirs, files in os.walk(room):
+        for fname in files:
+            if shown >= 12 or not fname.endswith(".smali"):
+                continue
+            try:
+                with open(os.path.join(base, fname), "rb") as handle:
+                    raw = handle.read()
+            except OSError:
+                continue
+            if b"ManagePostsVM;" not in raw:
+                continue
+            lines = raw.decode("utf-8", "replace").split("\n")
+            method = ""
+            for i, line in enumerate(lines):
+                if line.startswith(".method"):
+                    method = line.strip()
+                if "ManagePostsVM;" in line and line.lstrip().startswith("invoke-static"):
+                    around = " || ".join(x.strip() for x in lines[max(0, i - 2):i + 3])
+                    print("SETTINGS ANCHOR %s | %s | %s | %s" % (
+                        name, lines[0].strip(), method, around), flush=True)
+                    shown += 1
+                    break
+
+
 def one(job: dict) -> Tuple[str, Optional[str], Dict[str, int], str]:
     """Patch one dex. Runs in a process of its own.
 
@@ -277,6 +311,10 @@ def one(job: dict) -> Tuple[str, Optional[str], Dict[str, int], str]:
         tree = _pieces(dex, dex_sha, smali, root, scratch)
         room = os.path.join(scratch, "smali")
         _copy(tree, room)
+        try:
+            _diagnose(room, dex, name)
+        except Exception:  # a diagnostic must never be what stops a build
+            pass
         counts, written = _rewrite(room, literals, dex)
         if not counts:
             _save(answer_path, json.dumps({"counts": {}}).encode("utf-8"))

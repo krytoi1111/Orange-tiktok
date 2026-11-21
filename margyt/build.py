@@ -986,8 +986,11 @@ class Build:
         strict = bool(os.environ.get("MARGYT_STRICT_HOOKS"))
         missing=[feature for feature,hits in feature_hits.items() if not hits]
         broken=[feature for feature in missing if strict or feature == dexpatch.SETTINGS_LABEL]
+        # The four offline-comments hooks are independent (each steps aside unless the
+        # person is offline), so hooking only some of them is a warning, not a break.
         if 0 < feature_hits["native offline comments response"] < 4:
-            broken.append("native offline comments response (need all four)")
+            self.detail("WARNING: offline comments hooked in %d of 4 places in this TikTok"
+                        % feature_hits["native offline comments response"])
         if 0 < feature_hits[dexpatch.SETTINGS_LABEL] < 2:
             broken.append(dexpatch.SETTINGS_LABEL + " (need both halves)")
         if 0 < feature_hits["native right-area slots"] < 4:
