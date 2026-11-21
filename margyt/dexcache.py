@@ -289,7 +289,20 @@ def one(job: dict) -> Tuple[str, Optional[str], Dict[str, int], str]:
             said = "rewritten as before, not reassembled"
         else:
             dex_out = os.path.join(scratch, "out.dex")
-            smali.assemble(room, dex_out)
+            try:
+                smali.assemble(room, dex_out)
+            except RuntimeError as problem:
+                # A dex that TikTok already packed to the brim (65,536 methods, fields or
+                # types) has no room for the few references the mod's calls add, and smali
+                # says "value out of range". Orange leaves that one dex as TikTok shipped
+                # it and carries on; the build still checks afterwards that every landing
+                # site the mod needs was found somewhere. MARGYT_STRICT_DEX=1 makes it a
+                # hard failure again, as MargyT has it.
+                if "out of range" not in str(problem) or os.environ.get("MARGYT_STRICT_DEX"):
+                    raise
+                return (name, None, {},
+                        "LEFT AS TIKTOK SHIPPED IT: already at the dex size limit, "
+                        "the mod's calls do not fit")
             with open(dex_out, "rb") as handle:
                 patched = handle.read()
             if dexpatch.dex_format(patched) != dexpatch.dex_format(dex):
