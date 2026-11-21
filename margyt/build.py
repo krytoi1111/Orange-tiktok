@@ -980,27 +980,42 @@ class Build:
             self.detail("Requests the server says to drop: %s" % ("asked about, %d place(s)" % kept_requests
                                                                     if kept_requests else "NOT hooked"))
             return
+        # Orange: a feature whose hooks matched nowhere is left out and listed in the log;
+        # a feature hooked only in part, or the way into the settings, still stops the build.
+        # MARGYT_STRICT_HOOKS=1 brings back MargyT's rule that every hook must match.
+        strict = bool(os.environ.get("MARGYT_STRICT_HOOKS"))
         missing=[feature for feature,hits in feature_hits.items() if not hits]
-        if feature_hits["native offline comments response"] < 4:
-            missing.append("native offline comments response (need all four)")
+        broken=[feature for feature in missing if strict or feature == dexpatch.SETTINGS_LABEL]
+        if 0 < feature_hits["native offline comments response"] < 4:
+            broken.append("native offline comments response (need all four)")
         if 0 < feature_hits[dexpatch.SETTINGS_LABEL] < 2:
-            missing.append(dexpatch.SETTINGS_LABEL + " (need both halves)")
-        if feature_hits["native right-area slots"]<4 and "native right-area slots" not in missing:
-            missing.append("native right-area slots (need all four)")
-        if missing:
-            raise RuntimeError("Required feature hooks did not match: "+", ".join(missing)
+            broken.append(dexpatch.SETTINGS_LABEL + " (need both halves)")
+        if 0 < feature_hits["native right-area slots"] < 4:
+            broken.append("native right-area slots (need all four)")
+        if broken:
+            raise RuntimeError("Required feature hooks did not match: "+", ".join(broken)
                                +". This APK is unsupported; no silent feature omissions.")
+        left_out=[feature for feature in missing if feature not in broken]
+        if left_out:
+            self.detail("WARNING: these hooks matched nothing in this TikTok, so these options "
+                        "will do nothing in Orange: "+", ".join(left_out))
         self.detail("Feature hooks: "+", ".join("%s x%d"%item for item in feature_hits.items()))
         if not like_hooks:
-            raise RuntimeError(
-                "TikTok's feed-like animation entry did not match: this build "
-                "would leave the heart animation unchanged"
-            )
+            if strict:
+                raise RuntimeError(
+                    "TikTok's feed-like animation entry did not match: this build "
+                    "would leave the heart animation unchanged"
+                )
+            self.detail("WARNING: the feed-like animation entry did not match: "
+                        "the heart animation stays TikTok's own")
         if not speed_lock or not edge_speed_lock:
-            raise RuntimeError(
-                "TikTok's feed touch listener did not match: the hold speed the "
-                "mod lets people choose would never be applied"
-            )
+            if strict:
+                raise RuntimeError(
+                    "TikTok's feed touch listener did not match: the hold speed the "
+                    "mod lets people choose would never be applied"
+                )
+            self.detail("WARNING: the feed touch listener did not match: the hold "
+                        "speed choice will do nothing in Orange")
         if not pink:
             self.detail("WARNING: the accent colour is not a constant in this apk any "
                         "more, so the colour picker will have nothing to change")

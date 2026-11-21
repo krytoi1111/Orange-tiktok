@@ -1840,17 +1840,25 @@ def rewrite_speed_touch(root: str) -> Dict[str, int]:
             found_class = True
             start = text.find(SPEED_EDGE_METHOD if edge else SPEED_TOUCH_METHOD)
             if start < 0:
-                raise RuntimeError("TikTok feed touch callback has changed")
+                # Orange: this TikTok moved the callback; leave the hold speed alone
+                # rather than fail the whole build (MARGYT_STRICT_HOOKS=1 restores that).
+                if os.environ.get("MARGYT_STRICT_HOOKS"):
+                    raise RuntimeError("TikTok feed touch callback has changed")
+                continue
             end = text.find(".end method", start)
             if end < 0:
-                raise RuntimeError("TikTok feed touch callback is incomplete")
+                if os.environ.get("MARGYT_STRICT_HOOKS"):
+                    raise RuntimeError("TikTok feed touch callback is incomplete")
+                continue
             method = text[start:end]
             if SPEED_TOUCH_TARGET in method:
                 counts[label] = 1
                 continue
             anchor = "    :cond_9\n" if edge else "    :cond_27\n"
             if method.count(anchor) != 1:
-                raise RuntimeError("TikTok feed touch callback anchor has changed")
+                if os.environ.get("MARGYT_STRICT_HOOKS"):
+                    raise RuntimeError("TikTok feed touch callback anchor has changed")
+                continue
             replacement = method.replace(anchor, anchor + SPEED_TOUCH_HOOK, 1)
             text = text[:start] + replacement + text[end:]
             with open(path, "w", encoding="utf-8") as handle:
