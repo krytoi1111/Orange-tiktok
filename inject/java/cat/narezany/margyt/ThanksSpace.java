@@ -181,8 +181,11 @@ final class ThanksSpace extends View {
             float width = chalk.measureText(people.get(i).name);
             if (width > w - 2 * margin) { size *= (w - 2 * margin) / width; width = w - 2 * margin; }
             nameSize[i] = size;
+            chalk.setTextSize(Math.min(16 * d, size * .5f));
+            String role = people.get(i).role.length() > 40 ? people.get(i).role.substring(0, 38) + "…" : people.get(i).role;
+            width = Math.max(width, Math.min(w - 2 * margin, chalk.measureText(role) + 2 * d));
             float room = Math.max(0, w - 2 * margin - width);
-            float lean = i % 2 == 0 ? .1f + place.nextFloat() * .3f : .55f + place.nextFloat() * .4f;
+            float lean = i % 2 == 0 ? .05f + place.nextFloat() * .3f : .45f + place.nextFloat() * .45f;
             nameX[i] = margin + room * lean;
             nameY[i] = from + step * i + size;
         }
@@ -278,6 +281,11 @@ final class ThanksSpace extends View {
         else canvas.drawText(person.name, x, y, chalk);
         chalk.setTextSize(Math.min(16 * d, nameSize[i] * .5f));
         String role = person.role.length() > 40 ? person.role.substring(0, 38) + "…" : person.role;
+        float fits = getWidth() - 22 * d - x - 2 * d;
+        if (chalk.measureText(role) > fits) {
+            int keep = chalk.breakText(role, true, Math.max(0, fits - chalk.measureText("…")), null);
+            role = role.substring(0, Math.max(0, keep)).trim() + "…";
+        }
         canvas.drawText(role, x + 2 * d, y + 20 * d, chalk);
         canvas.restore();
     }

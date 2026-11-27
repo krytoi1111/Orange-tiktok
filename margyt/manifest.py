@@ -22,6 +22,7 @@ from .axml import (
 
 MAIN_ACTION = "android.intent.action.MAIN"
 LAUNCHER_CATEGORY = "android.intent.category.LAUNCHER"
+DEFAULT_CATEGORY = "android.intent.category.DEFAULT"
 
 
 class ManifestError(Exception):
@@ -267,6 +268,28 @@ def launcher_entry(axml: Axml):
                     return name, target
                 inside = None
     raise ManifestError("this apk has no launcher entry to stand in for")
+
+
+def demote_launcher(axml: Axml, entry: str) -> Optional[int]:
+    from .axml import RES_XML_START_ELEMENT, RES_XML_END_ELEMENT
+
+    inside = None
+    icon = None
+    for node in axml.nodes:
+        if node.kind == RES_XML_START_ELEMENT:
+            tag = axml.pool.get(node.name)
+            if tag in ("activity", "activity-alias") and axml.attr_string(node, "name") == entry:
+                inside = tag
+                found = axml.attr(node, "icon")
+                icon = found.data if found is not None else None
+            elif inside and tag == "category" and axml.attr_string(node, "name") == LAUNCHER_CATEGORY:
+                axml.set_attr_string(node, "name", DEFAULT_CATEGORY)
+        elif node.kind == RES_XML_END_ELEMENT and inside and axml.pool.get(node.name) == inside:
+            inside = None
+    if icon is None:
+        found = axml.attr(application(axml), "icon")
+        icon = found.data if found is not None else None
+    return icon
 
 
 def add_icon_alias(axml: Axml, name: str, target: str, icon: int,

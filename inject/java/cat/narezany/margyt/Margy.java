@@ -20,12 +20,12 @@ public final class Margy {
     public static final String KEY_ENABLED = "region_enabled";
     public static final String KEY_COUNTRY = "region_country";
 
-    public static final String DEFAULT_ISO = "nl";
+    public static final String DEFAULT_ISO = "us";
 
     /** iso, mcc+mnc, carrier, display name */
     public static final String[][] COUNTRIES = {
-            {"nl", "20408",  "KPN",        "Netherlands"},
             {"us", "310410", "AT&T",       "United States"},
+            {"nl", "20408",  "KPN",        "Netherlands"},
             {"gb", "23430",  "EE",         "United Kingdom"},
             {"de", "26201",  "Telekom",    "Germany"},
             {"fr", "20801",  "Orange",     "France"},

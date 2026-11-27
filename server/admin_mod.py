@@ -188,6 +188,8 @@ def act(body):
             if op == "give":
                 db.execute("INSERT OR IGNORE INTO held (uid, badge, given_at) VALUES (?, ?, ?)",
                            (target, badge, int(time.time())))
+                if use.get("granted"):
+                    use["granted"](db, target, badge)
             else:
                 db.execute("DELETE FROM held WHERE uid = ? AND badge = ?", (target, badge))
             db.commit()

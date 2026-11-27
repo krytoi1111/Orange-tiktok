@@ -28,7 +28,7 @@ final class SocialLibrary {
   * then by the name it has in 47.2, and made here when it is under neither.
   */
  static Object emptyContext()throws Exception{
-  for(String name:new String[]{"kotlin.coroutines.EmptyCoroutineContext","X.0D4q"}){
+  for(String name:new String[]{"kotlin.coroutines.EmptyCoroutineContext","X.04Vx"}){
    // a name of TikTok's own may be some other class in another release; Kotlin's is what it says
    try{Object found=Class.forName(name).getField("INSTANCE").get(null);if(found!=null&&(name.startsWith("kotlin.")||"EmptyCoroutineContext".equals(found.toString())))return found;}catch(Throwable ignored){}
   }
@@ -40,11 +40,11 @@ final class SocialLibrary {
    return null;});
  }
  static void load(String uid,Runnable ready)throws Exception{
-  Class<?> api=Class.forName("X.1M7B"),continuation=Class.forName("X.01K8");Object service=api.getField("LIZIZ").get(null);
-  Object scene=Class.forName("X.0Xou").getField("TT_RELATION_PAGE").get(null);int source=((Number)scene.getClass().getMethod("getValue").invoke(scene)).intValue();
+  Class<?> api=Class.forName("X.1WHQ"),continuation=Class.forName("X.02wj");Object service=api.getField("LIZIZ").get(null);
+  Object scene=Class.forName("X.0qWr").getField("TT_RELATION_PAGE").get(null);int source=((Number)scene.getClass().getMethod("getValue").invoke(scene)).intValue();
   Object context=emptyContext();
   Method request=api.getMethod("LIZIZ",int.class,int.class,String.class,String.class,continuation);
-  Object accountService=Class.forName("X.14EI").getMethod("LJFF").invoke(null);
+  Object accountService=Class.forName("X.036Y").getMethod("LJFF").invoke(null);
   if(!uid.equals(NativeRead.string(NativeRead.get(accountService,"getCurUserId"))))return;
   String sec=NativeRead.string(NativeRead.get(accountService,"getCurSecUserId")),page="";Set<String> tokens=new HashSet<>();
   if(sec.length()==0)throw new java.io.IOException("account service not ready");

@@ -35,7 +35,7 @@ public final class Dim {
     public static final int DEFAULT = 35;
 
     private static volatile Boolean on;
-    private static volatile boolean paused;
+    private static volatile boolean paused = true;
     private static volatile int how = -1;
 
     public static boolean isEnabled() {

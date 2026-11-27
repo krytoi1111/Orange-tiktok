@@ -40,12 +40,12 @@ final class ShareFolders {
     private static void ids(Context context) {
         if (nameId != -1) return;
         String pack = context.getPackageName();
-        nameId = context.getResources().getIdentifier("psf", "id", pack);
-        listId = context.getResources().getIdentifier("v2y", "id", pack);
+        nameId = context.getResources().getIdentifier("q34", "id", pack);
+        listId = context.getResources().getIdentifier("vfx", "id", pack);
         actionLabelId = context.getResources().getIdentifier("w51", "id", pack);
         actionIconId = context.getResources().getIdentifier("w4y", "id", pack);
         actionRowId = context.getResources().getIdentifier("a5x", "id", pack);
-        appLabelId = context.getResources().getIdentifier("w5k", "id", pack);
+        appLabelId = context.getResources().getIdentifier("wj7", "id", pack);
     }
 
     /** A name was written: if it is on a person of the share sheet, the sheet gets its chips. */

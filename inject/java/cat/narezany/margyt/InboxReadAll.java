@@ -39,7 +39,7 @@ public final class InboxReadAll {
     public static void addMenu(ViewGroup menu) {
         if (!enabled() || menu == null || Boolean.TRUE.equals(menu.getTag(MENU_TAG))) return;
         try {
-            Class<?> rowType = Class.forName("X.0lnT");
+            Class<?> rowType = Class.forName("X.0Avn");
             View row = (View) rowType.getConstructor(Context.class, AttributeSet.class, int.class)
                     .newInstance(menu.getContext(), null, 6);
             rowType.getMethod("setTitle", CharSequence.class).invoke(row, Local.of("Прочитать всё"));
@@ -102,18 +102,18 @@ public final class InboxReadAll {
     /** The social IM service used by TikTok's inbox, with its default conversation filter. */
     private static boolean readMessages(String account) throws Exception {
         checkAccount(account);
-        Class<?> sceneType = Class.forName("X.0Rub");
+        Class<?> sceneType = Class.forName("X.0BPN");
         Object scene = sceneType.getField("TIKTOK_SOCIAL_IM").get(null);
-        Object im = Class.forName("X.06WS").getMethod("LIZ", sceneType).invoke(null, scene);
+        Object im = Class.forName("X.0CQk").getMethod("LIZ", sceneType).invoke(null, scene);
         if (im == null) throw new IllegalStateException("IM SDK unavailable");
 
-        Class<?> queryType = Class.forName("X.06kl");
-        Class<?> sortType = Class.forName("X.0RxE");
-        Object filter = Class.forName("X.0Rr5").getConstructor().newInstance();
-        Object query = queryType.getConstructor(List.class, sortType, int.class, Class.forName("X.06Yr"),
+        Class<?> queryType = Class.forName("X.0X74");
+        Class<?> sortType = Class.forName("X.1Ffs");
+        Object filter = Class.forName("X.0XeN").getConstructor().newInstance();
+        Object query = queryType.getConstructor(List.class, sortType, int.class, Class.forName("X.0X6U"),
                 boolean.class, String.class).newInstance(Collections.singletonList(filter),
                         sortType.getField("SORT_ORDER_DESC").get(null), -1, null, true, "margyt_read_all");
-        Object result = im.getClass().getMethod("LJIIJ", queryType).invoke(im, query);
+        Object result = im.getClass().getMethod("LIZIZ", queryType).invoke(im, query);
         Object page = NativeRead.field(result, "LIZ");
         Object conversations = NativeRead.field(page, "LIZIZ");
         if (NativeRead.field(result, "LIZIZ") != null || !(conversations instanceof List)) {
@@ -128,7 +128,7 @@ public final class InboxReadAll {
 
         FutureTask<Void> mark = new FutureTask<>(() -> {
             checkAccount(account);
-            im.getClass().getMethod("LJIJI", List.class, Class.forName("X.0Tf0")).invoke(im, unread, null);
+            im.getClass().getMethod("LJIJJ", List.class, Class.forName("X.0XFI")).invoke(im, unread, null);
             return null;
         });
         MAIN.post(mark);
@@ -163,21 +163,21 @@ public final class InboxReadAll {
     /** TikTok's inbox entrance request with its own mark-read option. */
     private static void readNotices(String account) throws Exception {
         checkAccount(account);
-        Class<?> experiments = Class.forName("X.0mFh");
-        boolean full = Boolean.TRUE.equals(Class.forName("X.09BV").getMethod("LIZ").invoke(null));
+        Class<?> experiments = Class.forName("X.0MON");
+        boolean full = Boolean.TRUE.equals(Class.forName("X.0MOI").getMethod("LIZ").invoke(null));
         String parameters = (String) (full ? experiments.getMethod("LIZLLL").invoke(null)
                 : experiments.getMethod("LIZJ").invoke(experiments.getField("LL").get(null)));
-        String transformed = (String) Class.forName("X.0mG6").getMethod("LIZ", String.class).invoke(null, parameters);
+        String transformed = (String) Class.forName("X.0MQE").getMethod("LIZ", String.class).invoke(null, parameters);
         Object groups = Class.forName("com.ss.android.ugc.aweme.inbox.widget.multi.MultiViewModel")
                 .getField("LLLLLLZZ").get(null);
-        String additionalGroups = (String) Class.forName("X.01SE").getMethod("getValue").invoke(groups);
-        String business = (String) Class.forName("X.05C0").getMethod("LIZ").invoke(null);
+        String additionalGroups = (String) Class.forName("X.02ok").getMethod("getValue").invoke(groups);
+        String business = (String) Class.forName("X.0MQQ").getMethod("LIZ").invoke(null);
         Class<?> apiType = Class.forName("com.ss.android.ugc.aweme.inbox.api.MultiApiManager$API");
         Object api = Class.forName("com.ss.android.ugc.aweme.inbox.api.MultiApiManager").getMethod("LIZ").invoke(null);
         Object request = apiType.getMethod("LIZIZ", String.class, String.class, int.class, Boolean.class,
                 Boolean.class, Boolean.class, String.class).invoke(api, transformed, additionalGroups,
                         1, Boolean.TRUE, Boolean.FALSE, Boolean.FALSE, business);
-        Class<?> stream = Class.forName("X.19ZK");
+        Class<?> stream = Class.forName("X.03My");
         Object timed = stream.getMethod("LJLJJI", long.class, TimeUnit.class).invoke(request, 25L, TimeUnit.SECONDS);
         checkAccount(account);
         Object response = stream.getMethod("LIZLLL").invoke(timed);

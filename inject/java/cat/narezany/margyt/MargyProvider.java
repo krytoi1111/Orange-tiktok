@@ -50,6 +50,7 @@ public final class MargyProvider extends ContentProvider {
         }
         try {
             Launcher.settle(context);
+            Launcher.repair(context);
         } catch (Throwable error) {
             Diary.note("icons: " + error);
         }

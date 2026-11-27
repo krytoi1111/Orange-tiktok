@@ -17,20 +17,20 @@ final class ImEventGate {
  ImEventGate(Mode m,Hit h,GhostMode.Notice n){mode=m;hit=h;log=n;}
  void install()throws Exception{
   if(patch!=null){status="HTTP и WebSocket подключены";return;}
-  Class<?> enums=GhostReflect.type("X.0S5V");
+  Class<?> enums=GhostReflect.type("X.0DcH");
   for(String name:new String[]{"MARK_CONVERSATION_READ","MARK_CONVERSATION_READ_V3","BATCH_MARK_CONVERSATION_READ","MARK_STRANGER_CONVERSATION_READ","MARK_ALL_STRANGER_CONVERSATIONS_READ","MARK_MULTI_STRANGER_CONVERSATIONS_READ"})commands.put(((Number)GhostReflect.call(GhostReflect.field(enums,name).get(null),"getValue")).intValue(),"read");
   commands.put(((Number)GhostReflect.call(GhostReflect.field(enums,"SEND_INPUT_STATUS").get(null),"getValue")).intValue(),"typing");
-  requestType=GhostReflect.type("com.bytedance.im.core.proto.Request");cmd=GhostReflect.field(requestType,"cmd");seq=GhostReflect.field(requestType,"sequence_id");body=GhostReflect.field(GhostReflect.type("X.0S7w"),"LIZLLL");callbackType=GhostReflect.type("X.0S6U");
-  Object cache=GhostReflect.stat("X.0SLs","LIZIZ");Object original=GhostReflect.call(cache,"getValue");
+  requestType=GhostReflect.type("com.bytedance.im.core.proto.Request");cmd=GhostReflect.field(requestType,"cmd");seq=GhostReflect.field(requestType,"sequence_id");body=GhostReflect.field(GhostReflect.type("X.0Bgb"),"LIZLLL");callbackType=GhostReflect.type("X.0DwW");
+  Object cache=GhostReflect.stat("X.0BUg","LIZIZ");Object original=GhostReflect.call(cache,"getValue");
   Class<?> face=GhostReflect.type("com.bytedance.ies.im.core.api.proxy.IIMCoreDependProxyService");
   Object http=face.getMethod("LIZIZ").invoke(original),ws=face.getMethod("LIZJ").invoke(original);
-  Object httpGate=outbound(GhostReflect.type("X.0S7u"),http,(m,a)->{
-   if((m.getName().equals("LJ")||m.getName().equals("LIZLLL"))&&a!=null&&a.length==2){
+  Object httpGate=outbound(GhostReflect.type("X.0BRO"),http,(m,a)->{
+   if((m.getName().equals("LJ")||m.getName().equals("LJI"))&&a!=null&&a.length==2){
     Object request=body.get(a[0]);if(requestType.isInstance(request)){Number command=(Number)cmd.get(request);if(command!=null&&commands.containsKey(command.intValue())){Number sequence=(Number)seq.get(request);return blocked(command.intValue(),sequence==null?0:sequence.longValue());}}
    }return null;
   },(m,a,channel)->{
    try{
-    Object callback=GhostReflect.get(a[1],"l0");
+    Object callback=GhostReflect.get(a[1],"LIZ");
     if(!callbackType.isInstance(callback))throw new IllegalStateException("unexpected HTTP callback");
     callbackType.getMethod("LIZ",Exception.class,String.class,int.class).invoke(callback,new
  CancellationException("MargyT: "+channel+" not sent"),"cancelled locally by MargyT",-1000);
@@ -39,13 +39,13 @@ final class ImEventGate {
   },channel->{observed[channel.equals("read")?0:1].incrementAndGet();hit.accept(channel);});
   Class<?> wsType=GhostReflect.type("com.bytedance.ies.im.core.api.depend.IWsDepend");
   Object wsGate=outbound(wsType,ws,(m,a)->{
-   if(m.getName().equals("LIZIZ")&&a!=null&&a.length==1){
+   if(m.getName().equals("LIZ")&&a!=null&&a.length==1){
     Object message=a[0];int service=((Number)GhostReflect.get(message,"service")).intValue(),method=((Number)GhostReflect.get(message,"method")).intValue();
     if(service==5&&method==1)return blocked(commandHeader(GhostReflect.get(message,"msgHeaders")),((Number)GhostReflect.get(message,"seqId")).longValue());
    }return null;
   },(m,a,ch)->{},channel->{observed[channel.equals("read")?2:3].incrementAndGet();hit.accept(channel);});
   Object adapter=GhostMode.proxy(face,original,(m,a)->m.getName().equals("LIZIZ")||m.getName().equals("LIZJ"),m->m.getName().equals("LIZIZ")?httpGate:wsGate);
-  synchronized(cache){patch=new GhostReflect.Patch(cache,GhostReflect.field(cache.getClass(),"LLJJIII"),adapter);}status="HTTP и WebSocket подключены";
+  synchronized(cache){patch=new GhostReflect.Patch(cache,GhostReflect.field(cache.getClass(),"LLJJIJI"),adapter);}status="HTTP и WebSocket подключены";
  }
  interface Decision{String channel(Method method,Object[] args)throws Exception;}
  interface Cancel{void run(Method method,Object[] args,String channel)throws Exception;}

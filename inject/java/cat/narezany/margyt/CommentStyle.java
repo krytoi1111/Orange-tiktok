@@ -14,13 +14,21 @@ final class CommentStyle {
     static final String KEY="design_comments";
     private static final int WATCH=0x4d674c39;
     // Verified from the 47.2.41 comments window, not labels or coordinates on a screenshot.
-    private static final int WINDOW=0x7f0a1911,HEADER_TITLE=0x7f0a78fe,PANEL=0x7f0a2e60;
-    private static final int ROW=0x7f0a1b88,NAME=0x7f0a87e8,INPUT=0x7f0a45e2;
+    private static final int WINDOW=0x7f0a1965,HEADER_TITLE=0x7f0a7ab4,PANEL=0x7f0a2ee4;
+    private static final int ROW=0x7f0a1be1,NAME=0x7f0a8a72,INPUT=0x7f0a464a;
     private static final WeakHashMap<View,Observer> WINDOWS=new WeakHashMap<>();
     private CommentStyle(){}
     static boolean enabled(){Context context=Margy.context();return context==null || context.getSharedPreferences(Margy.PREFS,0).getBoolean(KEY,true);}
     static void set(boolean value){Context context=Margy.context();if(context!=null)context.getSharedPreferences(Margy.PREFS,0).edit().putBoolean(KEY,value).apply();refresh();}
     static void refresh(){for(Observer observer:new ArrayList<>(WINDOWS.values()))observer.schedule();}
+    private static long checkedAt;private static boolean anyShown;
+    static boolean anyOpen(){
+        long now=android.os.SystemClock.uptimeMillis();if(now-checkedAt<48L)return anyShown;checkedAt=now;
+        boolean found=false;for(View root:new ArrayList<>(WINDOWS.keySet()))if(root!=null && open(root)){found=true;break;}
+        if(found!=anyShown){anyShown=found;for(View root:new ArrayList<>(WINDOWS.keySet()))if(root!=null)root.post(()->repaint(root));}
+        return found;
+    }
+    private static void repaint(View view){view.invalidate();if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)repaint(group.getChildAt(i));}}
     static boolean open(View root){
         Observer observer=WINDOWS.get(root);View sheet=observer==null?null:observer.sheet.get();
         if(sheet==null || !sheet.isAttachedToWindow() || !sheet.isShown())return false;
@@ -102,11 +110,11 @@ final class CommentStyle {
                 else if(!reply && view.getBackground() instanceof ThreadLine)background(view,null);
             }
             if(id==INPUT && !(view.getBackground() instanceof Surface))background(view,new Surface(view,false,this));
-            if(id==0x7f0a943c || id==0x7f0a180d){
+            if(id==0x7f0a96e1 || id==0x7f0a185c){
                 View target=view.getParent() instanceof View?(View)view.getParent():null;
                 if(target!=null && !(target.getBackground() instanceof Surface))background(target,new Surface(target,false,this));
             }
-            if(Design.fluent() && (id==0x7f0a88b2 || id==0x7f0a09f8) && !(view.getBackground() instanceof Surface))background(view,new Surface(view,false,this));
+            if(Design.fluent() && ((id==0x7f0a8b3e && view.getParent() instanceof View && ((View)view.getParent()).getId()==0x7f0a8d9e) || id==0x7f0a0a4e) && !(view.getBackground() instanceof Surface))background(view,new Surface(view,false,this));
             // Native theme hooks exclusively own text colours, including reply-expansion links.
             if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)dress(group.getChildAt(i),panel,depth+1,budget);}
         }
@@ -137,7 +145,9 @@ final class CommentStyle {
             // The footer is square against the display edge; a single sheet owns the material.
             // The sheet itself is solid in every design: as glass or acrylic the words of the
             // comments sat on a see-through surface and could hardly be read.
-            if(sheet || !Design.draw(canvas,this,view,rect,radius,sheet?0:radius,colour,view.isPressed()?1:0)){
+            int own=view.getId();
+            boolean listed=own!=INPUT && own!=0x7f0a8b3e && own!=0x7f0a0a4e;
+            if(sheet || listed || !Design.draw(canvas,this,view,rect,radius,sheet?0:radius,colour,view.isPressed()?1:0)){
                 paint.setColor(colour);float[] corners={radius,radius,radius,radius,sheet?0:radius,sheet?0:radius,sheet?0:radius,sheet?0:radius};
                 Path path=new Path();path.addRoundRect(rect,corners,Path.Direction.CW);canvas.drawPath(path,paint);
             }

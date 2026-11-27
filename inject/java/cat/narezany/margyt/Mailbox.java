@@ -38,6 +38,7 @@ final class Mailbox {
     static final class Letter {
         final String id, title, body, from;
         final long sent;
+        String action = "";
         Letter(String id, String title, String body, String from, long sent) {
             this.id = id; this.title = title; this.body = body; this.from = from; this.sent = sent;
         }
@@ -56,8 +57,10 @@ final class Mailbox {
             for (int i = 0; i < kept.length(); i++) {
                 JSONObject one = kept.optJSONObject(i);
                 if (one == null) continue;
-                out.add(new Letter(String.valueOf(one.optLong("id")), one.optString("title"), one.optString("body"),
-                        one.optString("from"), one.optLong("sent") * 1000L));
+                Letter letter = new Letter(String.valueOf(one.optLong("id")), one.optString("title"), one.optString("body"),
+                        one.optString("from"), one.optLong("sent") * 1000L);
+                letter.action = one.optString("action", "");
+                out.add(letter);
             }
         } catch (Throwable error) {
             Diary.note("mail: " + error);
@@ -216,6 +219,11 @@ final class Mailbox {
     static void letter(Activity a, Letter one) {
         if (Party.opened(a, one.id)) return;
         markRead(one.id);
+        if ("supporter_chat".equals(one.action)) {
+            Paper.show(a, date(one.sent), one.title, one.body, one.from, Text.CLOSE,
+                    Local.of("Вступить в чат"), () -> GiftCode.supporterChat(a));
+            return;
+        }
         Paper.show(a, date(one.sent), one.title, one.body, one.from, Text.CLOSE, null, null);
     }
 

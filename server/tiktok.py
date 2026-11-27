@@ -210,3 +210,26 @@ def profile(name, patience=20):
             if who:
                 return who
     return None
+
+
+def comment(aweme, cid, patience=15):
+    if not (aweme or "").isdigit() or not (cid or "").isdigit():
+        return None
+    url = ("https://www.tiktok.com/api/comment/list/?aid=1988&count=5&cursor=0&aweme_id=%s&insert_ids=%s"
+           % (aweme, cid))
+    for attempt in (0, 1):
+        if attempt:
+            time.sleep(1.5)
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": BROWSER, "Accept-Language": "en"})
+            with urllib.request.urlopen(request, timeout=patience) as answer:
+                data = json.loads(answer.read(2000000).decode("utf-8", "replace"))
+        except Exception:
+            continue
+        for one in data.get("comments") or []:
+            if str(one.get("cid")) == cid:
+                user = one.get("user") or {}
+                return {"uid": str(user.get("uid") or ""), "text": one.get("text") or "",
+                        "username": user.get("unique_id") or ""}
+        return None
+    return None

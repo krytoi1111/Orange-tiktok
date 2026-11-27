@@ -30,7 +30,7 @@ public final class MemoryGuard implements ComponentCallbacks2 {
     static final String KEY_NO_GC_BLOCKER = "tiktok_gc_blocker_off";
 
     /**
-     * File.exists() as TikTok's GC blocker (X.05DQ) asks it, for "/data/local/tmp/disable-gcblocker", TikTok's own
+     * File.exists() as TikTok's GC blocker (X.031Y) asks it, for "/data/local/tmp/disable-gcblocker", TikTok's own
      * off switch. Answered yes on custom firmware (LineageOS and what is built on it), where the blocker's guesses
      * about ART are wrong and end in OutOfMemoryError, and when the setting asks for it; any other file as it is.
      */

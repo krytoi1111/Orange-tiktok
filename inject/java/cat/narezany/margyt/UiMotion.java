@@ -39,7 +39,7 @@ final class UiMotion {
 
     static boolean on(String key) {
         SharedPreferences p = prefs();
-        return p != null && p.getBoolean(key, true);
+        return p != null && p.getBoolean(key, !DevicePerformance.light());
     }
 
     static void set(String key, boolean value) {

@@ -155,8 +155,8 @@ final class Ambient {
      */
     private static void photoStep(Activity activity, View root) {
         if (pagerId == 0) {
-            pagerId = root.getResources().getIdentifier("r9x", "id", root.getContext().getPackageName());
-            pageFrameId = root.getResources().getIdentifier("r9l", "id", root.getContext().getPackageName());
+            pagerId = root.getResources().getIdentifier("rkc", "id", root.getContext().getPackageName());
+            pageFrameId = root.getResources().getIdentifier("rk1", "id", root.getContext().getPackageName());
         }
         ViewGroup frame = null;
         View pager = pagerId == 0 ? null : largestShown(root, pagerId);

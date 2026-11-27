@@ -516,7 +516,7 @@ public final class AppLock {
      */
     static void still(boolean on) {
         try {
-            Class<?> type = Class.forName("X.0qWW");
+            Class<?> type = Class.forName("X.04B5");
             // its own getter (LJIIL), which makes it when nothing has yet: its static field is empty that early
             Object manager = type.getMethod("LJIIL").invoke(null);
             if (manager == null) { Diary.note("lock still: no player"); return; }

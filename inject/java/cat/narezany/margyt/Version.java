@@ -17,10 +17,10 @@ final class Version {
 
     private Version() {}
 
-    static final String MOD = "2.4.0";
+    static final String MOD = "2.4.1";
     /** What the update is called, from VERSION-NAME; empty when it has no name. */
-    static final String NAME = "Birthday Bash";
-    static final String TIKTOK = "47.2.41";
+    static final String NAME = "Fluent Update";
+    static final String TIKTOK = "47.9.3";
     static final boolean TEST = false;
     /** A profiling build (MARGYT_PROFILE=1): the mod's probes write to the log. */
     static final boolean PROFILE = false;

@@ -45,7 +45,7 @@ final class CommentLinks {
     /** A comment row was given its comment. */
     static void bind(Object cell) {
         // 47.2.41: the comment's text on BaseCommentCell
-        Object body = NativeRead.field(cell, "LLLF");
+        Object body = NativeRead.field(cell, "LLLFF");
         if (!(body instanceof TextView)) return;
         final TextView view = (TextView) body;
         if (view.getTag(WATCHED) == null) {

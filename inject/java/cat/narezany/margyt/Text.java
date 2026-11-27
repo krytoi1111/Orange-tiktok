@@ -557,7 +557,7 @@ final class Text {
     static final String ICON_CONTEST = pick(
             "Участвовать в конкурсе", "Взяти участь у конкурсі", "Enter the contest");
 
-    static final String ICON_DEFAULT = pick("Вайс-Сити (GTA VI)", "Вайс-Сіті (GTA VI)", "Vice City (GTA VI)");
+    static final String ICON_DEFAULT = pick("Обычный MargyT", "Звичайний MargyT", "Classic MargyT");
 
     // -------------------------------------------------------- the donation
 
@@ -1207,6 +1207,11 @@ final class Text {
             "Написав більшу частину того, що в моді є",
             "Wrote most of what is in the mod");
 
+    static final String PROVE_COMMENT_GOING = pick(
+            "Оставляю комментарий с кодом и жду сервер. Несколько секунд, потом он удалится.",
+            "Залишаю коментар з кодом і чекаю сервер. Кілька секунд, потім він видалиться.",
+            "Leaving a comment with the code and waiting for the server. A few seconds, then it is deleted.");
+
     static final String PROVE_AUTO_GOING = pick(
             "Ставлю код в описание и жду сервер. Около минуты.",
             "Ставлю код в опис і чекаю сервер. Близько хвилини.",
@@ -1513,26 +1518,35 @@ final class Text {
     static final String TUTORIAL_SKIP = pick("Пропустить", "Пропустити", "Skip");
     static final String[] TUTORIAL_TITLES = {
             pick("Добро пожаловать в MargyT", "Ласкаво просимо в MargyT", "Welcome to MargyT"),
-            pick("Своя палитра", "Своя палітра", "Your own palette"),
-            pick("Защита экрана", "Захист екрана", "Screen protection"),
+            pick("Свой стиль", "Свій стиль", "Your own style"),
+            pick("Зажми «Поделиться»", "Затисни «Поділитися»", "Hold Share"),
+            pick("Приватность", "Приватність", "Privacy"),
+            pick("Серии и чаты", "Серії та чати", "Streaks and chats"),
             pick("Значки и градиент", "Значки й градієнт", "Badges and a gradient"),
             pick("Всё под рукой", "Все під рукою", "Everything at hand")};
     static final String[] TUTORIAL_WORDS = {
-            pick("Все функции мода собраны в одном месте: профиль → меню → настройки TikTok → MargyT.",
-                    "Усі функції мода зібрано в одному місці: профіль → меню → налаштування TikTok → MargyT.",
-                    "Every feature of the mod lives in one place: profile → menu → TikTok settings → MargyT."),
-            pick("Откройте «Внешний вид» → «Акцент». Круг — доступный цвет, квадрат — выбранный.",
-                    "Відкрийте «Зовнішній вигляд» → «Акцент». Коло — доступний колір, квадрат — вибраний.",
-                    "Open Appearance → Accent. A circle is an available colour, a square is the chosen one."),
-            pick("Кнопка с глазом в ленте делает кнопки прозрачными. Закрытый глаз — защита включена. Видео и фото не меняются, а сердце двойного тапа остаётся ярким.",
-                    "Кнопка з оком у стрічці робить кнопки прозорими. Заплющене око — захист увімкнено. Відео та фото не змінюються, а серце подвійного дотику лишається яскравим.",
-                    "The eye button in the feed makes the buttons transparent. A closed eye means protection is on. Videos and photos stay as they are, and the double-tap heart stays bright."),
-            pick("В разделе «Профиль» лежат значки и градиент на ник. Чтобы менять их, аккаунт подтверждается один раз: код на минуту ставится в описание профиля.",
-                    "У розділі «Профіль» лежать значки й градієнт на нік. Щоб змінювати їх, акаунт підтверджується один раз: код на хвилину ставиться в опис профілю.",
-                    "Badges and the gradient on your name live under Profile. Changing them takes proving the account once: a code sits in your bio for a minute."),
-            pick("Прозрачность меняется сразу. Если другой настройке нужен перезапуск, снизу появится кнопка. Отчёты о сбоях включаются в «Диагностике». Это обучение можно открыть снова в MargyT.",
-                    "Прозорість змінюється одразу. Якщо іншому налаштуванню потрібен перезапуск, знизу з’явиться кнопка. Звіти про збої вмикаються в «Діагностиці». Це навчання можна відкрити знову в MargyT.",
-                    "Transparency changes at once. When another setting needs a restart, a button appears at the bottom. Crash reports are switched in Diagnostics. You can reopen this tour in MargyT.")};
+            pick("Все функции мода собраны в одном месте: профиль → меню → настройки TikTok → MargyT. Разделы открываются с главной страницы, а поиск сверху находит любую настройку.",
+                    "Усі функції мода зібрано в одному місці: профіль → меню → налаштування TikTok → MargyT. Розділи відкриваються з головної сторінки, а пошук угорі знаходить будь-яке налаштування.",
+                    "Every feature of the mod lives in one place: profile → menu → TikTok settings → MargyT. Sections open from the main page, and the search at the top finds any setting."),
+            pick("В «Оформлении» выбирается стиль: Material 3, Liquid Glass или Fluent, а ещё акцент, тема и шрифт. Экраны TikTok переделываются под Material 3 там же.",
+                    "В «Оформленні» обирається стиль: Material 3, Liquid Glass або Fluent, а ще акцент, тема й шрифт. Екрани TikTok переробляються під Material 3 там само.",
+                    "Appearance is where you pick the style: Material 3, Liquid Glass or Fluent, plus the accent, theme and font. TikTok's own screens get Material 3 there too."),
+            pick("Долгое нажатие на «Поделиться» под видео открывает доп. опции: скачать видео, звук или кадр, скорость воспроизведения и скрыть автора.",
+                    "Довге натискання на «Поділитися» під відео відкриває дод. опції: завантажити відео, звук або кадр, швидкість відтворення і приховати автора.",
+                    "A long press on Share under a video opens more options: download the video, sound or a frame, playback speed and hiding the author."),
+            pick("Режим призрака прячет, что ты в сети, читаешь, печатаешь и смотришь истории. Там же ссылки без слежки, а TikTok и переписки можно закрыть паролем.",
+                    "Режим привида ховає, що ти в мережі, читаєш, друкуєш і дивишся історії. Там само посилання без стеження, а TikTok і листування можна закрити паролем.",
+                    "Ghost mode hides that you're online, reading, typing and watching stories. Next to it are links without tracking, and TikTok and chats can be locked."),
+            pick("Серии можно продлевать сами: мод отправит стикер, пока огонёк не погас. Во входящих чаты раскладываются по папкам, а лишнее убирается.",
+                    "Серії можна продовжувати самостійно: мод надішле стікер, поки вогник не згас. У вхідних чати розкладаються по папках, а зайве прибирається.",
+                    "Streaks can extend themselves: the mod sends a sticker before the flame goes out. The inbox sorts chats into folders and hides the clutter."),
+            pick("В разделе «Профиль» лежат значки, рамки и градиент на ник. Чтобы менять их, аккаунт подтверждается один раз: код на минуту ставится в описание профиля.",
+                    "У розділі «Профіль» лежать значки, рамки й градієнт на нік. Щоб змінювати їх, акаунт підтверджується один раз: код на хвилину ставиться в опис профілю.",
+                    "Badges, frames and the gradient on your name live under Profile. Changing them takes proving the account once: a code sits in your bio for a minute."),
+            pick("Зажми «Главную» внизу, и откроются быстрые настройки: укачивание, производительность, призрак и спонсор-блок. Если телефон тормозит, включи режим производительности. Если настройке нужен перезапуск, снизу появится кнопка. Обучение открывается снова на главной MargyT.",
+                    "Затисни «Головну» внизу, і відкриються швидкі налаштування: заколисування, продуктивність, привид і спонсор-блок. Якщо телефон гальмує, увімкни режим продуктивності. Якщо налаштуванню потрібен перезапуск, знизу з’явиться кнопка. Навчання відкривається знову на головній MargyT.",
+                    "Hold Home at the bottom for quick settings: motion sickness, performance, ghost and sponsor block. If the phone stutters, turn on performance mode. When a setting needs a restart, a button appears at the bottom. The tour reopens from the MargyT main page.")};
+    static final String[] TUTORIAL_PAGES = {null, "style", "downloads", "ghost", "streaks", "badges", null};
 
     /** 0 for Russian, 1 for Ukrainian, 2 for everything else: for {@link Local}. */
     static int language3() {

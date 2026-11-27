@@ -243,7 +243,7 @@ public final class Comments {
         CommentLinks.bind(cell);
         try{View root=(View)cell.getClass().getField("itemView").get(cell);if(root==null)return;mark(root);if(!isCopyEnabled())return;
             String body=CommentText.from(cell);if(TextUtils.isEmpty(body))return;
-            View.OnLongClickListener listener=v->{if(openNativeActions(cell))return true;nativeMenu.set(Boolean.TRUE);try{cell.getClass().getMethod("k8").invoke(cell);return true;}catch(Throwable ignored){return false;}finally{nativeMenu.remove();}};root.setOnLongClickListener(listener);
+            View.OnLongClickListener listener=v->{if(openNativeActions(cell))return true;nativeMenu.set(Boolean.TRUE);try{cell.getClass().getMethod("V7",Float.class).invoke(cell,(Object)null);return true;}catch(Throwable ignored){return false;}finally{nativeMenu.remove();}};root.setOnLongClickListener(listener);
             bindBody(root,body,listener,0,new int[]{128});
         }catch(Throwable error){Diary.note("comment body actions: "+error);}
     }
@@ -261,7 +261,7 @@ public final class Comments {
     public static List nativeItems(Object fragment,List items) {
         if(!isCopyEnabled() || items==null)return items;
         try {
-            Object comment=NativeRead.field(fragment,"LLJJL");
+            Object comment=NativeRead.field(fragment,"LLJJLIIIJLLLLLLLZ");
             String body=NativeRead.string(NativeRead.get(comment,"getText"));
             if(TextUtils.isEmpty(body))return items;
             Context context=(Context)NativeRead.get(fragment,"getContext");
@@ -276,7 +276,7 @@ public final class Comments {
                     after=i+1;Object art=NativeRead.field(item,"LIZJ");if(art instanceof Integer)icon=(Integer)art;
                 }
             }
-            Class<?> type=Class.forName("X.0oi8");
+            Class<?> type=Class.forName("X.17d6");
             Object action=type.getConstructor().newInstance();
             type.getField("LIZIZ").set(action,"margyt_select_comment");
             type.getField("LIZLLL").set(action,Text.COMMENT_SELECT_COPY);

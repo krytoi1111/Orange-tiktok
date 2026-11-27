@@ -724,6 +724,7 @@ class Build:
         ("classic", "Обычный MargyT"),
         # 2.3.1: the party hat is the default now, so Vice City is a choice like the others
         ("vicecity", "Вайс-Сити"),
+        ("party", "Праздничная"),
     ]
 
     ICON_PACKAGE = 0x30
@@ -789,9 +790,10 @@ class Build:
                 "final class Shots {\n\n"
                 "    private Shots() {}\n\n"
                 "    static final String DEFAULT = \"%s\";\n\n"
+                "    static final String ENTRY = \"%s\";\n\n"
                 "    static final String[] DEFAULT_PNG = %s;\n\n"
                 "    static final String[] KEYS = {\n"
-                % (entry, _chunked(_thumbnail(self._default_icon_png())))
+                % (self.ICON_ALIAS + "Default", entry, _chunked(_thumbnail(self._default_icon_png())))
             )
             for key, _label, _component, _png in rows:
                 handle.write("        \"%s\",\n" % key)
@@ -914,6 +916,12 @@ class Build:
             manifest_module.add_icon_alias(
                 manifest, "%s%d" % (self.ICON_ALIAS, index), target, res_id,
                 label, enabled=False)
+        own_icon = manifest_module.demote_launcher(manifest, entry)
+        if own_icon is None:
+            raise manifest_module.ManifestError("TikTok's launcher entry has no icon to copy")
+        manifest_module.add_icon_alias(manifest, self.ICON_ALIAS + "Default", target, own_icon, label, enabled=True)
+        self.detail("%s stays on for TikTok's own starts, off the home screen; its icon moved to %sDefault"
+                    % (entry.rsplit(".", 1)[-1], self.ICON_ALIAS.rsplit(".", 1)[-1]))
         self.detail("%d launcher entries declared, all off but %s"
                     % (len(self.ICONS), entry.rsplit(".", 1)[-1]))
         return extended
@@ -1055,8 +1063,8 @@ class Build:
                 if "BaseCommentCell;" in key and "setOnLongClickListener" in key)
             feature_hits["publication date"] += sum(v for key,v in counts.items()
                 if "getDesc" in key and any(anchor in key for anchor in dexpatch.DATE_CAPTIONS))
-            feature_hits["double-tap heart"] += sum(v for key,v in counts.items() if "LX/0HCj;" in key and "setImageDrawable" in key)
-            feature_hits["native heart tint"] += sum(v for key,v in counts.items() if "LX/0HCj;" in key and "setTintColor" in key)
+            feature_hits["double-tap heart"] += sum(v for key,v in counts.items() if "LX/052Q;" in key and "setImageDrawable" in key)
+            feature_hits["native heart tint"] += sum(v for key,v in counts.items() if "LX/052Q;" in key and "setTintColor" in key)
             feature_hits["native heart reuse"] += counts.get("native heart reuse",0)
             feature_hits["comment dim exclusion"] += counts.get("native comment cell protection",0)
             feature_hits["native comment text actions"] += counts.get("native comment text actions",0)
@@ -1064,7 +1072,7 @@ class Build:
             feature_hits[dexpatch.FLAG_LABEL] += counts.get(dexpatch.FLAG_LABEL,0)
             feature_hits[dexpatch.HDR_LABEL] += counts.get(dexpatch.HDR_LABEL,0)
             feature_hits[dexpatch.START_LABEL] += counts.get(dexpatch.START_LABEL,0)
-            feature_hits["native missing string"] += sum(v for key,v in counts.items() if "getString" in key and ("0TFu" in key or "0TVv" in key))
+            feature_hits["native missing string"] += sum(v for key,v in counts.items() if "getString" in key and ("0FIO" in key or "0YoO" in key))
             feature_hits[dexpatch.SETTINGS_LABEL] += counts.get(dexpatch.SETTINGS_LABEL,0)
             menu_rows += counts.get(dexpatch.LITE_MENU_LABEL,0)
             kept_requests += counts.get(dexpatch.LITE_NET_LABEL,0)
@@ -1084,7 +1092,7 @@ class Build:
             feature_hits["native notification filters"]+=sum(v for key,v in counts.items() if "NotificationManager" in key and "notify" in key)
             feature_hits["visible publication date"] += counts.get("visible publication date",0)
             feature_hits["ads"] += sum(v for key,v in counts.items() if "FeedItemList" in key and "getItems" in key)
-            feature_hits["native comment clipboard"] += sum(v for key,v in counts.items() if "0oir->LIZ" in key)
+            feature_hits["native comment clipboard"] += sum(v for key,v in counts.items() if "17nz->LIZ" in key)
             hits = sum(counts.values())
             total += hits
             calls += sum(v for label, v in counts.items() if label in telephony_labels)
@@ -1121,16 +1129,16 @@ class Build:
         if feature_hits["native right-area slots"]<4 and "native right-area slots" not in missing:
             missing.append("native right-area slots (need all four)")
         if missing:
-            raise RuntimeError("Required feature hooks did not match: "+", ".join(missing)
+            dexpatch.port_fail("Required feature hooks did not match: "+", ".join(missing)
                                +". This APK is unsupported; no silent feature omissions.")
         self.detail("Feature hooks: "+", ".join("%s x%d"%item for item in feature_hits.items()))
         if not like_hooks:
-            raise RuntimeError(
+            dexpatch.port_fail(
                 "TikTok's feed-like animation entry did not match: this build "
                 "would leave the heart animation unchanged"
             )
         if not speed_lock or not edge_speed_lock:
-            raise RuntimeError(
+            dexpatch.port_fail(
                 "TikTok's feed touch listener did not match: the hold speed the "
                 "mod lets people choose would never be applied"
             )

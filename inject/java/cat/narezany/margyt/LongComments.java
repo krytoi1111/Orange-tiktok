@@ -17,15 +17,15 @@ final class LongComments {
                 return;
             }
             if (patch != null) return;
-            Object lazy = GhostReflect.stat("X.0onX", "LIZIZ");
+            Object lazy = GhostReflect.stat("X.0H3i", "LIZIZ");
             Object original = GhostReflect.call(lazy, "getValue");
             if (original == null || !original.getClass().getName().equals(CONFIG)
-                    || !lazy.getClass().getName().equals("X.0CPb")) {
+                    || !lazy.getClass().getName().equals("X.02ol")) {
                 throw new IllegalStateException("unexpected comment configuration");
             }
             Object copy = CommentLimit.withLimit(original, Integer.MAX_VALUE);
             synchronized (lazy) {
-                patch = new GhostReflect.Patch(lazy, GhostReflect.field(lazy.getClass(), "LLJJIII"), copy);
+                patch = new GhostReflect.Patch(lazy, GhostReflect.field(lazy.getClass(), "LLJJIJI"), copy);
             }
             failed = null;
         } catch (Throwable error) {

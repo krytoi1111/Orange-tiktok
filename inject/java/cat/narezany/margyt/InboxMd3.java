@@ -186,7 +186,7 @@ final class InboxMd3 {
             // Read the current bound native rows before changing any dimensions.
             for (int i = 0; i < list.getChildCount(); i++) {
                 View block = list.getChildAt(i);
-                View row = named(block, "uxm");
+                View row = named(block, "vao");
                 int kind = noticeKind(row);
                 if (kind >= 0) {
                     seen[kind] = true;
@@ -195,7 +195,7 @@ final class InboxMd3 {
                 if (named(block, "user_name") != null) chat(block);
                 HorizontalScrollView strip = scroller(block, 0);
                 if (strip != null && block.isShown() && named(block, "user_name") == null && block instanceof ViewGroup) filter = (ViewGroup) block;
-                if (named(block, "wq0") != null && strip == null) stories(block);
+                if (named(block, "x5o") != null && strip == null) stories(block);
             }
             for (int i=0;i<targets.length;i++) {
                 Target target=targets[i];if(target==null||seen[i])continue;
@@ -212,7 +212,7 @@ final class InboxMd3 {
         }
 
         void chat(View block) {
-            View row = named(block, "w0w");
+            View row = named(block, "wej");
             if (row == null) return;
             Saved saved = keep(row);
             if (!(row.getBackground() instanceof FlatRipple)) row.setBackground(new FlatRipple(Accent.colour()));
@@ -221,12 +221,12 @@ final class InboxMd3 {
             // Use the same role colour as native binding and the theme sweep.
             // Otherwise those passes and MD3 alternate the name's foreground.
             text(nickname, 16.5f, AppearanceColors.forView(nickname, ink), true);
-            text(named(row, "mv1"), 14, muted, false);
-            View portrait = named(row, "w0u"), content = named(row, "wip");
+            text(named(row, "n1o"), 14, muted, false);
+            View portrait = named(row, "weh"), content = named(row, "wy_");
             if (portrait != null) margin(portrait, 16);
             if (content != null) margin(content, 14);
             dividers(row, 0);
-            View time = named(row, "mv7");
+            View time = named(row, "n1u");
             View title = named(row, "user_name");
             if (time instanceof TextView && time.getVisibility() == View.VISIBLE) {
                 text(time, 12, muted, false);
@@ -241,7 +241,7 @@ final class InboxMd3 {
                     unclip(time, row);
                     if (title instanceof TextView) {
                         int trailing = 0;
-                        View line = named(row, "zee");
+                        View line = named(row, "zzr");
                         if (line instanceof ViewGroup) {
                             ViewGroup group = (ViewGroup) line;
                             for (int i=group.indexOfChild(title)+1;i<group.getChildCount();i++) {
@@ -264,7 +264,7 @@ final class InboxMd3 {
             // TikTok centres these in the entire row. Keep their native handlers,
             // but place the visible camera/badge below the timestamp.
             int right = dp(row,16);
-            for (String name : new String[]{"gdi", "gdm"}) {
+            for (String name : new String[]{"gl4", "gl8"}) {
                 View action = named(row,name);
                 if(action==null||!action.isShown()||action.getWidth()<=0||action.getHeight()<=0)continue;
                 keep(action);unclip(action,row);
@@ -325,7 +325,7 @@ final class InboxMd3 {
             if(strip.getParent()==list.get())size(strip,ViewGroup.LayoutParams.MATCH_PARENT,null);
             strip.setClipChildren(false);strip.setClipToPadding(false);strip.setClipToOutline(false);
             for (int i = 0; i < strip.getChildCount(); i++) {
-                View cell = strip.getChildAt(i), avatar = named(cell, "wq0");
+                View cell = strip.getChildAt(i), avatar = named(cell, "x5o");
                 if (avatar == null) continue;
                 // Keep TikTok's measured geometry for ordinary, self and LIVE
                 // cells. Resizing only one avatar type clipped it and made the
@@ -336,14 +336,14 @@ final class InboxMd3 {
                     ViewGroup group=(ViewGroup)avatar;
                     for(int j=0;j<group.getChildCount();j++){
                         View child=group.getChildAt(j);
-                        if(child.getClass().getName().equals("X.11Wv")){keep(child);child.setTag(STORY_RING,Boolean.TRUE);}
+                        if(child.getClass().getName().equals("X.0NQe")){keep(child);child.setTag(STORY_RING,Boolean.TRUE);}
                     }
                 }
             }
         }
 
         void top(View root) {
-            View bar = named(root, "l8s"), group = named(bar, "l7a"), add = named(bar, "fha"), search = named(bar, "kou");
+            View bar = named(root, "lej"), group = named(bar, "ld1"), add = named(bar, "fnj"), search = named(bar, "kvx");
             if (!(bar instanceof RelativeLayout) || group == null || add == null || search == null) return;
             text(named(group, "title"), 28, ink, true);
             if (group.getLayoutParams() instanceof RelativeLayout.LayoutParams) {
@@ -380,7 +380,7 @@ final class InboxMd3 {
             if(content==null)return;
             View scope=list,nativeButton=null;
             for(int i=0;i<12&&scope!=null&&scope.getId()!=android.R.id.content;i++){
-                nativeButton=named(scope,"fha");if(nativeButton!=null)break;
+                nativeButton=named(scope,"fnj");if(nativeButton!=null)break;
                 scope=scope.getParent() instanceof View?(View)scope.getParent():null;
             }
             composeButton=new WeakReference<>(nativeButton);
@@ -402,7 +402,7 @@ final class InboxMd3 {
             composeVisibility(list);
             int fill = NavBar.mix(page, Accent.colour()|0xff000000, NavBar.bright(page)<.5f?.48f:.22f), on = Md3.ink(fill);
             background(fab, fill, dp(list,18));fabLabel.setTextColor(on);fabIcon.setImageDrawable(SettingsGlyph.make("edit",on));
-            View nav = named(root, "on6");
+            View nav = named(root, "oxr");
             if (nav != null && nav.isShown()) {
                 int[] at = new int[2], base = new int[2];nav.getLocationInWindow(at);content.getLocationInWindow(base);
                 FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) fab.getLayoutParams();
@@ -415,9 +415,13 @@ final class InboxMd3 {
             // Stay below the fragment's own container. The activity content is
             // shared with chats, the feed and every other TikTok page.
             Object parent=list.getParent();
-            if(!(parent instanceof FrameLayout))return null;
-            FrameLayout host=(FrameLayout)parent;
-            return host==list.getRootView()||host.getId()==android.R.id.content?null:host;
+            for(int depth=0;depth<5 && parent instanceof ViewGroup;depth++){
+                ViewGroup group=(ViewGroup)parent;
+                if(group==list.getRootView()||group.getId()==android.R.id.content)return null;
+                if(group.getClass()==FrameLayout.class)return (FrameLayout)group;
+                parent=group.getParent();
+            }
+            return null;
         }
 
         void composeVisibility(ViewGroup list){
@@ -539,7 +543,7 @@ final class InboxMd3 {
             return false;
         }
         boolean available(){return nativeReady()||rebindable();}
-        String unread(){View view=row.get();return matches(view)?unreadCount(named(view,"nhs")):"";}
+        String unread(){View view=row.get();return matches(view)?unreadCount(named(view,"noz")):"";}
         boolean open(){
             View view=row.get();if(nativeReady()&&view.hasOnClickListeners())return view.performClick();
             ViewGroup list=this.list.get();if(list==null||type<0)return false;
@@ -551,7 +555,7 @@ final class InboxMd3 {
                     int current=((Number)adapter.getClass().getMethod("getItemViewType",int.class).invoke(adapter,at)).intValue();if(current!=type)continue;
                     Object holder=adapter.getClass().getMethod("createViewHolder",ViewGroup.class,int.class).invoke(adapter,list,current);
                     for(java.lang.reflect.Method method:adapter.getClass().getMethods())if(method.getName().equals("bindViewHolder")&&method.getParameterTypes().length==2){method.invoke(adapter,holder,at);break;}
-                    View bound=(View)holder.getClass().getField("itemView").get(holder);View target=named(bound,"uxm");
+                    View bound=(View)holder.getClass().getField("itemView").get(holder);View target=named(bound,"vao");
                     if(matches(target))return target.performClick();
                 }
             }catch(Throwable error){Diary.detail("inbox shortcut: "+error);}
@@ -603,9 +607,9 @@ final class InboxMd3 {
     private static int topology(ViewGroup list){int hash=list.getChildCount();for(int i=0;i<list.getChildCount();i++)hash=31*hash+System.identityHashCode(list.getChildAt(i));return hash;}
     private static int noticeKind(View row){
         if(row==null)return -1;
-        View title=named(row,"brn"),preview=named(row,"nhq");
-        if(words(title).isEmpty())title=named(row,"brj");
-        if(words(preview).isEmpty())preview=named(row,"nhr");
+        View title=named(row,"bxo"),preview=named(row,"nox");
+        if(words(title).isEmpty())title=named(row,"bxk");
+        if(words(preview).isEmpty())preview=named(row,"noy");
         return category(words(title),words(preview));
     }
     private static int dp(View view,float value){return Math.round(value*view.getResources().getDisplayMetrics().density);}

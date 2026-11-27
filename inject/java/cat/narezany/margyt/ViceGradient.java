@@ -193,7 +193,7 @@ final class ViceGradient extends Drawable {
 
     /** Whether this colour, about to be put on a view, is the ground the gradient replaces. */
     static boolean wanted(int colour) {
-        return Themes.gradientOn() && (colour | 0xFF000000) == (Themes.backgroundInUse() | 0xFF000000)
+        return Themes.gradientOn() && !DevicePerformance.light() && (colour | 0xFF000000) == (Themes.backgroundInUse() | 0xFF000000)
                 && (colour >>> 24) == 0xFF;
     }
 

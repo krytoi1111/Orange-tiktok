@@ -98,14 +98,18 @@ final class VideoResume {
      * feeds); a page that already has it is left alone. If the fetch was not back for the first page, the next one takes it.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    static void into(java.util.List items) {
+    static void into(com.ss.android.ugc.aweme.feed.model.FeedItemList page) {
         Object post = waitingPost;
+        java.util.List items = page == null ? null : page.getItems();
         if (post == null || placed || items == null || items.isEmpty()) return;
         try {
             if (!(items.get(0) instanceof com.ss.android.ugc.aweme.feed.model.Aweme)) return;
             String id = NativeRead.aid(post);
             for (Object item : items) if (id.equals(NativeRead.aid(item))) { placed = true; return; }
-            items.add(0, post);
+            java.util.List fresh = new java.util.ArrayList(items.size() + 1);
+            fresh.add(post);
+            fresh.addAll(items);
+            page.setItems(fresh);
             placed = true;
             Diary.note("resume: " + id + " put first in the feed");
         } catch (Throwable error) { Diary.note("resume into feed: " + error); }

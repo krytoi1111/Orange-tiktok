@@ -32,8 +32,11 @@ def prepare(db):
     db.commit()
 
 
-def _letter(row):
-    return {"id": row[0], "title": row[1], "body": row[2], "from": row[3], "sent": row[4]}
+def _letter(row, action=""):
+    out = {"id": row[0], "title": row[1], "body": row[2], "from": row[3], "sent": row[4]}
+    if action:
+        out["action"] = action
+    return out
 
 
 def inbox(body):
@@ -46,10 +49,10 @@ def inbox(body):
     db = use["connect"]()
     try:
         rows = db.execute(
-            "SELECT id, title, body, sender, sent, version FROM mail"
+            "SELECT id, title, body, sender, sent, version, action FROM mail"
             " WHERE (to_uid = '' OR to_uid = ?) AND (until = 0 OR until > ?) AND sent <= ?"
             " ORDER BY sent DESC, id DESC LIMIT ?", (uid or "-", now, now, MOST * 2)).fetchall()
-        out = [_letter(r) for r in rows if not r[5] or version.startswith(r[5])][:MOST]
+        out = [_letter(r, r[6]) for r in rows if not r[5] or version.startswith(r[5])][:MOST]
         return 200, {"mail": out}
     finally:
         db.close()

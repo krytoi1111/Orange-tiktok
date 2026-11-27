@@ -601,20 +601,20 @@ final class Md3 {
         try {
             android.content.res.Resources resources = context.getResources();
             String pack = context.getPackageName();
-            feedLeft = resources.getIdentifier("k_2", "id", pack);
-            feedSearch = resources.getIdentifier("k_5", "id", pack);
-            feedTop = resources.getIdentifier("uvh", "id", pack);
-            profileRoot = resources.getIdentifier("t7i", "id", pack);
-            profileTabs = resources.getIdentifier("z2h", "id", pack);
-            statNumber = resources.getIdentifier("t7t", "id", pack);
-            profileHead = resources.getIdentifier("t58", "id", pack);
-            profileAvatar = resources.getIdentifier("t45", "id", pack);
-            profileColumn = resources.getIdentifier("t7l", "id", pack);
-            profileEdit = resources.getIdentifier("ptp", "id", pack);
-            profileHandle = resources.getIdentifier("t3h", "id", pack);
+            feedLeft = resources.getIdentifier("kga", "id", pack);
+            feedSearch = resources.getIdentifier("kgd", "id", pack);
+            feedTop = resources.getIdentifier("v9j", "id", pack);
+            profileRoot = resources.getIdentifier("tkc", "id", pack);
+            profileTabs = resources.getIdentifier("zmq", "id", pack);
+            statNumber = resources.getIdentifier("tl6", "id", pack);
+            profileHead = resources.getIdentifier("ti2", "id", pack);
+            profileAvatar = resources.getIdentifier("tgt", "id", pack);
+            profileColumn = resources.getIdentifier("tkf", "id", pack);
+            profileEdit = resources.getIdentifier("q4c", "id", pack);
+            profileHandle = resources.getIdentifier("tg5", "id", pack);
             profileCollege = resources.getIdentifier("t3i", "id", pack);
-            inboxList = resources.getIdentifier("l78", "id", pack);
-            chatRoot = resources.getIdentifier("dy_", "id", pack);
+            inboxList = resources.getIdentifier("lcy", "id", pack);
+            chatRoot = resources.getIdentifier("e4l", "id", pack);
             Diary.detail("md3: names " + (feedLeft != 0 ? 1 : 0) + (feedSearch != 0 ? 1 : 0) + (profileRoot != 0 ? 1 : 0)
                     + (profileTabs != 0 ? 1 : 0) + (statNumber != 0 ? 1 : 0));
         } catch (Throwable error) {

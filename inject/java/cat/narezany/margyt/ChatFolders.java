@@ -348,6 +348,7 @@ final class ChatFolders {
         }
         ViewGroup list = inbox();
         InboxMd3.folderFrame(list);
+        if (list != null && active == null) Narrowed.learn(list);
         if (active != null && list != null) {
             long started = SystemClock.uptimeMillis();
             sweep(list);
@@ -636,8 +637,8 @@ final class ChatFolders {
     // ------------------------------------------------------------ narrowing TikTok's list itself
 
     /**
-     * The inbox's list is TikTok's own kind of ListAdapter (X.1Hw7): what it shows is a list given
-     * to its differ (X.1Hw8), which works out what changed and tells the list. A folder hands the
+     * The inbox's list is TikTok's own kind of ListAdapter (X.01bG): what it shows is a list given
+     * to its differ (X.00J6), which works out what changed and tells the list. A folder hands the
      * differ the list without the chats that are not in it, so TikTok makes and fills only the rows
      * of the folder. Taking the other rows down to nothing in place made it make and fill every
      * chat it had loaded, a hundred and more, which held the screen still for two seconds.
@@ -648,7 +649,8 @@ final class ChatFolders {
      * there, the folder falls back to taking rows down to nothing.
      */
     private static final class Narrowed {
-        static Object differ;
+        static java.lang.ref.WeakReference<Object> differRef = new java.lang.ref.WeakReference<Object>(null);
+        static Object differ() { return differRef.get(); }
         static java.lang.reflect.Method submit;
         static java.lang.reflect.Field backing;
         /** The newest list TikTok gave, and the one handed over for the folder. */
@@ -658,7 +660,7 @@ final class ChatFolders {
         private static java.lang.reflect.Field model;
 
         static boolean on() {
-            return ours != null && differ != null;
+            return ours != null && differ() != null;
         }
 
         private static java.lang.reflect.Field field(Class<?> type, String name) throws NoSuchFieldException {
@@ -678,11 +680,11 @@ final class ChatFolders {
             Object adapter = list.getClass().getMethod("getAdapter").invoke(list);
             if (adapter == null) return false;
             Class<?> base = null;
-            for (Class<?> c = adapter.getClass(); c != null; c = c.getSuperclass()) if (c.getName().equals("X.1Hw7")) base = c;
+            for (Class<?> c = adapter.getClass(); c != null; c = c.getSuperclass()) if (c.getName().equals("X.01bG")) base = c;
             if (base == null) return false;
             Object found = field(base, "LL").get(adapter);
             if (found == null) return false;
-            if (found == differ) return true;
+            if (found == differ()) return true;
             Class<?> type = found.getClass();
             java.lang.reflect.Method giving = type.getDeclaredMethod("LIZIZ", List.class, Runnable.class);
             giving.setAccessible(true);
@@ -695,7 +697,7 @@ final class ChatFolders {
             if (executor instanceof java.util.concurrent.Executor && !(executor instanceof Gate))
                 executing.set(config, new Gate((java.util.concurrent.Executor) executor));
             Object listeners = field(type, "LIZLLL").get(found);
-            Class<?> face = Class.forName("X.16bj", false, type.getClassLoader());
+            Class<?> face = Class.forName("X.00J4", false, type.getClassLoader());
             Object ear = Proxy.newProxyInstance(face.getClassLoader(), new Class<?>[] {face}, (proxy, method, args) -> {
                 String name = method.getName();
                 if (name.equals("equals")) return proxy == args[0];
@@ -706,7 +708,7 @@ final class ChatFolders {
             });
             @SuppressWarnings("unchecked") List<Object> ears = (List<Object>) listeners;
             ears.add(ear);
-            differ = found;
+            differRef = new java.lang.ref.WeakReference<Object>(found);
             submit = giving;
             backing = held;
             whole = null;
@@ -735,7 +737,9 @@ final class ChatFolders {
 
         /** In the differ's work, the list it is going to: TikTok's whole list becomes the folder's part of it. */
         private static void intercept(Runnable work, String id) throws Exception {
-            Object current = backing.get(differ);
+            Object owner = differ();
+            if (owner == null) { work.run(); return; }
+            Object current = backing.get(owner);
             for (Class<?> c = work.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
                 for (java.lang.reflect.Field one : c.getDeclaredFields()) {
                     if (java.lang.reflect.Modifier.isStatic(one.getModifiers())) continue;
@@ -754,7 +758,7 @@ final class ChatFolders {
         /** The differ took a list: if it was not the folder's, it is TikTok's newest whole list. */
         private static void committed() {
             try {
-                Object now = backing.get(differ);
+                Object now = backing.get(differ());
                 if (now == null || now == ours) return;
                 whole = (List<?>) now;
                 if (ours == null || active == null) return;
@@ -779,7 +783,7 @@ final class ChatFolders {
             if (sessions.containsKey(kind)) {
                 session = sessions.get(kind);
             } else {
-                // a person's chat keeps its card in an X.0T89, a group's in an X.0T8A: both have the
+                // a person's chat keeps its card in an X.0DaR, a group's in an X.0DaS: both have the
                 // name written in LLJJJ
                 session = null;
                 for (Class<?> c = kind; c != null && session == null; c = c.getSuperclass()) {
@@ -787,7 +791,7 @@ final class ChatFolders {
                         if (java.lang.reflect.Modifier.isStatic(one.getModifiers()) || one.getType().isPrimitive()) continue;
                         if (!one.getType().getName().startsWith("X.")) continue;
                         try {
-                            if (field(one.getType(), "LLJJJ").getType() != String.class) continue;
+                            if (field(one.getType(), "LLJJJIL").getType() != String.class) continue;
                         } catch (NoSuchFieldException none) {
                             continue;
                         }
@@ -801,17 +805,52 @@ final class ChatFolders {
             if (session == null) return null;
             Object info = session.get(item);
             if (info == null) return null;
-            Object name = field(info.getClass(), "LLJJJ").get(info);
+            Object name = field(info.getClass(), "LLJJJIL").get(info);
             return name instanceof String ? (String) name : null;
         }
 
-        /** Keep native service rows; filter only identifiable conversations. */
+        private static final java.util.Set<Class<?>> service = new java.util.HashSet<Class<?>>();
+        private static long learnedAt;
+        private static int titleId = -1;
+
+        static void learn(ViewGroup list) {
+            long now = SystemClock.uptimeMillis();
+            if (now - learnedAt < 1000L) return;
+            learnedAt = now;
+            try {
+                if (titleId == -1) titleId = list.getResources().getIdentifier("bxk", "id", list.getContext().getPackageName());
+                if (titleId == 0 || !bind(list)) return;
+                Object current = backing.get(differ());
+                if (!(current instanceof List) || current == ours) return;
+                List<?> items = (List<?>) current;
+                java.lang.reflect.Method position = list.getClass().getMethod("getChildAdapterPosition", View.class);
+                for (int i = 0; i < list.getChildCount(); i++) {
+                    View row = list.getChildAt(i);
+                    if (row.findViewById(titleId) == null) continue;
+                    int at = (Integer) position.invoke(list, row);
+                    if (at < 0 || at >= items.size()) continue;
+                    Object wrapper = items.get(at);
+                    if (wrapper == null) continue;
+                    if (model == null) model = field(wrapper.getClass(), "LIZ");
+                    Object item = model.get(wrapper);
+                    if (item != null && chatName(wrapper) == null) service.add(item.getClass());
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
         private static List<Object> part(String id, List<?> from) throws Exception {
             List<Object> out = new ArrayList<Object>();
             for (Object wrapper : from) {
                 if (wrapper == null) continue;
                 String name = chatName(wrapper);
-                if (name == null || holds(id, name)) out.add(wrapper);
+                if (name != null) {
+                    if (holds(id, name)) out.add(wrapper);
+                    continue;
+                }
+                if (model == null) model = field(wrapper.getClass(), "LIZ");
+                Object item = model.get(wrapper);
+                if (item == null || !service.contains(item.getClass())) out.add(wrapper);
             }
             return out;
         }
@@ -823,7 +862,7 @@ final class ChatFolders {
                 List<Object> out = part(id, from);
                 ours = out;
                 final ViewGroup list = shown.get();
-                submit.invoke(differ, out, new Runnable() {
+                submit.invoke(differ(), out, new Runnable() {
                     @Override public void run() {
                         if (list != null) scrollTo(list, 0);
                     }
@@ -842,7 +881,7 @@ final class ChatFolders {
                     restore();
                     return true;
                 }
-                Object now = backing.get(differ);
+                Object now = backing.get(differ());
                 if (now != null && now != ours) whole = (List<?>) now;
                 if (whole == null) return false;
                 ours = new ArrayList<Object>();
@@ -860,9 +899,9 @@ final class ChatFolders {
             List<?> back = whole;
             boolean was = ours != null;
             ours = null;
-            if (!was || back == null || differ == null) return;
+            if (!was || back == null || differ() == null) return;
             try {
-                submit.invoke(differ, back, null);
+                submit.invoke(differ(), back, null);
             } catch (Throwable error) {
                 Diag.say("folders restore: " + error);
             }

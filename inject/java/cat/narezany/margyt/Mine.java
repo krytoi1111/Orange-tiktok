@@ -94,6 +94,11 @@ public final class Mine {
     }
 
     /** The key, and only from `Proof`: nothing else is given one. */
+    static void dropKey() {
+        SharedPreferences prefs = prefs();
+        if (prefs != null) prefs.edit().remove(KEY_UID).remove(KEY_TOKEN).apply();
+    }
+
     static void gotKey(String uid, String token) {
         SharedPreferences prefs = prefs();
         if (prefs != null) {

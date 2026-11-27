@@ -15,12 +15,12 @@ final class NativeRepostVisual {
  private static boolean fallbackRead;
  private static int revision;
  private static final Map<View,Boolean> previews=new WeakHashMap<>();
- static void remember(Object component){Object image=NativeRead.field(component,"LLLJL");if(image instanceof ImageView&&latest.get()!=image){latest=new WeakReference<>((ImageView)image);changed();}}
+ static void remember(Object component){Object image=NativeRead.field(component,"LLJZIJLIL");if(image instanceof ImageView&&latest.get()!=image){latest=new WeakReference<>((ImageView)image);changed();}}
  static int generation(){return revision;}
  static void watch(View view){previews.put(view,Boolean.TRUE);}
  static void changed(){revision++;for(View view:previews.keySet())if(view!=null)view.invalidate();}
  static Drawable icon(Context c,Object component){
-  Object value=component==null?latest.get():NativeRead.field(component,"LLLJL");
+  Object value=component==null?latest.get():NativeRead.field(component,"LLJZIJLIL");
   if(value instanceof ImageView){ImageView source=(ImageView)value;Drawable original=source.getDrawable();
    if(original!=null){Drawable.ConstantState state=original.getConstantState();if(state!=null){Drawable copy=state.newDrawable(c.getResources()).mutate();copy.setState(original.getState());copy.setLevel(original.getLevel());return copy;}}
    int width=source.getWidth(),height=source.getHeight();

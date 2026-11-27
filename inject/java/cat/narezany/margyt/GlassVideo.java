@@ -34,7 +34,7 @@ public final class GlassVideo {
         GlassBackdrop.textureUpdated(texture);
         View view=render.get();
         if(!(view instanceof TextureView) || ((TextureView)view).getSurfaceTexture()!=texture)return;
-        if(!aid.equals(NativeRead.aid(NativeRead.get(controller.get(),"LLJJJIL"))))return;
+        if(!aid.equals(NativeRead.aid(NativeRead.get(controller.get(),"LLJJLIIIJLLLLLLLZ"))))return;
         long stamp;try{stamp=texture.getTimestamp();}catch(RuntimeException released){return;}
         if(textureReady && stamp==textureStamp)return;
         textureReady=true;textureStamp=stamp;GlassBackdrop.frameAvailable();
@@ -46,14 +46,14 @@ public final class GlassVideo {
         long now=SystemClock.uptimeMillis();
         if(!force && controller.get()==owner && aid.equals(id) && position==time)return;
         if(!force && controller.get()==owner && aid.equals(id) && now-lastEvent<90)return;
-        Object cell=NativeRead.get(owner,"LLLILZ");
-        String selected=NativeRead.aid(NativeRead.get(owner,"LLJJJIL"));
+        Object cell=NativeRead.get(owner,"LLLIL");
+        String selected=NativeRead.aid(NativeRead.get(owner,"LLJJLIIIJLLLLLLLZ"));
         if(id==null || selected.isEmpty() || !selected.equals(id))return;
-        Object renderer=NativeRead.get(cell,"Q3");
+        Object renderer=NativeRead.get(cell,"X3");
         Object view=NativeRead.get(renderer,"getVideoView");
         Object handle=NativeRead.get(renderer,"getSurface");
         // Verified BaseFeedPlayerView + 0qYR API for TikTok's other player implementation.
-        Object player=NativeRead.get(cell,"V");
+        Object player=NativeRead.get(cell,"S");
         Object holder=NativeRead.get(player,"getSurfaceHolder");
         Object holderView=NativeRead.get(holder,"getView"),holderSurface=NativeRead.get(holder,"getSurface");
         if(holderView instanceof View && holderSurface instanceof Surface && ((Surface)holderSurface).isValid()){

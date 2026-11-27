@@ -91,7 +91,7 @@ final class ChatM3 {
                     try {
                         if (!isEnabled()) return true;
                         if (chatId < 0) {
-                            chatId = decor.getResources().getIdentifier("dy_", "id", decor.getContext().getPackageName());
+                            chatId = decor.getResources().getIdentifier("e4l", "id", decor.getContext().getPackageName());
                         }
                         if (chatId == 0) return true;
                         View chat = decor.findViewById(chatId);
@@ -365,7 +365,7 @@ final class ChatM3 {
 
     /** 80dp: the way back, the person, and the group of the call and the menu. TikTok's own bar is put away. */
     private static void header(View chat, final ProfileM3.Roles r, float unit) {
-        View holder = find(chat, "dyq");
+        View holder = find(chat, "e51");
         if (!(holder instanceof ViewGroup) || ((ViewGroup) holder).getChildCount() == 0) return;
         View inner = ((ViewGroup) holder).getChildAt(0);
         if (!(inner instanceof LinearLayout)) return;
@@ -374,9 +374,9 @@ final class ChatM3 {
         for (int i = 0; i < row.getChildCount(); i++) {
             if (Boolean.TRUE.equals(row.getChildAt(i).getTag(BAR))) bar = (LinearLayout) row.getChildAt(i);
         }
-        final View back = holder.findViewById(id(chat, "n9k"));
-        final View who = holder.findViewById(id(chat, "dva"));
-        final View actions = holder.findViewById(id(chat, "uql"));
+        final View back = holder.findViewById(id(chat, "nfp"));
+        final View who = holder.findViewById(id(chat, "e1p"));
+        final View actions = holder.findViewById(id(chat, "v4n"));
         if (bar == null) {
             if (back == null || who == null || actions == null) return;
             ViewGroup old = (ViewGroup) back.getParent();
@@ -429,8 +429,8 @@ final class ChatM3 {
 
         // the person: a picture of 46dp in the cookie, with no ring and no dot, the name over the status
         if (who != null) {
-            View avatar = who.findViewById(id(chat, "lxd"));
-            final View name = who.findViewById(id(chat, "yyi"));
+            View avatar = who.findViewById(id(chat, "m3p"));
+            final View name = who.findViewById(id(chat, "ziu"));
             if (avatar != null) {
                 size(avatar, dp(unit, 46f), dp(unit, 46f));
                 View photo = avatar instanceof ViewGroup && ((ViewGroup) avatar).getChildCount() > 0
@@ -453,10 +453,10 @@ final class ChatM3 {
                     });
                 }
             }
-            View title = who.findViewById(id(chat, "ihm"));
+            View title = who.findViewById(id(chat, "ioy"));
             if (title instanceof TextView) write((TextView) title, 17f, r.ink, 700, 0f);
             if (title != null) margins(title, dp(unit, 10f), 0, 0, 0);
-            View status = who.findViewById(id(chat, "vn5"));
+            View status = who.findViewById(id(chat, "w1t"));
             if (status instanceof ViewGroup) {
                 margins(status, dp(unit, 10f), 0, 0, 0);
                 ViewGroup switcher = (ViewGroup) status;
@@ -471,12 +471,12 @@ final class ChatM3 {
                 && ((ViewGroup) actions).getChildAt(0) instanceof LinearLayout) {
             LinearLayout strip = (LinearLayout) ((ViewGroup) actions).getChildAt(0);
             pad(strip, 0, 0, 0, 0);
-            final View call = strip.findViewById(id(chat, "kns")), star = strip.findViewById(id(chat, "kmm")),
-                    more = strip.findViewById(id(chat, "kik"));
+            final View call = strip.findViewById(id(chat, "kuy")), star = strip.findViewById(id(chat, "kts")),
+                    more = strip.findViewById(id(chat, "kps"));
             gone(call);
             gone(star);
             gone(more);
-            gone(strip.findViewById(id(chat, "zcu")));
+            gone(strip.findViewById(id(chat, "zy7")));
             ImageView first = null, second = null;
             for (int i = 0; i < strip.getChildCount(); i++) {
                 View one = strip.getChildAt(i);
@@ -528,7 +528,7 @@ final class ChatM3 {
     // ------------------------------------------------------------------ an empty chat
 
     private static void hero(View chat, ProfileM3.Roles r, float unit) {
-        View photo = find(chat, "t3o"), name = find(chat, "t74"), counts = find(chat, "t82"), card = find(chat, "t8v");
+        View photo = find(chat, "tgc"), name = find(chat, "tjy"), counts = find(chat, "t82"), card = find(chat, "t8v");
         if (photo == null || name == null || !(card instanceof LinearLayout)) return;
         // 168dp, in the cookie, with no ring and no line round it
         size(photo, dp(unit, 168f), dp(unit, 168f));
@@ -648,7 +648,7 @@ final class ChatM3 {
         View block = find(chat, "xd3");
         if (!(block instanceof LinearLayout)) return;
         LinearLayout stack = (LinearLayout) block;
-        View words = find(stack, "xd4"), close = find(stack, "eb4"), text = find(stack, "xd6");
+        View words = find(stack, "xw_"), close = find(stack, "eh1"), text = find(stack, "xd6");
         View sticker = find(stack, "xd5");
         gone(close);
         if (words instanceof LinearLayout) {
@@ -671,7 +671,7 @@ final class ChatM3 {
             }
         }
         if (text instanceof TextView) {
-            View title = find(chat, "ihm");
+            View title = find(chat, "ioy");
             String nick = title instanceof TextView ? String.valueOf(((TextView) title).getText()).trim() : "";
             String want = Local.of("Поздоровайтесь с ") + nick;
             TextView t = (TextView) text;
@@ -712,7 +712,7 @@ final class ChatM3 {
             View chip = row.getChildAt(i);
             if (!(chip instanceof LinearLayout)) continue;
             LinearLayout box = (LinearLayout) chip;
-            View label = find(box, "a3y"), icon = find(box, "a3a");
+            View label = find(box, "a7i"), icon = find(box, "a6z");
             boolean round = label == null || label.getVisibility() == View.GONE;
             ViewGroup.LayoutParams lp = box.getLayoutParams();
             if (lp instanceof ViewGroup.MarginLayoutParams) {
@@ -734,7 +734,7 @@ final class ChatM3 {
                 View part = box.getChildAt(k);
                 if (part instanceof android.widget.Space) {
                     ViewGroup.LayoutParams sp = part.getLayoutParams();
-                    boolean middle = part == find(box, "x0u");
+                    boolean middle = part == find(box, "xj1");
                     int want = round ? 0 : (middle ? dp(unit, 8f) : dp(unit, 14f));
                     if (sp != null && sp.width != want) {
                         sp.width = want;
@@ -755,13 +755,13 @@ final class ChatM3 {
     // ------------------------------------------------------------------ the box a message is written in
 
     private static void input(View chat, final ProfileM3.Roles r, float unit) {
-        View slot = find(chat, "zn");
+        View slot = find(chat, "a3c");
         if (!(slot instanceof ViewGroup)) return;
         ViewGroup zone = (ViewGroup) slot;
-        View cameraBox = zone.findViewById(id(chat, "n9k"));
-        View camera = zone.findViewById(id(chat, "dhg"));
-        View field = zone.findViewById(id(chat, "lf9"));
-        View mic = zone.findViewById(id(chat, "lfm"));
+        View cameraBox = zone.findViewById(id(chat, "nfp"));
+        View camera = zone.findViewById(id(chat, "do6"));
+        View field = zone.findViewById(id(chat, "lly"));
+        View mic = zone.findViewById(id(chat, "lmb"));
         View edit = zone.findViewById(id(chat, "lf_"));
 
         // the camera: 48dp, a disc, the secondary container
@@ -797,7 +797,7 @@ final class ChatM3 {
                 field.setBackground(back);
             }
             View icons0 = field.findViewById(id(chat, "lfc"));
-            View sticker0 = icons0 == null ? null : icons0.findViewById(id(chat, "lff"));
+            View sticker0 = icons0 == null ? null : icons0.findViewById(id(chat, "lm5"));
             float edge = icons0 != null && sticker0 != null && sticker0.getRight() > 0
                     ? icons0.getLeft() + sticker0.getRight() + dp(unit, 4f) : -1f;
             back.set(r.high, 24f * unit, edge);

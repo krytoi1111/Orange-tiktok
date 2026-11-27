@@ -18,9 +18,8 @@ final class NativeRead {
  static String uid(Object user){return string(get(user,"getUid"));}
  static String aid(Object post){return string(get(post,"getAid"));}
  static Object item(Object component){
-  // 47.2.41: ReusedAssem.LLJJJJLIIL -> 1B0Z.LL is VideoItemParams.
-  Object payload=field(field(component,"LLJJJJLIIL"),"LL");if(payload!=null)return payload;
-  try{Class<?> type=Class.forName("com.bytedance.assem.arch.reused.ReusedAssem");return Class.forName("X.0cP2").getMethod("LIZ",type).invoke(null,component);}catch(Throwable ignored){return null;}
+  Object payload=field(field(component,"cellProxy"),"LL");if(payload!=null)return payload;
+  try{Class<?> type=Class.forName("com.bytedance.assem.arch.reused.ReusedAssem");return Class.forName("X.08FE").getMethod("LIZ",type).invoke(null,component);}catch(Throwable ignored){return null;}
  }
  static void floating(Object object,String name,float value)throws Exception{
   java.lang.reflect.Method method=object.getClass().getMethod(name,float.class);method.setAccessible(true);method.invoke(object,value);

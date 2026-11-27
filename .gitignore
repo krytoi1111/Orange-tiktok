@@ -24,3 +24,7 @@ tools/jadx/
 # Margy Helper's provider credential and private chat memory.
 /server/elisart.key
 /server/margyai.db*
+
+CLAUDE.md
+CLAUDE.local.md
+.claude/

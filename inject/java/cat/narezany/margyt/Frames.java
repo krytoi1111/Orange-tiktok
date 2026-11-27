@@ -283,7 +283,7 @@ public final class Frames {
         fieldsTried = true;
         try {
             Class<?> type = request.getClass();
-            // 47.2.41: X.1FSL, which is what FrescoImageLoaderImpl.display is given
+            // 47.2.41: X.08te, which is what FrescoImageLoaderImpl.display is given
             requestView = type.getField("LJJIJ");
             requestImage = type.getField("LJJIJIIJI");
             requestUrls = type.getField("LJJJI");

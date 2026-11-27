@@ -132,7 +132,7 @@ public final class Recalled {
         Method known = recall;
         if (known == null) {
             for (Method one : domain.getClass().getMethods()) {
-                if (one.getName().equals("LLJJIJI") && one.getParameterTypes().length == 3) { known = one; break; }
+                if (one.getName().equals("LLILIL") && one.getParameterTypes().length == 3) { known = one; break; }
             }
             if (known == null) throw new NoSuchMethodException("recall on " + domain.getClass());
             known.setAccessible(true);

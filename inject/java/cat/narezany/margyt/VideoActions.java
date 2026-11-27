@@ -34,7 +34,7 @@ public final class VideoActions {
   }
   return null;
  }
- private static final int[] SHARE={0x7f0a76eb,0x7f0a76d4,0x7f0a5f35};
+ private static final int[] SHARE={0x7f0a7887,0x7f0a7870,0x7f0a609a};
  private static final java.util.Map<View,Object> components=new java.util.WeakHashMap<View,Object>();
  /**
   * A finger came down. If it is on a video's share button, the button gets the mod's long press
@@ -60,7 +60,7 @@ public final class VideoActions {
   Object content=NativeRead.get(component,"getContentView");
   if(content instanceof View){View root=(View)content;components.put(root,component);View.OnLongClickListener hold=v->{Object post=NativeRead.get(NativeRead.item(component),"getAweme");show(v,post);return true;};
    root.setOnLongClickListener(hold);
-   for(int id:new int[]{0x7f0a76eb,0x7f0a76d4,0x7f0a5f35}){View target=root.findViewById(id);if(target!=null)target.setOnLongClickListener(hold);}
+   for(int id:new int[]{0x7f0a7887,0x7f0a7870,0x7f0a609a}){View target=root.findViewById(id);if(target!=null)target.setOnLongClickListener(hold);}
   }
  }
  private static void show(View anchor,final Object post){
@@ -70,7 +70,7 @@ public final class VideoActions {
   Context c=anchor.getContext();Panel panel=Panel.with(c,Skin.remembered(c),Text.VIDEO_ACTIONS);
    panel.item("download",Text.ACT_DOWNLOAD,Text.ACT_DOWNLOAD_HINT,()->chooseDownload(c,post));
  panel.item("play_circle",Text.ACT_PLAYBACK,Text.ACT_PLAYBACK_HINT,()->playback(c));
-  if(!SponsorBlock.photos(post))panel.item("fast_forward",Local.of("Отметить рекламу"),Local.of("Где автор рекламирует что-то в видео"),()->SponsorBlock.mark(c,post));
+  if(AdminPanel.owner()&&!SponsorBlock.photos(post))panel.item("fast_forward",Local.of("Отметить рекламу"),Local.of("Где автор рекламирует что-то в видео"),()->SponsorBlock.mark(c,post));
   panel.item("image",Text.SAVE_FRAME,Text.ACT_FRAME_HINT,()->FrameCapture.capture(selectedRow,NativeRead.aid(post)));
   panel.item("visibility_off",Text.ACT_HIDE,Text.ACT_HIDE_HINT,()->{
    Panel more=Panel.with(c,Skin.remembered(c),Text.ACT_HIDE);

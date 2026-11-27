@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 final class NativeBio {
     private static final java.util.Set<Object> callbacks=java.util.Collections.synchronizedSet(new java.util.HashSet<Object>());
     static Object service() throws Exception {
-        return Class.forName("X.14EI").getMethod("LJFF").invoke(null);
+        return Class.forName("X.036Y").getMethod("LJFF").invoke(null);
     }
     static Object current(String uid) throws Exception {
         Object active=service();

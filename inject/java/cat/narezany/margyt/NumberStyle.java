@@ -10,7 +10,7 @@ import java.util.Locale;
 /**
  * Counts written out: "1 234 567" in place of "1,2 млн".
  *
- * Two helpers in the target APK shorten counts: X.17GB.LIZ (localised) and X.16FO.LIZ / LIZIZ (K, M, B).
+ * Two helpers in the target APK shorten counts: X.00P5.LIZ (localised) and X.0L5U.LIZ / LIZIZ (K, M, B).
  * Three formats, chosen in the settings:
  *   0  as TikTok shortens them;
  *   1  always in full, grouped the way the phone's language groups thousands;
@@ -60,14 +60,14 @@ public final class NumberStyle {
 
     private static volatile Method localised, shortK, shortKAlt;
 
-    /** X.17GB.LIZ(number, style, ...): the localised short count. */
+    /** X.00P5.LIZ(number, style, ...): the localised short count. */
     public static CharSequence LIZ(Number number, Object format, int a, Boolean b, int c) {
         String written = full(number);
         if (written != null) return written;
         try {
             Method method = localised;
             if (method == null) {
-                method = Class.forName("X.17GB").getMethod("LIZ", Number.class, Class.forName("X.17CR"),
+                method = Class.forName("X.00P5").getMethod("LIZ", Number.class, Class.forName("X.00RD"),
                         int.class, Boolean.class, int.class);
                 localised = method;
             }
@@ -78,10 +78,10 @@ public final class NumberStyle {
         }
     }
 
-    /** X.16FO.LIZIZ(count): "1.2K". */
+    /** X.0L5U.LIZIZ(count): "1.2K". */
     public static String LIZIZ(long count) { return k("LIZIZ", count); }
 
-    /** X.16FO.LIZ(count). */
+    /** X.0L5U.LIZ(count). */
     public static String LIZ(long count) { return k("LIZ", count); }
 
     private static String k(String name, long count) {
@@ -90,7 +90,7 @@ public final class NumberStyle {
         try {
             Method method = name.equals("LIZ") ? shortKAlt : shortK;
             if (method == null) {
-                method = Class.forName("X.16FO").getMethod(name, long.class);
+                method = Class.forName("X.0L5U").getMethod(name, long.class);
                 if (name.equals("LIZ")) shortKAlt = method; else shortK = method;
             }
             return (String) method.invoke(null, count);

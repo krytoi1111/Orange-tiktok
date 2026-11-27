@@ -254,6 +254,7 @@ public class SettingsActivity extends Activity {
 
         setContentView(root);
         Design.page(this, root, skin.page);
+        if(getIntent().getBooleanExtra("margyt_quick",false))settingsGroup=QUICK_PAGE;
         rebuild();
         maybeAskForSupport();
         if(getIntent().getBooleanExtra("margyt_tutorial",false))root.postDelayed(()->Tutorial.show(this),350L);
@@ -278,6 +279,33 @@ public class SettingsActivity extends Activity {
     }
 
     private static final int STATS_PAGE = 96;
+    private static final int QUICK_PAGE = 95;
+
+    private void quickCard(View toggle, String note) {
+        LinearLayout card = card();
+        card.addView(toggle);
+        card.addView(quiet(note));
+        column.addView(wrap(card));
+    }
+
+    private void quickPage() {
+        if (MotionCues.available(this)) quickCard(liveToggleRow("animation", Local.of("Защита от укачивания"), MotionCues.enabled(),
+                on -> MotionCues.setEnabled(this, on)),
+                Local.of("Точки по краям экрана двигаются вместе с машиной, как на iPhone. Глазам становится понятно, что ты едешь, и меньше укачивает. Когда телефон не двигается, точки исчезают."));
+        quickCard(liveToggleRow("speed", Local.of("Режим производительности"), DevicePerformance.light(), DevicePerformance::setLight),
+                Local.of("Убирает живое размытие, вращение аватарок, градиенты и тяжёлую анимацию. Помогает, когда телефон греется или TikTok тормозит."));
+        quickCard(liveToggleRow("visibility_off", Local.of("Режим призрака"), Ghost.on(Ghost.KEY), on -> Ghost.set(Ghost.KEY, on)),
+                Local.of("Никто не увидит, что ты в сети, читаешь или печатаешь, смотрел историю или профиль. «В сети» спрячется после перезапуска TikTok."));
+        quickCard(liveToggleRow("fast_forward", Local.of("Спонсор-блок"), SponsorBlock.enabled(), on -> SponsorBlock.set(SponsorBlock.KEY_ON, on)),
+                Local.of("Куски, где автор что-то рекламирует, пропускаются сами, а вернуться можно кнопкой «Вернуть»."));
+        LinearLayout all = card();
+        all.addView(actionRow("tune", Local.of("Все настройки MargyT"), null, () -> {
+            if (navigating) return;
+            navigating = true;
+            Motion.navigate(column, 1f, () -> { settingsGroup = 0; settingsPage = null; page.scrollTo(0, 0); navigate(); navigating = false; });
+        }));
+        column.addView(wrap(all));
+    }
 
     private static String whole(long n) {
         return String.format(Locale.ROOT, "%,d", n).replace(',', '\u00A0');
@@ -664,12 +692,14 @@ public class SettingsActivity extends Activity {
     }
 
     void tutorialStep(int step) {
-        settingsGroup=step==1 ? 1 : step==2 ? 3 : step==3 ? 2 : 0;
-        if(step==1)accentOpen=true;
-        searchQuery="";rebuild();
-        String section=step==1 ? Text.ACCENT : step==2 ? BURN : step==3 ? Text.GRADIENT : null;
-        View target=section==null ? null : sectionTargets.get(section);
-        if(target!=null)page.post(()->page.smoothScrollTo(0,Math.max(0,target.getTop()-dp(20))));
+        String id=step>=0 && step<Text.TUTORIAL_PAGES.length ? Text.TUTORIAL_PAGES[step] : null;
+        Shelf open=shelf(id);
+        if(open!=null && Version.LITE && !shelvesOf(open.group).contains(open))open=null;
+        settingsGroup=open==null ? 0 : open.group;
+        settingsPage=open==null ? null : open.id;
+        searchQuery="";
+        if(page!=null)page.scrollTo(0,0);
+        rebuild();
     }
 
     @Override
@@ -723,6 +753,12 @@ public class SettingsActivity extends Activity {
             restoreScroll(0);
             return;
         }
+        if (settingsGroup == QUICK_PAGE) {
+            column.addView(title(Local.of("Быстрые настройки")));
+            quickPage();
+            restoreScroll(0);
+            return;
+        }
         if (settingsGroup == STATS_PAGE) {
             column.addView(title(Local.of("Статистика видео")));
             statsPage();
@@ -764,6 +800,12 @@ public class SettingsActivity extends Activity {
             if (!donateClosed && (!supporter() || bannerAlways())) column.addView(donateBanner());
             column.addView(groupNavigation());
             column.addView(wrap(actionRow("info",Local.of("Обучение"),null,() -> Tutorial.show(this))));
+            LinearLayout performance = card();
+            View row = liveToggleRow("speed", Local.of("Режим производительности"), DevicePerformance.light(),
+                    on -> { DevicePerformance.setLight(on); rebuild(); });
+            performance.addView(row);
+            if (row instanceof LinearLayout) info((LinearLayout) row, Local.of("Облегчает мод для слабых телефонов. Стекло и Fluent рисуются без живого размытия, градиент Вайс-Сити становится ровным цветом, выключаются вращение аватарок, размытие движения и анимации интерфейса, а Ambient и поиск рекламы по звуку по умолчанию выключены.\n\nНа телефонах, которые умеют только 32 бита, режим включён сам, но его можно выключить. Часть изменений применится после перезапуска."));
+            column.addView(wrap(performance));
             column.addView(versions());
             showRestartBar();
             restoreScroll(0);
@@ -1144,7 +1186,7 @@ public class SettingsActivity extends Activity {
                 burnArt.burn(true, Dim.strength(), on).settle();
             }));
         }
-        burn.addView(quiet(Local.of("Глаз в ленте включает и выключает приглушение на лету.")));
+        burn.addView(quiet(Local.of("Глаз в ленте включает и выключает приглушение. При каждом запуске TikTok оно выключено, пока не нажмёшь на глаз.")));
         column.addView(wrap(burn));
 
         column.addView(section(Text.DOWNLOADS));
@@ -1461,7 +1503,7 @@ public class SettingsActivity extends Activity {
             SponsorBlock.set(SponsorBlock.KEY_ON, on);
             rebuildAfterSwitchAnimation();
         }));
-        sponsor.addView(quiet(Local.of("Куски, где автор что-то рекламирует, пропускаются сами, а вернуться можно кнопкой «Вернуть». Отметить рекламу: зажми «Поделиться» и выбери «Отметить рекламу». Нужен подтверждённый аккаунт.")));
+        sponsor.addView(quiet(Local.of("Куски, где автор что-то рекламирует, пропускаются сами, а вернуться можно кнопкой «Вернуть». Рекламу в роликах отмечает Нарезанный.")));
         if (SponsorBlock.enabled()) {
             sponsor.addView(line());
             sponsor.addView(liveToggleRow("fast_forward", Local.of("Пропускать рекламу"), SponsorBlock.skipOn(),
@@ -1901,6 +1943,59 @@ public class SettingsActivity extends Activity {
      * At the head of the badge list because nothing under it saves until this
      * is done, and because the reason is worth seeing once.
      */
+    private View giftRow() {
+        LinearLayout row = row();
+        row.setPadding(dp(16), 0, dp(16), 0);
+        row.addView(icon("star"));
+        LinearLayout text = new LinearLayout(this);
+        text.setOrientation(LinearLayout.VERTICAL);
+        text.addView(label(Local.of("Подарочный код")));
+        text.addView(detail(Local.of("Введи код и получи то, что к нему привязано")));
+        row.addView(text, grow());
+        row.setOnClickListener(v -> askGiftCode());
+        return sized(row, 64);
+    }
+
+    private void askGiftCode() {
+        if (!Proof.proved()) {
+            Screen.say(Local.of("Сначала подтверди аккаунт, код привяжется к нему."));
+            proveAccount();
+            return;
+        }
+        final Panel panel = Panel.with(this, skin, Local.of("Подарочный код"));
+        panel.text(Local.of("Введи код целиком, например ABCD-EFGH-JKLM. Один код можно активировать один раз."));
+        final android.widget.EditText field = panel.field("XXXX-XXXX-XXXX");
+        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
+                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        panel.primaryKeepOpen(Local.of("Активировать"), () -> {
+            String code = field.getText().toString().trim();
+            if (code.length() < 12) {
+                Screen.say(Local.of("В коде 12 знаков."));
+                return;
+            }
+            panel.busy(true, Local.of("Проверяю код..."));
+            GiftCode.redeem(code, (ok, said) -> {
+                panel.busy(false, null);
+                if (Mine.PROVE.equals(said)) {
+                    panel.close();
+                    proveAccount();
+                    return;
+                }
+                if (ok) {
+                    panel.close();
+                    new ModDialog.Builder(this).setTitle(Local.of("Подарок получен")).setMessage(said)
+                            .setPositiveButton(Text.CLOSE, null).show();
+                    ordering = null;
+                    Mine.ask(this::rebuild);
+                    return;
+                }
+                Screen.say(said);
+            });
+        });
+        panel.quiet(Text.CANCEL, null);
+        panel.show();
+    }
+
     private View proveRow() {
         boolean done = Proof.proved();
         LinearLayout row = row();
@@ -1914,6 +2009,12 @@ public class SettingsActivity extends Activity {
         row.addView(text, grow());
 
         if (!done) row.setOnClickListener(v -> proveAccount());
+        else row.setOnClickListener(v -> new ModDialog.Builder(this)
+                .setTitle(Local.of("Сбросить подтверждение?"))
+                .setMessage(Local.of("Аккаунт придётся подтвердить заново. Значки и градиент останутся."))
+                .setPositiveButton(Local.of("Сбросить"), (d, w) -> { Proof.reset(); ordering = null; rebuild(); })
+                .setNegativeButton(Text.CANCEL, null)
+                .show());
         return sized(row, 64);
     }
 
@@ -1923,6 +2024,25 @@ public class SettingsActivity extends Activity {
      * where doing it by itself did not work.
      */
     private void proveAccount() {
+        if (CommentProof.available()) {
+            Screen.say(Text.PROVE_COMMENT_GOING);
+            CommentProof.start((proved, said) -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (proved) {
+                    Screen.say(Text.PROVE_OK);
+                    ordering = null;
+                    Mine.ask(this::rebuild);
+                    rebuild();
+                    return;
+                }
+                proveByBio();
+            });
+            return;
+        }
+        proveByBio();
+    }
+
+    private void proveByBio() {
         if (!BioProof.available()) {
             proveByHand();
             return;
@@ -2444,6 +2564,7 @@ public class SettingsActivity extends Activity {
         if (Mine.tookFresh() && !rearranged) ordering = null;
         if (ordering == null) ordering = Mine.held();
         rows.addView(proveRow());
+        rows.addView(giftRow());
         if (ordering.isEmpty()) {
             rows.addView(quiet(Mine.everAsked() ? Text.MINE_NONE : Text.MINE_WAIT));
             return rows;
@@ -5717,7 +5838,7 @@ public class SettingsActivity extends Activity {
     private View shelfList(java.util.List<Shelf> pages) {
         LinearLayout list = card();
         // 2.4: a shelf of many pages shows its first four, the ones most looked for, and the rest behind "more"
-        final boolean fold = settingsGroup != 8 && pages.size() > 5;
+        final boolean fold = false;
         final java.util.List<View> later = new java.util.ArrayList<>();
         for (int n = 0; n < pages.size(); n++) {
             final Shelf one = pages.get(n);
@@ -5941,6 +6062,7 @@ public class SettingsActivity extends Activity {
     private void goBack() {
         if(navigating)return;
         if (settingsGroup == STATS_PAGE) { finish(); return; }
+        if (settingsGroup == QUICK_PAGE) { finish(); return; }
         if (searchQuery.length() > 0) { searchQuery = ""; rebuild(); }
         else if (settingsPage != null && shelvesOf(settingsGroup).size() > 1) {
             navigating=true;Motion.navigate(column,-1f,()->{settingsPage=null;navigate();navigating=false;});

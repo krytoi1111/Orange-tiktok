@@ -8,9 +8,7 @@ package cat.narezany.margyt;
 public final class TabChange {
     private TabChange() {}
 
-    /** X.0VdL.LIZ(message, extra): the tab log. */
-    public static void LIZ(Object log, String message, Object extra) {}
+    public static void LIZIZ(Object log, String message, Object extra) {}
 
-    /** X.051c.LJI(tag, message): the feed tab's log. */
     public static void LJI(String tag, String message) {}
 }

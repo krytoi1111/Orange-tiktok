@@ -196,7 +196,7 @@ public final class Feed {
     public static List getItems(FeedItemList page) {
         if (page == null) return null;
         // the video left off last time goes first, once (VideoResume)
-        VideoResume.into(page.getItems());
+        VideoResume.into(page);
         long probe = Probe.start();
         List out = without(page.getItems());
         Probe.stop(Probe.FEED, probe);

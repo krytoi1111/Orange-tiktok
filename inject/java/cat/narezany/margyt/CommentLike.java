@@ -35,7 +35,7 @@ public final class CommentLike {
         try {
             Method method = nativeEnabled;
             if (method == null) {
-                method = Class.forName("X.0oOe").getMethod("LIZ");
+                method = Class.forName("X.0G2p").getMethod("LIZ");
                 nativeEnabled = method;
             }
             return Boolean.TRUE.equals(method.invoke(null));

@@ -92,7 +92,7 @@ final class ProfileHead {
     static void prepare(ViewGroup column, int modernHeadId) {
         if (column.getTag(STATE) instanceof State || column.findViewById(modernHeadId) != null) return;
         View avatar = null, info = null;
-        int avatarId = id(column, "bms"), nameId = id(column, "t75"), statId = id(column, "t7t");
+        int avatarId = id(column, "bti"), nameId = id(column, "t75"), statId = id(column, "tl6");
         for (int i = 0; i < column.getChildCount(); i++) {
             View child = column.getChildAt(i);
             if (avatarId != 0 && child.findViewById(avatarId) != null) avatar = child;
@@ -110,7 +110,7 @@ final class ProfileHead {
         LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         place.setMargins(Math.round(8 * d), 0, Math.round(12 * d), Math.round(4 * d));
         header.setLayoutParams(place);
-        State state = new State(avatar, info, header, info.findViewById(id(column, "t9f")), info.findViewById(id(column, "t9_")));
+        State state = new State(avatar, info, header, info.findViewById(id(column, "tms")), info.findViewById(id(column, "tmm")));
         column.setTag(STATE, state);
         column.removeView(avatar);
         column.removeView(info);
@@ -122,7 +122,7 @@ final class ProfileHead {
         details.setOrientation(LinearLayout.VERTICAL);
         details.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         header.addView(details, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        View name = info.findViewById(id(column, "t9e"));
+        View name = info.findViewById(id(column, "tmr"));
         if (name == null) name = info.findViewById(nameId);
         LinearLayout nameLine = new LinearLayout(column.getContext());
         nameLine.setGravity(Gravity.CENTER_VERTICAL);
@@ -144,7 +144,7 @@ final class ProfileHead {
         for (View counter : counters) {
             move(counter, stats, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f), state);
             align(counter, state.alignments);
-            fitStat(counter, statId, id(column, "t7s"));
+            fitStat(counter, statId, id(column, "tl5"));
         }
         column.addView(header, Math.min(state.avatar.index, column.getChildCount()));
     }

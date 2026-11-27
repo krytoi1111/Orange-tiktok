@@ -49,7 +49,7 @@ final class LiveGlass {
 
     static boolean available() {
         // the live glass reads what is under it every frame: a weak phone keeps the plain frosted look
-        return android.os.Build.VERSION.SDK_INT >= 31 && !DevicePerformance.limited(Margy.context());
+        return android.os.Build.VERSION.SDK_INT >= 31 && !DevicePerformance.limited(Margy.context()) && !CommentStyle.anyOpen();
     }
 
     private final RenderNode source = new RenderNode("margyt-glass-under");
