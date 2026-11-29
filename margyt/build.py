@@ -52,13 +52,13 @@ ALARM_ACTIONS = [
 # builds the list -- but the screen has to still be called this for the mod to
 # recognise it, so the build checks rather than hopes.
 TIKTOK_SETTINGS = "com.ss.android.ugc.aweme.setting.ui.SettingContainerActivity"
-ORANGE = 0xFFFF8A00   # the colour TikTok's pink becomes, unless --accent says otherwise
-LABEL = "Orange"
+ORANGE = 0xFF55555A   # graphite: the neutral TikTok's pink becomes, unless --accent says otherwise
+LABEL = "TikTok Click"
 
 # The screen has no launcher entry of its own -- it is opened from the row in
 # TikTok's settings -- but an activity still wants a label: it is what the
 # recents card and any "open with" list show.
-SETTINGS_LABEL = "Orange settings"
+SETTINGS_LABEL = "Click settings"
 SETTINGS_THEME = "Theme_DeviceDefault_Light_NoActionBar"
 
 # what a renamed provider authority ends in, so two mods of the same app can
@@ -249,9 +249,9 @@ class Build:
         # where MargyCode asks to be let in: a window over whatever's on screen, 0x01030010 is Theme.Translucent.NoTitleBar
         manifest_module.add_activity(manifest, PACKAGE + ".DevLinkActivity", SETTINGS_LABEL, 0x01030010)
         # a .mtp opened from a file manager comes to the mod (Theme.NoDisplay: it only hands the file on)
-        manifest_module.add_file_opener(manifest, PACKAGE + ".PluginOpenActivity", "Плагин Orange", 0x01030055, "mtp", ["application/octet-stream", "application/zip", "application/x-zip-compressed"])
+        manifest_module.add_file_opener(manifest, PACKAGE + ".PluginOpenActivity", "Плагин Click", 0x01030055, "mtp", ["application/octet-stream", "application/zip", "application/x-zip-compressed"])
         # and a .mtui, an interface style somebody made (UiStyle)
-        manifest_module.add_file_opener(manifest, PACKAGE + ".StyleOpenActivity", "Стиль Orange", 0x01030055, "mtui", ["application/octet-stream", "application/json", "text/plain"])
+        manifest_module.add_file_opener(manifest, PACKAGE + ".StyleOpenActivity", "Стиль Click", 0x01030055, "mtui", ["application/octet-stream", "application/json", "text/plain"])
         # Margy Store under its new name and its old one: without this Android 11
         # and later will not tell the mod whether the store is there at all
         manifest_module.add_queries(manifest, ["cat.narezany.store", "cat.narezany.patcher", "cat.narezany.margycode"])
@@ -651,32 +651,11 @@ class Build:
 
     #: what ships, in the order the settings show them
     ICONS = [
-        ("grafiti", "Графити"),
-        ("shine", "Блестящий"),
-        ("tiktok", "Косплей на ТикТок"),
-        ("materialyou", "Margyrial You"),
-        ("material3", "Margyrial 3"),
-        ("doodle", "Doodle"),
-        ("glitch", "Глитч"),
-        ("google", "Google"),
-        ("dotted", "Точечная"),
-        ("terminal", "Терминал"),
-        ("yaai", "You are an idiot!"),
-        ("deltamargyt", "Deltamargyt"),
-        ("mteam", "Mteam"),
-        ("deled", "сиводня йа нарисават картино"),
-        ("margytcraft", "MargyTcraft"),
-        ("tigr", "айй тигрр"),
-        ("govno", "че за говно"),
-        ("glamour", "Гламурная"),
-        ("tilcayo", "Толстый тилкайо"),
-        # redrawn in 2.1.0. New ones go at the end: a launcher entry is named
-        # by its place here, and a place that changed would change the icon of
-        # whoever had picked it. The old two stay as they were, under Legacy
-        ("margyrialyou", "Margyrial You"),
-        ("margyrial3", "Margyrial 3"),
-        # 2.3.0: the default is the Vice City picture now, so the mint note is a choice like the others
-        ("classic", "Обычный Orange"),
+        ("clickgram", "ClickGram"),
+        ("clickcraft", "ClickCraft"),
+        ("clicktube", "ClickTube"),
+        ("lowclick", "Low Click"),
+        ("liquidglass", "Жидкое стекло"),
     ]
 
     ICON_PACKAGE = 0x30

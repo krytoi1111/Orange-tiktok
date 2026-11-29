@@ -60,7 +60,7 @@ final class GhostMode {
 
  static Object proxy(Class<?> face,Object delegate,java.util.function.BiFunction<Method,Object[],Boolean> suppress,java.util.function.Function<Method,Object> substitute){
   return Proxy.newProxyInstance(face.getClassLoader(),new Class<?>[]{face},(p,m,a)->{
-   if(m.getDeclaringClass()==Object.class){switch(m.getName()){case "equals":return p==a[0];case "hashCode":return System.identityHashCode(p);case "toString":return "Orange privacy adapter";}}
+   if(m.getDeclaringClass()==Object.class){switch(m.getName()){case "equals":return p==a[0];case "hashCode":return System.identityHashCode(p);case "toString":return "Click privacy adapter";}}
    if(suppress.apply(m,a))return substitute.apply(m);
    return GhostReflect.invoke(m,delegate,a);
   });
@@ -79,7 +79,7 @@ final class GhostMode {
   // Resolve the local cancellation publisher before installing. Never return null or a fabricated server success.
   final Object canceled;
   if(channel.equals("profiles"))canceled=GhostReflect.type("X.19ZK").getMethod("LJJJJJ",Iterable.class).invoke(null,Collections.emptyList());
-  else canceled=GhostReflect.type("X.19X3").getMethod("LJIILLIIL",Throwable.class).invoke(null,new CancellationException("Orange: story view not sent"));
+  else canceled=GhostReflect.type("X.19X3").getMethod("LJIILLIIL",Throwable.class).invoke(null,new CancellationException("Click: story view not sent"));
   Object value=proxy(GhostReflect.type(face),original,(m,a)->{boolean stop=m.getName().equals(method)&&enabled(channel);if(stop)hit(channel);return stop;},m->canceled);
   patch(service,field,value);
  }

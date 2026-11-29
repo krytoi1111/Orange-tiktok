@@ -1,4 +1,4 @@
-name: Build Orange
+name: Build TikTok Click
 
 on:
   workflow_dispatch:
@@ -44,12 +44,12 @@ jobs:
       - name: Offline tests
         run: python3 -m unittest discover tests || true
 
-      - name: Build Orange
+      - name: Build TikTok Click
         run: bash build.sh tiktok.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: orange-apk
+          name: click-apk
           path: build/orange.apk
           if-no-files-found: error
           retention-days: 14

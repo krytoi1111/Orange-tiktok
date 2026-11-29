@@ -735,7 +735,7 @@ public final class Popup {
                     (android.content.ClipboardManager)
                             context.getSystemService(Context.CLIPBOARD_SERVICE);
             if (board != null) {
-                board.setPrimaryClip(android.content.ClipData.newPlainText("Orange", text));
+                board.setPrimaryClip(android.content.ClipData.newPlainText("Click", text));
             }
         } catch (Throwable ignored) {
         }

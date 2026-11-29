@@ -34,7 +34,7 @@ public final class Updater {
 
     private Updater() {}
 
-    // Orange has no update feed of its own yet. Put the https address of your own version.json
+    // Click has no update feed of its own yet. Put the https address of your own version.json
     // here (same format as MargyT's) to switch update offers on; empty keeps them off.
     private static final String SOURCE = "";
 
@@ -220,8 +220,8 @@ public final class Updater {
 
     /** The store as it is called now, then as it was until 2.1, when it moved to its own key. */
     static final String[] STORE_PACKAGES = {"cat.narezany.store", "cat.narezany.patcher"};
-    private static final String STORE_PAGE = "https://margy.narez.xyz/app/margyt";
-    private static final String STORE_APK = "https://margy.narez.xyz/get";
+    private static final String STORE_PAGE = "https://t.me/ttclickmod";
+    private static final String STORE_APK = "https://t.me/ttclickmod";
 
     /** Which of the store's names is on the phone, or null. */
     static String storePackage(Context context) {
@@ -283,7 +283,7 @@ public final class Updater {
         final Context context=caller.getApplicationContext();
         final String url=where;
         final File apk = file(context);
-        final DownloadTasks.Control control=DownloadTasks.begin("update",Local.of("Обновление Orange"),Local.of("Мод"),()->fetch(context));
+        final DownloadTasks.Control control=DownloadTasks.begin("update",Local.of("Обновление Click"),Local.of("Мод"),()->fetch(context));
         Net.away("update apk", new Runnable() {
             @Override
             public void run() {

@@ -41,7 +41,7 @@ public final class Badge {
     private Badge() {}
 
     /** The colour of the mod's own note, when a badge names none. */
-    private static final int MINT = 0xFFFF8A00;
+    private static final int MINT = 0xFFEDEDED;
 
     private static volatile Drawable note;
     private static volatile boolean noteTried;
@@ -516,9 +516,9 @@ public final class Badge {
 
         @Override
         public void onClick(View widget) {
-            if (Version.TEST || Version.LITE) android.util.Log.i("Orange", "badge: tapped, in " + widget.getContext());
+            if (Version.TEST || Version.LITE) android.util.Log.i("Click", "badge: tapped, in " + widget.getContext());
             String head = badge.title != null && badge.title.length() > 0
-                    ? badge.title : "Orange";
+                    ? badge.title : "Click";
             Popup.show(widget.getContext(), head, badge.text, badge.button,
                     large(widget, badge));
         }
@@ -560,7 +560,7 @@ public final class Badge {
             int action = event.getAction();
             if (action == MotionEvent.ACTION_DOWN) {
                 pressed = span(v, event) != null;
-                if (Version.TEST || Version.LITE) android.util.Log.i("Orange", "badge: a touch on a name, on the badge: " + pressed);
+                if (Version.TEST || Version.LITE) android.util.Log.i("Click", "badge: a touch on a name, on the badge: " + pressed);
                 return pressed;
             }
             if (!pressed) return false;

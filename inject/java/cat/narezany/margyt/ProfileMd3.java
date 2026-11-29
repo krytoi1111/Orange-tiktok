@@ -54,7 +54,7 @@ final class ProfileMd3 {
                 ProfileHead.restore(column);
             }
         } catch (Throwable error) {
-            android.util.Log.e("Orange-md3", "column", error);
+            android.util.Log.e("Click-md3", "column", error);
             Diary.detail("profile md3: " + error);
         }
     }
@@ -470,7 +470,7 @@ final class ProfileMd3 {
         }
         TextView words = new TextView(c);
         TextView title = firstText(plate);
-        words.setText(title == null ? "Orange" : title.getText());
+        words.setText(title == null ? "Click" : title.getText());
         words.setTextColor(Md3.ink(fill));
         words.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         words.setSingleLine(true);
@@ -491,7 +491,7 @@ final class ProfileMd3 {
     private static void showPlate(Context context, View plate) {
         List<String> lines = new ArrayList<>();
         plateText(plate, lines);
-        String title = lines.isEmpty() ? "Orange" : lines.remove(0);
+        String title = lines.isEmpty() ? "Click" : lines.remove(0);
         StringBuilder body = new StringBuilder();
         for (String line : lines) {
             if (body.length() > 0) body.append('\n');

@@ -15,7 +15,7 @@ final class MaterialSeeds {
 
     private MaterialSeeds() {}
 
-    /** 0 is the wallpaper; the rest are seeds, orange first (the default in Orange). */
+    /** 0 is the wallpaper; the rest are seeds, orange first (the default in Click). */
     static final int[] SEEDS = {0, 0xFFFF8A00, 0xFF6750A4, 0xFF4285F4, 0xFF00897B, 0xFF43A047, 0xFFFBC02D,
             0xFFFB8C00, 0xFFE53935, 0xFFD81B60, 0xFF8E24AA, 0xFF6D4C41, 0xFF546E7A};
 

@@ -1,0 +1,50 @@
+-- TikTok Click: бейджи. Выполнить целиком в Supabase -> SQL Editor.
+
+create table if not exists public.badge (
+  id      text primary key,            -- 'sponsor', 'developer', ...
+  title   text not null default '',    -- заголовок окна бейджа
+  text    text not null default '',    -- текст в окне бейджа
+  button  text not null default '',    -- подпись кнопки (пусто = «Закрыть»)
+  colour  text not null default '',    -- hex без #, пусто = картинка как есть
+  image   text not null default '',    -- 'builtin:sponsor' или путь в bucket 'badges'
+  sort    int  not null default 0
+);
+
+create table if not exists public.held (
+  badge_id   text not null references public.badge(id) on delete cascade,
+  uid        text not null check (uid ~ '^[0-9]{10,25}$'),   -- числовой ID аккаунта TikTok
+  granted_at timestamptz not null default now(),
+  note       text not null default '',
+  primary key (badge_id, uid)
+);
+
+-- кто админ: пользователи из Authentication, добавленные сюда
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+
+alter table public.badge  enable row level security;
+alter table public.held   enable row level security;
+alter table public.admins enable row level security;
+
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.admins where user_id = auth.uid());
+$$;
+
+-- читать и писать бейджи может только админ; приложение читает через Edge Function
+drop policy if exists badge_admin  on public.badge;
+drop policy if exists held_admin   on public.held;
+drop policy if exists admins_self  on public.admins;
+create policy badge_admin on public.badge for all using (public.is_admin()) with check (public.is_admin());
+create policy held_admin  on public.held  for all using (public.is_admin()) with check (public.is_admin());
+create policy admins_self on public.admins for select using (user_id = auth.uid());
+
+insert into public.badge (id, title, text, button, image, sort) values
+  ('developer', 'Разработчик', 'Разработчик TikTok Click', '', 'builtin:developer', 0),
+  ('sponsor',   'Спонсор',     'Спонсор TikTok Click',     '', 'builtin:sponsor',   1)
+on conflict (id) do nothing;
+
+-- ПОСЛЕ создания своего пользователя в Authentication -> Users:
+--   insert into public.admins (user_id)
+--   select id from auth.users where email = 'ВАШ_EMAIL';

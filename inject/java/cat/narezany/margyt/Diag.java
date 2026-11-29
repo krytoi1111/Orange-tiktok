@@ -27,7 +27,7 @@ final class Diag {
     static synchronized void say(String line) {
         if (!ON || said > 800) return;
         said++;
-        android.util.Log.e("Orange", "diag " + line);
+        android.util.Log.e("Click", "diag " + line);
         try {
             if (file == null) {
                 java.io.File dir = Margy.context().getExternalFilesDir(null);

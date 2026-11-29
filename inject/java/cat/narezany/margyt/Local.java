@@ -46,7 +46,7 @@ final class Local {
         add("Мои значки", "Мої значки", "My badges");
         add("Получить", "Отримати", "Get");
         add("Уже у тебя", "Вже в тебе", "Already yours");
-        add("Поддержать разработку Orange. Вместе со значком даётся золотая рамка на аватарку и градиент ника.", "Підтримати розробку Orange. Разом зі значком дається золота рамка на аватарку й градієнт ніка.", "Support the making of Orange. The badge comes with a golden frame for your avatar and a gradient nick.");
+        add("Поддержать разработку Click. Вместе со значком даётся золотая рамка на аватарку и градиент ника.", "Підтримати розробку Click. Разом зі значком дається золота рамка на аватарку й градієнт ніка.", "Support the making of Click. The badge comes with a golden frame for your avatar and a gradient nick.");
         add("Поддержать", "Підтримати", "Support");
         add("Сейчас у тебя монет: ", "Зараз у тебе монет: ", "Your coins now: ");
         add("Накопить 75 000 монет в Деп калькуляторе и купить на них значок.", "Накопичити 75 000 монет у Деп калькуляторі й купити за них значок.", "Save up 75,000 coins in the Dep Calculator and buy the badge with them.");
@@ -55,7 +55,7 @@ final class Local {
         add("Ввести код", "Ввести код", "Enter the code");
         add("Открыть Margy Chat", "Відкрити Margy Chat", "Open Margy Chat");
         add("Код из Margy Chat", "Код із Margy Chat", "The code from Margy Chat");
-        add("Его показывает Margy Chat в настройках, в разделе «Аккаунт»: «Привязать Orange». Код живёт 15 минут.", "Його показує Margy Chat у налаштуваннях, у розділі «Акаунт»: «Прив'язати Orange». Код живе 15 хвилин.", "Margy Chat shows it in its settings, under Account: Link Orange. A code lasts 15 minutes.");
+        add("Его показывает Margy Chat в настройках, в разделе «Аккаунт»: «Привязать Click». Код живёт 15 минут.", "Його показує Margy Chat у налаштуваннях, у розділі «Акаунт»: «Прив'язати Click». Код живе 15 хвилин.", "Margy Chat shows it in its settings, under Account: Link Click. A code lasts 15 minutes.");
         add("Получить значок", "Отримати значок", "Get the badge");
         add("В коде 6 букв и цифр", "У коді 6 літер і цифр", "The code is 6 letters and digits");
         add("Значок «Выжил в Margy Chat» твой", "Значок «Вижив у Margy Chat» твій", "The Survived Margy Chat badge is yours");
@@ -69,13 +69,13 @@ final class Local {
         add("MargyCode подключён", "MargyCode підключено", "MargyCode is connected");
         add("Его агент пишет и ставит плагины. Нажми, чтобы отключить", "Його агент пише й ставить плагіни. Натисни, щоб вимкнути", "Its agent writes and installs plugins. Tap to disconnect");
         add("Писать плагины через ИИ", "Писати плагіни через ШІ", "Write plugins with AI");
-        add("Установи MargyCode и подключи Orange в его настройках. Агент сам напишет плагин и проверит его прямо на телефоне", "Встанови MargyCode і підключи Orange у його налаштуваннях. Агент сам напише плагін і перевірить його прямо на телефоні", "Install MargyCode and connect Orange in its settings. The agent writes the plugin and tests it right on the phone");
+        add("Установи MargyCode и подключи Click в его настройках. Агент сам напишет плагин и проверит его прямо на телефоне", "Встанови MargyCode і підключи Click у його налаштуваннях. Агент сам напише плагін і перевірить його прямо на телефоні", "Install MargyCode and connect Click in its settings. The agent writes the plugin and tests it right on the phone");
         add("MargyCode не установлен, он есть в Margy Store", "MargyCode не встановлено, він є в Margy Store", "MargyCode isn't installed. It's in Margy Store");
         add("Рамки аватарки", "Рамки аватарки", "Avatar frames");
         add("Рамка вокруг аватарки, её видят все с модом", "Рамка навколо аватарки, її бачать усі з модом", "A frame round your avatar, for everyone with the mod");
         add("Точки на экране, чтобы не тошнило в дороге", "Крапки на екрані, щоб не нудило в дорозі", "Dots on the screen so you don't get sick on the road");
         add("Пока рамок нет. Рамка приходит вместе со значком: золотая за значок поддержавшего.", "Поки рамок немає. Рамка приходить разом зі значком: золота за значок того, хто підтримав.", "No frames yet. A frame comes with a badge: the golden one with the supporter badge.");
-        add("Рамка одна: включишь другую, эта снимется. Её видят все, у кого Orange 2.2.1 или новее.", "Рамка одна: увімкнеш іншу, ця зніметься. Її бачать усі, у кого Orange 2.2.1 або новіший.", "One frame at a time: turn on another and this one comes off. Everyone with Orange 2.2.1 or later sees it.");
+        add("Рамка одна: включишь другую, эта снимется. Её видят все, у кого Click 2.2.1 или новее.", "Рамка одна: увімкнеш іншу, ця зніметься. Її бачать усі, у кого Click 2.2.1 або новіший.", "One frame at a time: turn on another and this one comes off. Everyone with Click 2.2.1 or later sees it.");
         add("Сохранять удалённые сообщения", "Зберігати видалені повідомлення", "Keep deleted messages");
         add("Если собеседник удалит сообщение, у тебя оно останется, только станет полупрозрачным. Только те, что успели дойти до телефона.", "Якщо співрозмовник видалить повідомлення, у тебе воно залишиться, тільки стане напівпрозорим. Лише ті, що встигли дійти до телефона.", "If someone deletes a message, you keep it, just see-through. Only those that reached the phone first.");
         add("Защита от укачивания", "Захист від заколисування", "Motion sickness protection");
@@ -198,7 +198,7 @@ final class Local {
         add("Поделиться статистикой", "Поділитися статистикою", "Share the stats");
         add("Загружаю…", "Завантажую…", "Loading…");
         add("Истории пока мало: точки добавляются,", "Історії поки мало: точки додаються,", "Not much history yet: points are added");
-        add("когда ролик смотрят люди с Orange.", "коли ролик дивляться люди з Orange.", "when people with Orange watch it.");
+        add("когда ролик смотрят люди с Click.", "коли ролик дивляться люди з Click.", "when people with Click watch it.");
         add("назад", "тому", "ago");
         add("в час", "на годину", "an hour");
         add("Динамика", "Динаміка", "Over time");
@@ -300,7 +300,7 @@ final class Local {
         add("Автор LotusTok: призрак, папки, редактор интерфейса, анимация набора и другое", "Автор LotusTok: привид, папки, редактор інтерфейсу, анімація набору та інше", "Made LotusTok: the ghost, folders, the interface editor, the typing animation and more");
         add("Плагин для MargyT: из него призрак и длинные комментарии", "Плагін для MargyT: з нього привид і довгі коментарі", "A MargyT plugin: the ghost and long comments come from it");
         add("Часть дизайна MargyT", "Частина дизайну MargyT", "Some of the MargyT design");
-        add("Orange — изменённая версия MargyT (GPL-3.0). Её сделал не автор MargyT (narezany), и он за неё не отвечает.", "Orange — змінена версія MargyT (GPL-3.0). Її зробив не автор MargyT (narezany), і він за неї не відповідає.", "Orange is a modified version of MargyT (GPL-3.0). It was not made by the author of MargyT (narezany), who is not responsible for it.");
+        add("Click — изменённая версия MargyT (GPL-3.0). Её сделал не автор MargyT (narezany), и он за неё не отвечает.", "Click — змінена версія MargyT (GPL-3.0). Її зробив не автор MargyT (narezany), і він за неї не відповідає.", "Click is a modified version of MargyT (GPL-3.0). It was not made by the author of MargyT (narezany), who is not responsible for it.");
         add("Изменённая версия MargyT: сделана не автором MargyT", "Змінена версія MargyT: зроблена не автором MargyT", "A modified version of MargyT: not made by its author");
         add("Код плагина не удалось разобрать: ",
                 "Код плагіна не вдалося розібрати: ",
@@ -1056,9 +1056,9 @@ final class Local {
         add("Каталог плагинов",
                 "Каталог плагінів",
                 "Plugin catalog");
-        add("Каталог Orange подключён по умолчанию. Можно указать другой HTTPS JSON-каталог; пустой адрес отключает магазин.",
-                "Каталог Orange підключено за замовчуванням. Можна вказати інший HTTPS JSON-каталог; порожня адреса вимикає магазин.",
-                "Orange's catalog is connected by default. You can give another HTTPS JSON catalog; an empty address switches the store off.");
+        add("Каталог Click подключён по умолчанию. Можно указать другой HTTPS JSON-каталог; пустой адрес отключает магазин.",
+                "Каталог Click підключено за замовчуванням. Можна вказати інший HTTPS JSON-каталог; порожня адреса вимикає магазин.",
+                "Click's catalog is connected by default. You can give another HTTPS JSON catalog; an empty address switches the store off.");
         add("Серии",
                 "Серії",
                 "Streaks");
@@ -1107,9 +1107,9 @@ final class Local {
         add("Без расписания",
                 "Без розкладу",
                 "No schedule");
-        add("Обновление Orange",
-                "Оновлення Orange",
-                "Orange update");
+        add("Обновление Click",
+                "Оновлення Click",
+                "Click update");
         add(" с",
                 " с",
                 " s");

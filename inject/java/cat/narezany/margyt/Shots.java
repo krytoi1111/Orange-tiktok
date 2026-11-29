@@ -63,7 +63,7 @@ final class Shots {
         "Толстый тилкайо",
         "Margyrial You",
         "Margyrial 3",
-        "Обычный Orange",
+        "Обычный Click",
     };
 
     static final String[] COMPONENTS = {

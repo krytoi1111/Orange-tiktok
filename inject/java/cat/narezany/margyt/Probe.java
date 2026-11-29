@@ -79,7 +79,7 @@ final class Probe {
         }
         if (all >= 1000000L) {
             // as an error, because this phone keeps nothing quieter from an app
-            android.util.Log.e("Orange", "in " + since + "ms the mod took "
+            android.util.Log.e("Click", "in " + since + "ms the mod took "
                     + all / 100000L / 10f + "ms: " + line);
         }
     }

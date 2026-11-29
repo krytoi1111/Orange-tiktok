@@ -71,7 +71,7 @@ final class Text {
     static final String DL_LOW=pick("Минимальное доступное","Мінімальна доступна","Lowest available");
     static final String DL_AUDIO=pick("Только звук","Лише звук","Audio only");
     static final String FRAME_QUALITY=pick("Размер кадра","Розмір кадру","Frame size");
-    static final String VIDEO_ACTIONS_HINT=pick("Удерживайте «Отправить» на видео, чтобы открыть действия Orange.","Утримуйте «Надіслати» на відео, щоб відкрити дії Orange.","Hold Share on a video to open Orange actions.");
+    static final String VIDEO_ACTIONS_HINT=pick("Удерживайте «Отправить» на видео, чтобы открыть действия Click.","Утримуйте «Надіслати» на відео, щоб відкрити дії Click.","Hold Share on a video to open Click actions.");
     static final String APPLY=pick("Применить","Застосувати","Apply");
     static final String RAIL=pick("Кнопки видео","Кнопки відео","Video buttons");
     static final String RAIL_LIKE=pick("Лайк","Вподобайка","Like");
@@ -87,20 +87,20 @@ final class Text {
     static final String HIDDEN_RESTORE_ALL=pick("Вернуть всё","Повернути все","Restore all");
     static final String HIDDEN_NEXT_PAGE=pick("Изменения применятся при следующей загрузке ленты.","Зміни застосуються під час наступного завантаження стрічки.","Changes apply when the feed next loads.");
 
-    static final String ROW = pick("Настройки Orange", "Налаштування Orange", "Orange settings");
+    static final String ROW = pick("Настройки Click", "Налаштування Click", "Click settings");
     static final String UPDATE_UNAVAILABLE = pick(
-            "Источник обновлений Orange ещё не настроен",
-            "Джерело оновлень Orange ще не налаштовано",
-            "The Orange update source is not configured yet");
+            "Источник обновлений Click ещё не настроен",
+            "Джерело оновлень Click ще не налаштовано",
+            "The Click update source is not configured yet");
     static final String DIAGNOSTICS = pick("Диагностика", "Діагностика", "Diagnostics");
     static final String COPY_DIAGNOSTICS = pick("Копировать диагностику",
             "Копіювати діагностику", "Copy diagnostics");
     static final String PROFILE_STYLE = pick("Оформление профиля",
             "Оформлення профілю", "Profile style");
     static final String LITE_GOOGLE = pick(
-            "Вход через Google в Orange Lite не работает. Войди по почте или номеру телефона.",
-            "Вхід через Google у Orange Lite не працює. Увійди за поштою або номером телефону.",
-            "Signing in with Google does not work in Orange Lite. Use your e-mail or phone number.");
+            "Вход через Google в Click Lite не работает. Войди по почте или номеру телефона.",
+            "Вхід через Google у Click Lite не працює. Увійди за поштою або номером телефону.",
+            "Signing in with Google does not work in Click Lite. Use your e-mail or phone number.");
     static final String APPEARANCE = pick("Внешний вид", "Зовнішній вигляд", "Appearance");
     static final String DESIGN = pick("Стиль интерфейса", "Стиль інтерфейсу", "Interface style");
     static final String DESIGN_NOTE = pick("Как выглядят меню и экраны TikTok", "Як виглядають меню й екрани TikTok", "How TikTok’s menus and screens look");
@@ -146,12 +146,12 @@ final class Text {
     static final String PROFILE_GLOW = pick("Мягкое свечение", "М’яке сяйво", "Subtle glow");
     static final String PROFILE_ANIMATED = pick("Анимировать градиент", "Анімувати градієнт", "Animate gradient");
     static final String PROFILE_SPEED = pick("Скорость градиента", "Швидкість градієнта", "Gradient speed");
-    static final String PROFILE_SHARE = pick("Показывать стиль другим Orange",
-            "Показувати стиль іншим Orange", "Share style with other Orange users");
+    static final String PROFILE_SHARE = pick("Показывать стиль другим Click",
+            "Показувати стиль іншим Click", "Share style with other Click users");
     static final String PROFILE_SHARE_WAIT = pick(
-            "Общий стиль станет доступен после подключения HTTPS-сервера Orange",
-            "Спільний стиль стане доступним після підключення HTTPS-сервера Orange",
-            "Shared style needs a Orange HTTPS service");
+            "Общий стиль станет доступен после подключения HTTPS-сервера Click",
+            "Спільний стиль стане доступним після підключення HTTPS-сервера Click",
+            "Shared style needs a Click HTTPS service");
     static final String STORE_OFFLINE = pick("Магазин плагинов недоступен без HTTPS-сервера",
             "Магазин плагінів недоступний без HTTPS-сервера",
             "Plugin store needs an HTTPS service");
@@ -172,8 +172,8 @@ final class Text {
     static final String THEME_PRESETS_NOTE = pick("Классическая, синяя, Вайс-Сити или исходная тема TikTok",
             "Класична, синя, Вайс-Сіті або початкова тема TikTok",
             "Classic, blue, Vice City or original TikTok theme");
-    static final String OPEN_TTCUZ_SITE = pick("Инструкции на сайте Orange",
-            "Інструкції на сайті Orange", "Instructions on the Orange site");
+    static final String OPEN_TTCUZ_SITE = pick("Инструкции на сайте Click",
+            "Інструкції на сайті Click", "Instructions on the Click site");
     static final String THEME_COLOURS = pick("Цвета интерфейса",
             "Кольори інтерфейсу", "Interface colours");
     static final String THEME_COLOURS_NOTE = pick("Для светлой и тёмной темы цвета свои.", "Для світлої й темної теми кольори свої.", "The light and the dark theme keep colours of their own.");
@@ -313,15 +313,15 @@ final class Text {
             "Тестовая сборка", "Тестова збірка", "A test build");
 
     static final String TEST_TEXT = pick(
-            "Это тестовая сборка Orange — она только для тех, кто поддержал "
+            "Это тестовая сборка Click — она только для тех, кто поддержал "
                     + "разработку. Настройки мода откроются на аккаунте со значком "
                     + "поддержавшего; TikTok работает как обычно. Если значка нет, "
                     + "поставьте обычную версию с сайта.",
-            "Це тестова збірка Orange — вона лише для тих, хто підтримав "
+            "Це тестова збірка Click — вона лише для тих, хто підтримав "
                     + "розробку. Налаштування мода відкриються на акаунті зі значком "
                     + "того, хто підтримав; TikTok працює як завжди. Якщо значка "
                     + "немає, встановіть звичайну версію з сайту.",
-            "This is a test build of Orange, and it is for the people who paid "
+            "This is a test build of Click, and it is for the people who paid "
                     + "for the work. The mod's settings open on an account with the "
                     + "supporter badge; TikTok itself works as usual. Without the "
                     + "badge, install the ordinary version from the site.");
@@ -337,7 +337,7 @@ final class Text {
 
     static final String GRADIENT = pick("Градиент на ник", "Градієнт на нік", "Name gradient");
 
-    static final String GRADIENT_NOTE = pick("Видят все с Orange. Менять можно раз в минуту.", "Бачать усі з Orange. Змінювати можна раз на хвилину.", "Seen by everyone with Orange. Can change once a minute.");
+    static final String GRADIENT_NOTE = pick("Видят все с Click. Менять можно раз в минуту.", "Бачать усі з Click. Змінювати можна раз на хвилину.", "Seen by everyone with Click. Can change once a minute.");
 
     static final String GRADIENT_ONLY = pick(
             "Только для поддержавших разработку",
@@ -484,9 +484,9 @@ final class Text {
     // ----------------------------------------------- fixes without an apk
 
     static final String MADE_BY = pick(
-            "Сделал @narezany · GPL-3.0 с доп. условиями",
-            "Зробив @narezany · GPL-3.0 з дод. умовами",
-            "Made by @narezany · GPL-3.0 with additional terms");
+            "Основан на MargyT (narezany) · GPL-3.0 с доп. условиями",
+            "Заснований на MargyT (narezany) · GPL-3.0 з дод. умовами",
+            "Based on MargyT (narezany) · GPL-3.0 with additional terms");
 
     static final String TAGS = pick("Фильтр хештегов", "Фільтр хештегів", "Hashtag filter");
 
@@ -698,7 +698,7 @@ final class Text {
     static final String FUN = pick("Смешнявки", "Смішнявки", "Silly things");
     static final String FUN_LAG = pick("Лаги", "Лаги", "Lag");
     static final String LAG_NOTE = pick("ну лаги че еще", "ну лаги шо ще", "well, lag, what else");
-    static final String LAG_TITLE = pick("Приложение Orange не отвечает", "Додаток Orange не відповідає", "Orange isn't responding");
+    static final String LAG_TITLE = pick("Приложение Click не отвечает", "Додаток Click не відповідає", "Click isn't responding");
     static final String LAG_QUESTION = pick("Закрыть приложение?", "Закрити додаток?", "Close app?");
     static final String LAG_CLOSE = pick("Закрыть", "Закрити", "Close");
     static final String LAG_WAIT = pick("Подождать", "Зачекати", "Wait");
@@ -729,8 +729,8 @@ final class Text {
     static final String UI_FILE_EMPTY = pick("Файл пустой.", "Файл порожній.", "The file is empty.");
     static final String UI_FILE_BIG = pick("Файл больше 32 КБ, для стиля это слишком.", "Файл більший за 32 КБ, для стилю це забагато.", "The file is over 32 KB, too big for a style.");
     static final String UI_FILE_NOT_JSON = pick("Внутри не JSON.", "Усередині не JSON.", "There is no JSON inside.");
-    static final String UI_FILE_NOT_UI = pick("Нет поля \"mtui\": это не стиль Orange.", "Немає поля \"mtui\": це не стиль Orange.", "No \"mtui\" field: this is not a Orange style.");
-    static final String UI_FILE_NEWER = pick("Стиль сделан для более новой версии Orange. Обновите мод.", "Стиль зроблено для новішої версії Orange. Оновіть мод.", "The style is for a newer Orange. Update the mod.");
+    static final String UI_FILE_NOT_UI = pick("Нет поля \"mtui\": это не стиль Click.", "Немає поля \"mtui\": це не стиль Click.", "No \"mtui\" field: this is not a Click style.");
+    static final String UI_FILE_NEWER = pick("Стиль сделан для более новой версии Click. Обновите мод.", "Стиль зроблено для новішої версії Click. Оновіть мод.", "The style is for a newer Click. Update the mod.");
     static final String UI_FILE_NO_NAME = pick("У стиля нет названия (поле \"name\").", "У стилю немає назви (поле \"name\").", "The style has no name (the \"name\" field).");
     static final String UI_FILE_NO_BASE = pick("Поле \"base\" должно быть md3, glass или fluent.", "Поле \"base\" має бути md3, glass або fluent.", "\"base\" must be md3, glass or fluent.");
     static final String UI_FILE_BAD_VALUE = pick("Неверное значение:", "Неправильне значення:", "A wrong value:");
@@ -742,8 +742,8 @@ final class Text {
             pick("Тако", "Тако", "Taco"), pick("Арбуз", "Кавун", "Watermelon"), pick("Колбаса", "Ковбаса", "Sausage"),
             pick("Санта", "Санта", "Santa"), pick("Рэпер", "Репер", "Rapper"), pick("Снежный", "Сніжний", "Snowy")};
     static final String TILCAYO_SKIN_AUTHOR = pick("автор: %s", "автор: %s", "by %s");
-    static final String TILCAYO_SKIN_LOCKED = pick("Золотой тилкайо только у тех, кто поддержал Orange", "Золотий тілкайо лише в тих, хто підтримав Orange",
-            "The gold tilcayo is for those who supported Orange");
+    static final String TILCAYO_SKIN_LOCKED = pick("Золотой тилкайо только у тех, кто поддержал Click", "Золотий тілкайо лише в тих, хто підтримав Click",
+            "The gold tilcayo is for those who supported Click");
     static final String TILCAYO_PURR = pick("мур", "мур", "purr");
     static final String TILCAYO_NOM = pick("ням!", "ням!", "nom!");
     static final String TILCAYO_HEHE = pick("хи-хи", "хі-хі", "hehe");
@@ -799,7 +799,7 @@ final class Text {
     static final String SPEED_LOCK = pick("Закрепление скорости", "Закріплення швидкості", "Speed lock");
 
     static final String REMIND_TITLE = pick(
-            "Нравится Orange?", "Подобається Orange?", "Enjoying Orange?");
+            "Нравится Click?", "Подобається Click?", "Enjoying Click?");
 
     static final String REMIND_TEXT = pick(
             "Поддержи разработку: значок рядом с ником, рамка профиля только для поддержавших, "
@@ -851,9 +851,9 @@ final class Text {
     static final String CAT_FROM = pick("Принёс", "Приніс", "Brought by");
 
     static final String CAT_YOURS = pick(
-            "Хочешь своего кота здесь? Напиши @narezany в Telegram",
-            "Хочеш свого кота тут? Напиши @narezany в Telegram",
-            "Want your cat here? Write to @narezany on Telegram");
+            "Хочешь своего кота здесь? Напиши в Telegram-канал @ttclickmod",
+            "Хочеш свого кота тут? Напиши в Telegram-канал @ttclickmod",
+            "Want your cat here? Write to @ttclickmod on Telegram");
 
     static final String CAT_WAIT = pick(
             "Коты ещё едут, попробуй ещё раз", "Коти ще їдуть, спробуй ще раз",
@@ -919,9 +919,9 @@ final class Text {
             "A free badge for the old lot");
 
     static final String FREE_BADGE_TEXT = pick(
-            "Бирюзовый значок «Использовал Orange до 24-го сентября». "
+            "Бирюзовый значок «Использовал Click до 24-го сентября». "
                     + "После 24-го его больше не выдадут, ни за что.",
-            "Бірюзовий значок «Користувався Orange до 24-го вересня». "
+            "Бірюзовий значок «Користувався Click до 24-го вересня». "
                     + "Після 24-го його більше не видадуть, ні за що.",
             "A turquoise badge that says you were here before the 24th of "
                     + "September. After that nobody gets one, at any price.");
@@ -1312,8 +1312,8 @@ final class Text {
     static final String ADMIN_FORGET = pick("Отключить", "Вимкнути", "Remove");
     static String verdictWhy(boolean good, String reason) {
         String said = good
-                ? pick("Администрация Orange отметила этот аккаунт как хороший.", "Адміністрація Orange позначила цей акаунт як хороший.", "The Orange team marked this account as a good one.")
-                : pick("Администрация Orange отметила этот аккаунт как плохой.", "Адміністрація Orange позначила цей акаунт як поганий.", "The Orange team marked this account as a bad one.");
+                ? pick("Администрация Click отметила этот аккаунт как хороший.", "Адміністрація Click позначила цей акаунт як хороший.", "The Click team marked this account as a good one.")
+                : pick("Администрация Click отметила этот аккаунт как плохой.", "Адміністрація Click позначила цей акаунт як поганий.", "The Click team marked this account as a bad one.");
         if (reason == null || reason.length() == 0) return said;
         return said + " " + pick("Причина: «", "Причина: «", "Reason: \u201C") + reason + pick("»", "»", "\u201D");
     }
@@ -1426,7 +1426,7 @@ final class Text {
     static final String PAGE_THEME_NOTE = pick("Цвета фона и текста, цвета телефона и AMOLED", "Кольори фону й тексту, кольори телефона та AMOLED", "Background and text colours, the phone's palette and AMOLED");
     static final String PAGE_FONT_NOTE = pick("Шрифт для всего TikTok", "Шрифт для всього TikTok", "A typeface for all of TikTok");
     static final String PAGE_BADGES_NOTE = pick("Твои значки, их порядок и подтверждение аккаунта", "Твої значки, їх порядок і підтвердження акаунта", "Your badges, their order and proving the account");
-    static final String PAGE_GRADIENT_NOTE = pick("Цветной ник, который видят все с Orange", "Кольоровий нік, який бачать усі з Orange", "A coloured name everyone with Orange sees");
+    static final String PAGE_GRADIENT_NOTE = pick("Цветной ник, который видят все с Click", "Кольоровий нік, який бачать усі з Click", "A coloured name everyone with Click sees");
     static final String PROFILE_VIEW = pick("Вид профиля", "Вигляд профілю", "Profile layout");
     static final String PAGE_LOOK_NOTE = pick("Новый или старый профиль TikTok", "Новий або старий профіль TikTok", "TikTok's new or old profile");
     static final String NEW_PROFILE_NOTE = pick("Новый профиль TikTok с именем слева.", "Новий профіль TikTok з ім'ям ліворуч.", "TikTok's new profile with the name on the left.");
@@ -1491,9 +1491,9 @@ final class Text {
     // First-run question about crash reports.
     static final String CONSENT_TITLE = pick("Помочь исправлять сбои?", "Допомогти виправляти збої?", "Help fix crashes?");
     static final String CONSENT_BODY = pick(
-            "Если Orange вылетит, он отправит разработчику технический след сбоя: версию мода и Android, список вызовов. Без сообщений, аккаунта и личных данных.",
-            "Якщо Orange вилетить, він надішле розробнику технічний слід збою: версію мода й Android, список викликів. Без повідомлень, акаунта й особистих даних.",
-            "If Orange crashes, it sends the developer a technical trace: the mod and Android versions and the call list. No messages, account or personal data.");
+            "Если Click вылетит, он отправит разработчику технический след сбоя: версию мода и Android, список вызовов. Без сообщений, аккаунта и личных данных.",
+            "Якщо Click вилетить, він надішле розробнику технічний слід збою: версію мода й Android, список викликів. Без повідомлень, акаунта й особистих даних.",
+            "If Click crashes, it sends the developer a technical trace: the mod and Android versions and the call list. No messages, account or personal data.");
     static final String CONSENT_NOTE = pick(
             "Выбор можно изменить в настройках мода: «Диагностика» → «Отчёты о сбоях».",
             "Вибір можна змінити в налаштуваннях мода: «Діагностика» → «Звіти про збої».",
@@ -1508,15 +1508,15 @@ final class Text {
     static final String TUTORIAL_DONE = pick("Готово", "Готово", "Done");
     static final String TUTORIAL_SKIP = pick("Пропустить", "Пропустити", "Skip");
     static final String[] TUTORIAL_TITLES = {
-            pick("Добро пожаловать в Orange", "Ласкаво просимо в Orange", "Welcome to Orange"),
+            pick("Добро пожаловать в Click", "Ласкаво просимо в Click", "Welcome to Click"),
             pick("Своя палитра", "Своя палітра", "Your own palette"),
             pick("Защита экрана", "Захист екрана", "Screen protection"),
             pick("Значки и градиент", "Значки й градієнт", "Badges and a gradient"),
             pick("Всё под рукой", "Все під рукою", "Everything at hand")};
     static final String[] TUTORIAL_WORDS = {
-            pick("Все функции мода собраны в одном месте: профиль → меню → настройки TikTok → Orange.",
-                    "Усі функції мода зібрано в одному місці: профіль → меню → налаштування TikTok → Orange.",
-                    "Every feature of the mod lives in one place: profile → menu → TikTok settings → Orange."),
+            pick("Все функции мода собраны в одном месте: профиль → меню → настройки TikTok → Click.",
+                    "Усі функції мода зібрано в одному місці: профіль → меню → налаштування TikTok → Click.",
+                    "Every feature of the mod lives in one place: profile → menu → TikTok settings → Click."),
             pick("Откройте «Внешний вид» → «Акцент». Круг — доступный цвет, квадрат — выбранный.",
                     "Відкрийте «Зовнішній вигляд» → «Акцент». Коло — доступний колір, квадрат — вибраний.",
                     "Open Appearance → Accent. A circle is an available colour, a square is the chosen one."),
@@ -1526,9 +1526,9 @@ final class Text {
             pick("В разделе «Профиль» лежат значки и градиент на ник. Чтобы менять их, аккаунт подтверждается один раз: код на минуту ставится в описание профиля.",
                     "У розділі «Профіль» лежать значки й градієнт на нік. Щоб змінювати їх, акаунт підтверджується один раз: код на хвилину ставиться в опис профілю.",
                     "Badges and the gradient on your name live under Profile. Changing them takes proving the account once: a code sits in your bio for a minute."),
-            pick("Прозрачность меняется сразу. Если другой настройке нужен перезапуск, снизу появится кнопка. Отчёты о сбоях включаются в «Диагностике». Это обучение можно открыть снова в Orange.",
-                    "Прозорість змінюється одразу. Якщо іншому налаштуванню потрібен перезапуск, знизу з’явиться кнопка. Звіти про збої вмикаються в «Діагностиці». Це навчання можна відкрити знову в Orange.",
-                    "Transparency changes at once. When another setting needs a restart, a button appears at the bottom. Crash reports are switched in Diagnostics. You can reopen this tour in Orange.")};
+            pick("Прозрачность меняется сразу. Если другой настройке нужен перезапуск, снизу появится кнопка. Отчёты о сбоях включаются в «Диагностике». Это обучение можно открыть снова в Click.",
+                    "Прозорість змінюється одразу. Якщо іншому налаштуванню потрібен перезапуск, знизу з’явиться кнопка. Звіти про збої вмикаються в «Діагностиці». Це навчання можна відкрити знову в Click.",
+                    "Transparency changes at once. When another setting needs a restart, a button appears at the bottom. Crash reports are switched in Diagnostics. You can reopen this tour in Click.")};
 
     /** 0 for Russian, 1 for Ukrainian, 2 for everything else: for {@link Local}. */
     static int language3() {

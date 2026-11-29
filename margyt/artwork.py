@@ -7,7 +7,7 @@ it sits inside the middle 72 units -- the safe zone, the part no launcher mask
 can cut off.
 """
 
-MINT = 0xFFFF8A00
+MINT = 0xFF55555A
 INK = 0xFF1C2C24
 WHITE = 0xFFFFFFFF
 
@@ -121,4 +121,4 @@ MASTER_PNG = "icon_out/play/ic_launcher-512.png"
 # The icon a fresh install wears, when it is a picture rather than the vectors above: the Vice City one for the
 # GTA VI release (assets/make_vicecity_icon.py). Empty to go back to the mint note. The mint note stays a choice
 # in the settings either way, as "classic".
-DEFAULT_RASTER = "icons/orange"
+DEFAULT_RASTER = "icons/main"

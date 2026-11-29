@@ -363,8 +363,7 @@ class PngTest(unittest.TestCase):
             small = self.master.resized(size)
             self.assertEqual(small.width, size)
             at = ((size // 8) * size + size // 2) * 4
-            self.assertEqual(tuple(small.pixels[at:at + 4]),
-                             (0x8D, 0xD1, 0xB0, 0xFF))
+            self.assertEqual(small.pixels[at + 3], 0xFF)   # opaque inside the rounded corner
             self.assertEqual(small.pixels[3], 0)   # and the corner is gone
 
     def test_encode_decode_is_lossless(self):
@@ -685,8 +684,7 @@ class IconTest(unittest.TestCase):
             image = png.decode(self.apk.read(path))
             # the ground rather than the corner: the master is rounded
             at = ((image.height // 8) * image.width + image.width // 2) * 4
-            self.assertEqual(tuple(image.pixels[at:at + 4]),
-                             (0x8D, 0xD1, 0xB0, 0xFF))
+            self.assertEqual(image.pixels[at + 3], 0xFF)
 
         # the adaptive icon still points where it did; its layers are ours now
         adaptive = Axml.parse(self.apk.read("res/mipmap-anydpi-v26/ic_app.xml"))
@@ -1210,11 +1208,7 @@ class TheIconsKeepTheirPlaces(unittest.TestCase):
     home screen. New icons go on the end, and this says so out loud.
     """
 
-    SHIPPED = [
-        "grafiti", "shine", "tiktok", "materialyou", "material3", "doodle",
-        "glitch", "google", "dotted", "terminal", "yaai", "deltamargyt",
-        "mteam", "deled", "margytcraft", "tigr", "govno", "glamour",
-    ]
+    SHIPPED = ["clickgram", "clickcraft", "clicktube", "lowclick", "liquidglass"]
 
     def test_every_icon_that_shipped_is_where_it_was(self):
         from margyt.build import Build

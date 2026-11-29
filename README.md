@@ -1,31 +1,29 @@
-# Orange 🍊
+# TikTok Click
 
-**Orange** — клиент TikTok для Android с оранжевым оформлением. Это **изменённая версия [MargyT](https://git.narez.xyz/narezany/MargyT)** автора narezany; её сделал не он и он за неё не отвечает. Лицензия: GPL-3.0 + дополнительные условия (см. `LICENSE` и `ADDITIONAL-TERMS.md`). Подробное описание возможностей мода: [docs/MargyT-README.md](docs/MargyT-README.md).
+**TikTok Click** — клиент TikTok для Android с чёрно-белым оформлением и настройками мода. Основан на **[MargyT](https://git.narez.xyz/narezany/MargyT)** (автор narezany) и является его изменённой версией, лицензия GPL-3.0 + дополнительные условия (`LICENSE`, `ADDITIONAL-TERMS.md`).
 
-Что изменено по сравнению с MargyT:
-
-- название **Orange** и 3D-иконка апельсина (`assets/make_orange_icon.py` рисует её заново);
-- оранжевый акцент `#FF8A00` вместо розового TikTok и бирюзового; по умолчанию цвет не берётся с обоев телефона;
-- обновления от MargyT отключены (в `Updater.java` пустой `SOURCE`);
-- в настройках, в разделе ссылок и благодарностей, добавлена пометка, что это изменённая версия.
-
-Экран с именем автора MargyT и его ссылками оставлен — этого требует лицензия.
+Канал: https://t.me/ttclickmod · Поддержать: https://dalink.to/healboon
 
 ## Сборка через GitHub
 
-1. Создай на GitHub **приватный** репозиторий `Orange` и загрузи в него содержимое этой папки (кроме `.apk`).
-2. Скачай универсальный TikTok APK (**arm64-v8a**, тип **APK**, не BUNDLE, например с APKMirror).
-3. В репозитории: *Releases → Draft a new release*, тег `tiktok-apk`, прикрепи этот APK, опубликуй. (Либо при запуске укажи прямую ссылку в поле `apk_url`.)
-4. *Actions → Build Orange → Run workflow*. Первая сборка занимает несколько минут.
-5. Когда она завершится, открой запуск и скачай артефакт **orange-apk** (внутри `orange.apk`).
+1. В репозитории: *Releases → Draft a new release*, тег `tiktok-apk`, прикрепи универсальный TikTok APK (**arm64-v8a**, тип **APK**, не BUNDLE). Либо укажи прямую ссылку в поле `apk_url` при запуске.
+2. *Actions → Build TikTok Click → Run workflow*.
+3. Скачай артефакт **click-apk** (внутри `orange.apk` — имя файла внутреннее).
 
-Репозиторий лучше держать приватным: в релизе лежит чужой APK, а собранный Orange содержит его код.
+Репозиторий лучше держать приватным: в релизе лежит чужой APK.
 
-## Установка на телефон
+## Бейджи и админка (Supabase)
 
-1. Удали официальный TikTok (пакет у Orange тот же, рядом они не встанут).
-2. Перекинь `orange.apk` на телефон, разреши установку из этого источника и установи.
-3. Настройки Orange: **Настройки и конфиденциальность → Orange** (самая первая строка).
+Бейджи хранятся в Supabase, проект `gxyxjlqtzqpmnvycrmco`.
+
+1. SQL Editor → выполнить `supabase/schema.sql`.
+2. Edge Functions → задеплоить `supabase/functions/badges` и **выключить Verify JWT** (или `supabase functions deploy badges --no-verify-jwt`).
+3. Authentication → Users → создать своего пользователя, затем в SQL Editor:
+   `insert into public.admins (user_id) values ('<UUID пользователя>');`
+4. Бейдж **Разработчик** зашит в приложение (`BadgeArt.java`, два UID). Бейдж **Спонсор** выдаётся через админку:
+   в приложении (Настройки мода → «Выдать бейдж по ID», только для разработчиков) или в веб-панели (`supabase/BOLT_PROMPT.md`).
+
+Публичный ключ в приложении безопасен: писать в базу может только пользователь из таблицы `admins` (row level security).
 
 ## Сборка у себя
 

@@ -265,13 +265,13 @@ public final class DevLink {
             case "class": return describe(a.getString("name"));
             case "settings_open": return onMain(() -> { Activity now = screen(); now.startActivity(new Intent(now, SettingsActivity.class)); return said("Opened."); });
             case "unlink": unlink(context); return said("Disconnected.");
-            default: return failed("Orange has no " + tool + ": this version may be older than the tool. Ask the person to update.");
+            default: return failed("Click has no " + tool + ": this version may be older than the tool. Ask the person to update.");
         }
     }
 
     private static JSONObject status(Context context) throws Exception {
         StringBuilder out = new StringBuilder();
-        out.append("Orange ").append(Version.MOD).append(" on TikTok ").append(Version.TIKTOK)
+        out.append("Click ").append(Version.MOD).append(" on TikTok ").append(Version.TIKTOK)
                 .append(", plugin api ").append(cat.narezany.margyt.plugin.MargyPlugin.API).append('\n');
         out.append("Android ").append(android.os.Build.VERSION.SDK_INT).append(", account ").append(Account.liveId()).append('\n');
         Activity now = Screen.now();

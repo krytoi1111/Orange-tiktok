@@ -64,7 +64,7 @@ public final class Diary {
     public static void note(String line) {
         DevLink.heard(line);
         if (flooding(line)) return;
-        if (Version.TEST || Version.LITE) android.util.Log.i("Orange", "diary: " + line);
+        if (Version.TEST || Version.LITE) android.util.Log.i("Click", "diary: " + line);
         String stamped = stamp() + "  " + line;
         synchronized (LINES) {
             load();

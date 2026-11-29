@@ -117,7 +117,7 @@ public final class Accent {
     }
 
     private static boolean follows(SharedPreferences prefs) {
-        return prefs.getBoolean(KEY_MATERIAL, false); // Orange: the baked orange unless the person asks for the wallpaper's
+        return prefs.getBoolean(KEY_MATERIAL, false); // Click: the baked orange unless the person asks for the wallpaper's
     }
 
     /** Whether the accent in use is the wallpaper's. False on a phone that has none. */

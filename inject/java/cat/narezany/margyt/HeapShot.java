@@ -33,7 +33,7 @@ final class HeapShot {
             checked = at;
             String profile = profiler.get();
             if (profile != null && profile.length() > 0) {
-                for (String line : profile.split("\n")) android.util.Log.e("Orange", "profile: " + line);
+                for (String line : profile.split("\n")) android.util.Log.e("Click", "profile: " + line);
                 // this phone may keep an app's log to itself: the same goes to Downloads/MargyT as a file
                 try {
                     String text = "uptime " + (at / 1000) + " s\n" + profile + "\n--- probes ---\n" + Probe.recent();
@@ -85,7 +85,7 @@ final class HeapShot {
         ContentValues values = new ContentValues();
         values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
         values.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-        values.put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/Orange");
+        values.put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/Click");
         Uri item = resolver.insert(collection, values);
         if (item == null) return;
         try (InputStream in = new FileInputStream(file); OutputStream out = resolver.openOutputStream(item)) {

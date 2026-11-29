@@ -86,24 +86,19 @@ public class SettingsActivity extends Activity {
     private static boolean pending;
 
     /** Where the mod, its people and its money live. */
-    private static final String CHANNEL = "https://t.me/margytiktok";
-    private static final String FORUM = "https://t.me/margeletforum";
-    private static final String OWNER_TELEGRAM = "https://t.me/narezany";
-    private static final String OWNER_TIKTOK =
-            "https://tiktok.com/@narezany?_r=1&_t=ZT-99hPDJ26hji_";
-    /** Where a receipt goes: the channel's own messages, not somebody's inbox. */
-    private static final String CHANNEL_WRITE = "https://t.me/margytiktok?direct";
-    private static final String TTCUZ = "https://t.me/ttcuzmod";
-    private static final String GIT = "https://git.narez.xyz/narezany/MargyT";
-    private static final String DOCS_PLUGINS =
-            "https://git.narez.xyz/narezany/MargyT/src/branch/main/docs/plugins.md";
-    private static final String DOCS_STYLES =
-            "https://git.narez.xyz/narezany/MargyT/src/branch/main/docs/mtui.md";
-    private static final String YOOMONEY = "https://yoomoney.ru/to/4100118196133693";
-    private static final String BOOSTY = "https://boosty.to/ega_link";
-    private static final String FUNPAY = "https://funpay.com/lots/offer?id=80127335";
-    /** Stars go as gifts to this account; the link opens it in Telegram. */
-    private static final String STARS = "https://t.me/narezany";
+    private static final String CHANNEL = "https://t.me/ttclickmod";
+    private static final String FORUM = CHANNEL;
+    private static final String OWNER_TELEGRAM = CHANNEL;
+    private static final String OWNER_TIKTOK = CHANNEL;
+    private static final String CHANNEL_WRITE = CHANNEL;
+    private static final String TTCUZ = CHANNEL;
+    private static final String GIT = CHANNEL;
+    private static final String DOCS_PLUGINS = CHANNEL;
+    private static final String DOCS_STYLES = CHANNEL;
+    private static final String YOOMONEY = CHANNEL;
+    private static final String BOOSTY = CHANNEL;
+    private static final String FUNPAY = CHANNEL;
+    private static final String STARS = CHANNEL;
 
     private boolean countriesOpen;
     private boolean accentOpen;
@@ -341,7 +336,7 @@ public class SettingsActivity extends Activity {
         out.append("⚡ ").append(Local.of("Вовлечённость")).append(": ").append(share(engaged, views)).append('\n');
         if (s.getLong("created") > 0) out.append("🕒 ").append(java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.LONG,
                 java.text.DateFormat.SHORT).format(new java.util.Date(s.getLong("created") * 1000L))).append('\n');
-        out.append("🔗 ").append(postLink(s)).append("\n\nOrange");
+        out.append("🔗 ").append(postLink(s)).append("\n\nClick");
         return out.toString();
     }
 
@@ -424,7 +419,7 @@ public class SettingsActivity extends Activity {
             if (points == null) { canvas.drawText(Local.of("Загружаю…"), left, getHeight() / 2f, text); return; }
             if (points.length < 2) {
                 canvas.drawText(Local.of("Истории пока мало: точки добавляются,"), left, getHeight() / 2f - dp(8), text);
-                canvas.drawText(Local.of("когда ролик смотрят люди с Orange."), left, getHeight() / 2f + dp(10), text);
+                canvas.drawText(Local.of("когда ролик смотрят люди с Click."), left, getHeight() / 2f + dp(10), text);
                 return;
             }
             long t0 = points[0][0], t1 = points[points.length - 1][0];
@@ -697,14 +692,12 @@ public class SettingsActivity extends Activity {
         }
         Shelf open = shelf(settingsPage);
         if (open != null && open.group != settingsGroup) { settingsPage = null; open = null; }
-        column.addView(title(settingsGroup == 0 ? (Version.LITE ? "Orange Lite" : "Orange") : open != null ? open.title : groupName(settingsGroup)));
+        column.addView(title(settingsGroup == 0 ? (Version.LITE ? "Click Lite" : "Click") : open != null ? open.title : groupName(settingsGroup)));
         if(settingsGroup==0 || searchQuery.length()>0)column.addView(searchBox());
         if (open != null && open.note.length() > 0) { View lead = lead(open.note); lead.setTag(LEAD, Boolean.TRUE); column.addView(lead); }
         // a search builds every page as if to show it, reads them, and shows what it found instead
         final boolean searching = searchQuery.length() > 0;
         if (settingsGroup == 0 && !searching) {
-            if (Badges.freeStillOpen() && !Mine.hasFree()) column.addView(freeBanner());
-            if (!donateClosed && (!supporter() || bannerAlways())) column.addView(donateBanner());
             column.addView(groupNavigation());
             column.addView(wrap(actionRow("info",Local.of("Обучение"),null,() -> Tutorial.show(this))));
             column.addView(versions());
@@ -880,9 +873,9 @@ public class SettingsActivity extends Activity {
             badges.addView(mineHead());
             if (mineOpen) badges.addView(appear(mineRows()));
             if (AdminPanel.owner()) {
-                // the owner's alone: which phones may use the admin inside TikTok
+                // the developers' alone: give and take badges by account id
                 badges.addView(line());
-                badges.addView(actionRow("fingerprint", Text.ADMIN_DEVICES, null, () -> AdminPanel.devices(this)));
+                badges.addView(actionRow("fingerprint", "Выдать бейдж по ID", null, () -> AdminPanel.askTarget(this)));
             }
             column.addView(wrap(badges));
         }
@@ -1108,7 +1101,7 @@ public class SettingsActivity extends Activity {
                 rebuild();
             }));
         } else {
-            plugins.addView(actionRow("extension", Local.of("Писать плагины через ИИ"), Local.of("Установи MargyCode и подключи Orange в его настройках. Агент сам напишет плагин и проверит его прямо на телефоне"), () -> {
+            plugins.addView(actionRow("extension", Local.of("Писать плагины через ИИ"), Local.of("Установи MargyCode и подключи Click в его настройках. Агент сам напишет плагин и проверит его прямо на телефоне"), () -> {
                 android.content.Intent code = getPackageManager().getLaunchIntentForPackage(DevLink.MARGYCODE);
                 if (code != null) startActivity(code); else Screen.say(Local.of("MargyCode не установлен, он есть в Margy Store"));
             }));
@@ -1174,35 +1167,14 @@ public class SettingsActivity extends Activity {
         column.addView(section(Text.CHANNEL));
         column.addView(channelBanner());
 
-        column.addView(section(Text.UPDATE));
-        LinearLayout updates = card();
-        updates.addView(actionRow("download", Text.UPDATE_CHECK,
-                Updater.newer() ? Text.UPDATE_THERE_IS + " " + Updater.latest() : null,
-                () -> Updater.check(this, true)));
-        updates.addView(line());
-        if (Updater.storeInstalled(this)) {
-            updates.addView(actionRow("extension", Text.UPDATE_OPEN_STORE, Text.UPDATE_IN_STORE, () -> Updater.openStore(this)));
-            updates.addView(line());
-        }
-        updates.addView(actionRow("download", Text.UPDATE_DOWNLOAD_STORE,
-                Updater.storeInstalled(this) ? null : Text.UPDATE_IN_STORE, () -> Updater.downloadStore(this)));
-        updates.addView(line());
-        updates.addView(toggleRow("info", Text.UPDATE_REMIND, Updater.remind(this),
-                on -> Updater.setRemind(this, on)));
-        if (Updater.waiting(this)) {
-            updates.addView(line());
-            updates.addView(actionRow("extension", Text.UPDATE_INSTALL, null,
-                    () -> Updater.install(this)));
-        }
-        column.addView(wrap(updates));
 
         column.addView(section(Text.LINKS));
         LinearLayout links = card();
-        links.addView(linkRow("group", Text.FORUM, "@margeletforum", FORUM));
+        links.addView(linkRow("group", Local.of("Telegram-канал"), "@ttclickmod", CHANNEL));
         links.addView(line());
-        links.addView(linkRow("extension", Text.SOURCE, "narezany/MargyT", GIT));
+        links.addView(linkRow("star", Local.of("Поддержать"), "dalink.to/healboon", "https://dalink.to/healboon"));
         links.addView(line());
-        links.addView(quiet(Local.of("Orange — изменённая версия MargyT (GPL-3.0). Её сделал не автор MargyT (narezany), и он за неё не отвечает.")));
+        links.addView(quiet(Local.of("TikTok Click основан на MargyT (автор narezany), GPL-3.0.")));
         column.addView(wrap(links));
 
         column.addView(section(Text.DIAGNOSTICS));
@@ -1215,7 +1187,7 @@ public class SettingsActivity extends Activity {
         diagnostics.addView(quiet(Local.of("Нужно, только если присылаешь отчёт о лагах. Пока включено, немного тратит батарею.")));
         diagnostics.addView(line());
         diagnostics.addView(actionRow("article", Text.COPY_DIAGNOSTICS, null,
-                () -> copy("Orange diagnostics", DevMode.isOn()
+                () -> copy("Click diagnostics", DevMode.isOn()
                         ? Diagnostics.fullReport() : Diagnostics.report())));
         column.addView(wrap(diagnostics));
 
@@ -1670,6 +1642,7 @@ public class SettingsActivity extends Activity {
      * alone after the first answer.
      */
     private void maybeAskForSupport() {
+        if (true) return;
         try {
             android.content.SharedPreferences prefs =
                     getSharedPreferences(Margy.PREFS, MODE_PRIVATE);
@@ -1751,7 +1724,7 @@ public class SettingsActivity extends Activity {
             row.setOnClickListener(v -> toggle.performClick());
             card.addView(row);
         }
-        card.addView(quiet(Local.of("Рамка одна: включишь другую, эта снимется. Её видят все, у кого Orange 2.2.1 или новее.")));
+        card.addView(quiet(Local.of("Рамка одна: включишь другую, эта снимется. Её видят все, у кого Click 2.2.1 или новее.")));
         return card;
     }
 
@@ -1975,16 +1948,6 @@ public class SettingsActivity extends Activity {
         what.addView(quiet(Text.DONATE_BANNER_TEXT));
         column.addView(wrap(what));
 
-        column.addView(section(Text.DONATE_STEP_PAY));
-        LinearLayout pay = card();
-        pay.addView(linkRow("star", Text.YOOMONEY, Text.YOOMONEY_NOTE, YOOMONEY));
-        pay.addView(line());
-        pay.addView(linkRow("public", Text.BOOSTY, Text.BOOSTY_NOTE, BOOSTY));
-        pay.addView(line());
-        pay.addView(linkRow("public", Text.FUNPAY, Text.FUNPAY_NOTE, FUNPAY));
-        pay.addView(line());
-        pay.addView(linkRow("star", Text.STARS, Text.STARS_NOTE, STARS));
-        column.addView(wrap(pay));
 
         column.addView(section(Text.DONATE_STEP_ID));
         LinearLayout mine = card();
@@ -2200,12 +2163,6 @@ public class SettingsActivity extends Activity {
             prove.addView(proveRow());
             column.addView(wrap(prove));
         }
-        column.addView(wrap(getCard(Tester.SUPPORTER,
-                Local.of("Поддержать разработку Orange. Вместе со значком даётся золотая рамка на аватарку и градиент ника."),
-                Local.of("Поддержать"), this::showDonations)));
-        column.addView(wrap(getCard("margychat",
-                Local.of("Зарегистрироваться в Margy Chat, худшей соцсети на свете, и заработать там 30 💎 за посты. Потом взять код в настройках аккаунта Margy Chat и ввести его здесь. Только для личных аккаунтов, не каналов и не ботов."),
-                Local.of("Ввести код"), this::askChatCode)));
     }
 
     private LinearLayout getCard(String id, String how, String act, Runnable action) {
@@ -2223,10 +2180,6 @@ public class SettingsActivity extends Activity {
         card.addView(row);
         card.addView(quiet(how));
         if (!have) card.addView(button(act, action));
-        if ("margychat".equals(id)) {
-            card.addView(line());
-            card.addView(actionRow("chat", Local.of("Открыть Margy Chat"), "chat.narez.xyz", () -> open("https://chat.narez.xyz/settings/account")));
-        }
         return card;
     }
 
@@ -2237,7 +2190,7 @@ public class SettingsActivity extends Activity {
             return;
         }
         final Panel panel = Panel.with(this, skin, Local.of("Код из Margy Chat"));
-        panel.text(Local.of("Его показывает Margy Chat в настройках, в разделе «Аккаунт»: «Привязать Orange». Код живёт 15 минут."));
+        panel.text(Local.of("Его показывает Margy Chat в настройках, в разделе «Аккаунт»: «Привязать Click». Код живёт 15 минут."));
         final android.widget.EditText code = panel.field("ABC123");
         code.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         code.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(6), new android.text.InputFilter.AllCaps()});
@@ -3942,9 +3895,9 @@ public class SettingsActivity extends Activity {
         // the author and the licence live here as well: the licence asks that
         // a fork keep this line and the card that asks for support, rather
         // than moving the name into print nobody reads
-        // a named update reads "Orange Fun Update (2.2.1)": a name is easier to remember than numbers
+        // a named update reads "Click Fun Update (2.2.1)": a name is easier to remember than numbers
         String mod = Version.NAME.length() > 0 ? Version.NAME + " (" + Version.MOD + ")" : Version.MOD;
-        view.setText((Version.LITE ? "Orange Lite " : "Orange ") + mod
+        view.setText((Version.LITE ? "Click Lite " : "Click ") + mod
                 + (Version.LITE ? " beta  ·  TikTok Lite " : "  ·  TikTok ") + Version.TIKTOK
                 + "\n" + Text.MADE_BY);
         view.setTextColor(skin.muted());
@@ -4310,20 +4263,12 @@ public class SettingsActivity extends Activity {
      */
     private View space() {
         java.util.List<ThanksSpace.Person> people = new java.util.ArrayList<>();
-        people.add(new ThanksSpace.Person("@narezany", Text.THANKS_OWNER, ThanksSpace.EGG_TILCAYO, this::ownerLinks));
-        people.add(new ThanksSpace.Person("Orange", Local.of("Изменённая версия MargyT: сделана не автором MargyT"), ThanksSpace.EGG_HEART, null));
-        people.add(new ThanksSpace.Person("Claude Opus 5.5", Text.THANKS_CLAUDE, ThanksSpace.EGG_CONSTELLATION, null));
-        people.add(new ThanksSpace.Person("someone's mf", Text.THANKS_TTCUZ, ThanksSpace.EGG_SCATTER, () -> open(TTCUZ)));
+        people.add(new ThanksSpace.Person("Click", Local.of("Основан на MargyT (narezany), GPL-3.0"), ThanksSpace.EGG_HEART, null));
         people.add(new ThanksSpace.Person("@saintcursed", Local.of("Автор LotusTok: призрак, папки, редактор интерфейса, анимация набора и другое"),
                 ThanksSpace.EGG_LOTUS, () -> open(LOTUSTOK)));
         people.add(new ThanksSpace.Person("TT Extras", Local.of("Плагин для MargyT: из него призрак и длинные комментарии"),
                 ThanksSpace.EGG_GHOST, null));
-        people.add(new ThanksSpace.Person("санек :3 (санечек)", Local.of("Часть дизайна MargyT"), ThanksSpace.EGG_HEART, () -> open(SANEK)));
         java.util.List<ThanksSpace.Planet> planets = new java.util.ArrayList<>();
-        planets.add(new ThanksSpace.Planet(Text.YOOMONEY, 0xFF8B5CF6, () -> open(YOOMONEY)));
-        planets.add(new ThanksSpace.Planet(Text.BOOSTY, 0xFFF97316, () -> open(BOOSTY)));
-        planets.add(new ThanksSpace.Planet(Text.FUNPAY, 0xFF38BDF8, () -> open(FUNPAY)));
-        planets.add(new ThanksSpace.Planet(Text.STARS, 0xFFFACC15, () -> open(STARS)));
         return new ThanksSpace(this, people, planets,
                 Local.of("нажми на имя · зажми, чтобы открыть ссылку"), Text.DONATE);
     }
@@ -4470,7 +4415,7 @@ public class SettingsActivity extends Activity {
         into.addView(actionRow("tune", Text.DEV_FLAGS, Text.DEV_FLAGS_NOTE, this::showFlags));
         into.addView(line());
         into.addView(actionRow("article", Text.DEV_FULL_REPORT, Text.DEV_FULL_NOTE,
-                () -> copy("Orange full report", Diagnostics.fullReport())));
+                () -> copy("Click full report", Diagnostics.fullReport())));
         into.addView(line());
         into.addView(toggleRow("tune", Text.DEV_SWITCH, true, on -> {
             if (!on) {
@@ -4960,12 +4905,12 @@ public class SettingsActivity extends Activity {
 
     private void copyDiary() {
         try {
-            StringBuilder out = new StringBuilder("Orange\n");
+            StringBuilder out = new StringBuilder("Click\n");
             if (DevMode.isOn()) out.append(Diagnostics.fullReport());
             else for (String line : Diary.lines()) out.append(line).append('\n');
             ClipboardManager clipboard =
                     (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            clipboard.setPrimaryClip(ClipData.newPlainText("Orange", out.toString()));
+            clipboard.setPrimaryClip(ClipData.newPlainText("Click", out.toString()));
             Toast.makeText(this, Text.COPIED, Toast.LENGTH_SHORT).show();
         } catch (Throwable error) {
             Toast.makeText(this, String.valueOf(error), Toast.LENGTH_LONG).show();
@@ -5031,7 +4976,7 @@ public class SettingsActivity extends Activity {
                 launcherIcon = out;
                 return new android.graphics.drawable.BitmapDrawable(getResources(), launcherIcon);
             }
-            paint.setColor(0xFFFF8A00);
+            paint.setColor(0xFFEDEDED);
             canvas.drawRoundRect(whole, size * 0.28f, size * 0.28f, paint);
             try {
                 byte[] png = android.util.Base64.decode(Emblem.PNG, android.util.Base64.DEFAULT);
@@ -5471,7 +5416,7 @@ public class SettingsActivity extends Activity {
             case 6: return Local.of("Плагины");
             case 7: return Local.of("Чаты, серии, уведомления");
             case 8: return Text.FUN;
-            default: return "Orange";
+            default: return "Click";
         }
     }
 

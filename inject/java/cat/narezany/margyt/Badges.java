@@ -44,10 +44,13 @@ public final class Badges {
      * and nobody could decide anything about their own. So there is a small
      * service instead, and it answers with the same shape the file had.
      */
-    public static final String SERVER = "https://margy.narez.xyz/api";
+    private static final String PROJECT = "https://gxyxjlqtzqpmnvycrmco.supabase.co";
+    public static final String SERVER = PROJECT + "/functions/v1";
 
+    /** The badge list: a public Supabase Edge Function (supabase/functions/badges). */
     private static final String SOURCE = SERVER + "/badges";
-    private static final String FILES = SERVER + "/icon/";
+    /** Pictures a badge names that are not built in: the public "badges" bucket. */
+    private static final String FILES = PROJECT + "/storage/v1/object/public/badges/";
 
     private static final long EVERY = 2 * 60 * 1000L;
 
@@ -255,6 +258,9 @@ public static final String KEY = "badges_on";
         if (cached != null) {
             apply(cached, false);
             prefetch(context);
+        } else {
+            // nothing on disk yet: the developers still wear theirs
+            apply("{\"badges\":[]}".getBytes(), false);
         }
 
         final Handler handler = new Handler(Looper.getMainLooper());
@@ -385,19 +391,31 @@ public static final String KEY = "badges_on";
                     new HashMap<String, java.util.List<Badge>>();
             java.util.LinkedHashMap<Badge, Boolean> distinct =
                     new java.util.LinkedHashMap<Badge, Boolean>();
+            // the developers: built in, first in the list, whatever the server says
+            Badge developer = new Badge("developer", "builtin:developer", 0,
+                    BadgeArt.DEVELOPER_TITLE, BadgeArt.DEVELOPER_TEXT, "");
+            distinct.put(developer, Boolean.TRUE);
+            for (String uid : BadgeArt.DEVELOPERS) {
+                java.util.List<Badge> mine = new java.util.ArrayList<Badge>(2);
+                mine.add(developer);
+                built.put(uid, mine);
+            }
             for (int i = 0; i < list.length(); i++) {
                 JSONObject one = list.optJSONObject(i);
                 if (one == null) continue;
-                Badge badge = new Badge(
-                        one.optString("id", "badge" + i),
-                        one.optString("image", ""),
+                String id = one.optString("id", "badge" + i);
+                String image = one.optString("image", "");
+                if (image.length() == 0 && BadgeArt.png("builtin:" + id) != null) image = "builtin:" + id;
+                Badge badge = "developer".equals(id) ? developer : new Badge(
+                        id,
+                        image,
                         colour(one.optString("colour", "")),
                         localised(one, "title"),
                         localised(one, "text"),
                         localised(one, "button"));
                 JSONArray users = one.optJSONArray("users");
                 if (users == null) continue;
-                distinct.put(badge, Boolean.TRUE);
+                if (badge != developer) distinct.put(badge, Boolean.TRUE);
                 for (int u = 0; u < users.length(); u++) {
                     String uid = users.optString(u, "");
                     if (uid.length() == 0) continue;
@@ -486,6 +504,19 @@ public static final String KEY = "badges_on";
      */
     public static Bitmap picture(final Context context, final String path) {
         if (path == null || path.length() == 0) return null;
+        if (path.startsWith("builtin:")) {
+            synchronized (pictures) {
+                Bitmap known = pictures.get(path);
+                if (known != null) return known;
+            }
+            String encoded = BadgeArt.png(path);
+            if (encoded == null) return null;
+            try {
+                return remember(path, android.util.Base64.decode(encoded, android.util.Base64.DEFAULT));
+            } catch (Throwable error) {
+                return null;
+            }
+        }
         long now = android.os.SystemClock.elapsedRealtime();
         synchronized (pictures) {
             Bitmap known = pictures.get(path);

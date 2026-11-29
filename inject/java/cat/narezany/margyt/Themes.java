@@ -614,7 +614,7 @@ public final class Themes {
     private static void unknown(android.graphics.drawable.Drawable drawable, View view) {
         String what = drawable.getClass().getName() + " on " + view.getClass().getName()
                 + " " + view.getWidth() + "x" + view.getHeight();
-        if (told.size() < 80 && told.add(what)) android.util.Log.e("Orange", "background: " + what);
+        if (told.size() < 80 && told.add(what)) android.util.Log.e("Click", "background: " + what);
     }
 
     /**
@@ -639,7 +639,7 @@ public final class Themes {
                 if (stops != null) for (int stop : stops) {
                     owned.append(Integer.toHexString(stop)).append(Nightly.owns(stop | 0xFF000000) ? "+ " : "- ");
                 }
-                android.util.Log.e("Orange", "background: " + what + " | " + owned);
+                android.util.Log.e("Click", "background: " + what + " | " + owned);
             }
         }
         if (stops == null || stops.length == 0) return;
