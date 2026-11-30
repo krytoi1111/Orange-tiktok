@@ -104,6 +104,19 @@ final class Supa {
         return out;
     }
 
+    /** Whether the "new update" window is switched on for everybody. */
+    static boolean updateOn(Context c) throws Exception {
+        Reply reply = authed(c, "GET", "/rest/v1/notice?select=update_on&id=eq.1", null, null);
+        JSONArray rows = new JSONArray(reply.text);
+        return rows.length() > 0 && rows.getJSONObject(0).optBoolean("update_on", false);
+    }
+
+    static void setUpdate(Context c, boolean on) throws Exception {
+        JSONObject row = new JSONObject().put("id", 1).put("update_on", on);
+        authed(c, "POST", "/rest/v1/notice?on_conflict=id", row.toString(),
+                "resolution=merge-duplicates,return=minimal");
+    }
+
     static void grant(Context c, String badge, String uid) throws Exception {
         JSONObject row = new JSONObject().put("badge_id", badge).put("uid", uid);
         authed(c, "POST", "/rest/v1/held?on_conflict=badge_id,uid", row.toString(),

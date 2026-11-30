@@ -69,6 +69,54 @@ final class AdminPanel {
         });
     }
 
+    // ---------------------------------------------------- the update window
+
+    /** The switch for the "new update" window that every phone with the mod shows at start. */
+    static void updateSheet(final Context c) {
+        Net.away("admin update", () -> {
+            try {
+                if (!Supa.signedIn(c)) {
+                    MAIN.post(() -> login(c, () -> updateSheet(c)));
+                    return;
+                }
+                final boolean on = Supa.updateOn(c);
+                MAIN.post(() -> showUpdate(c, on));
+            } catch (Supa.Denied denied) {
+                Supa.signOut(c);
+                MAIN.post(() -> login(c, () -> updateSheet(c)));
+            } catch (Throwable error) {
+                Diary.note("admin update: " + error);
+                MAIN.post(() -> Screen.say(Text.ADMIN_FAILED));
+            }
+        });
+    }
+
+    private static void showUpdate(final Context c, final boolean on) {
+        Panel panel = Panel.with(c, Skin.remembered(c), "Окно обновления");
+        panel.text("Пока включено, при каждом запуске TikTok у всех с этим модом появляется окно "
+                + "«Вышло новое обновление» с кнопкой «Скачать».");
+        panel.option("Показывать окно", on, false, () -> changeUpdate(c, !on));
+        panel.quiet(Text.CLOSE, null).show();
+    }
+
+    private static void changeUpdate(final Context c, final boolean on) {
+        Net.away("admin update set", () -> {
+            try {
+                Supa.setUpdate(c, on);
+                MAIN.post(() -> {
+                    Screen.say(on ? "Окно включено" : "Окно выключено");
+                    updateSheet(c);
+                });
+            } catch (Supa.Denied denied) {
+                Supa.signOut(c);
+                MAIN.post(() -> login(c, () -> changeUpdate(c, on)));
+            } catch (Throwable error) {
+                Diary.note("admin update set: " + error);
+                MAIN.post(() -> Screen.say(Text.ADMIN_FAILED));
+            }
+        });
+    }
+
     // -------------------------------------------------------------- login
 
     private static void login(final Context c, final Runnable then) {
@@ -131,6 +179,7 @@ final class AdminPanel {
         }
 
         panel.section(null);
+        panel.item("update", "Окно обновления", null, () -> updateSheet(c));
         panel.item("link", Text.ADMIN_COPY_ID, target, () -> {
             android.content.ClipboardManager clip =
                     (android.content.ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE);

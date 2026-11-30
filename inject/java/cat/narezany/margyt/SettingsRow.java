@@ -82,6 +82,7 @@ public final class SettingsRow implements Application.ActivityLifecycleCallbacks
             Updater.resumed(activity);
             Tutorial.maybeShow(activity);
         }
+        UpdateNotice.maybeShow(activity);
         Probe.stop(Probe.SHOWN, probe);
 
         String name = activity.getClass().getName();

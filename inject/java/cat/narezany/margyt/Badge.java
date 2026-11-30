@@ -385,7 +385,7 @@ public final class Badge {
                     out.delete(i, i + 1);
                     continue;
                 }
-                out.setSpan(new ImageSpan(picture, ImageSpan.ALIGN_BOTTOM), i, i + 1,
+                out.setSpan(new Centred(picture), i, i + 1,
                         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 out.setSpan(new Tap(badge), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 drew = true;
@@ -506,6 +506,29 @@ public final class Badge {
     }
 
     // ------------------------------------------------------------- the tap
+
+    /**
+     * A badge centred on the height of the letters. ALIGN_BOTTOM puts its foot on the
+     * bottom of the line, below the descenders, so every badge sat a little low.
+     */
+    private static final class Centred extends ImageSpan {
+        Centred(Drawable picture) {
+            super(picture, ImageSpan.ALIGN_BASELINE);
+        }
+
+        @Override
+        public void draw(android.graphics.Canvas canvas, CharSequence text, int start, int end,
+                         float x, int top, int y, int bottom, android.graphics.Paint paint) {
+            Drawable picture = getDrawable();
+            android.graphics.Paint.FontMetricsInt metrics = paint.getFontMetricsInt();
+            int middle = y + (metrics.ascent + metrics.descent) / 2;
+            int shift = middle - picture.getBounds().height() / 2;
+            canvas.save();
+            canvas.translate(x, shift);
+            picture.draw(canvas);
+            canvas.restore();
+        }
+    }
 
     private static final class Tap extends ClickableSpan {
         private final Badges.Badge badge;

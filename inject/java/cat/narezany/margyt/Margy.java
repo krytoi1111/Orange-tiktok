@@ -203,9 +203,30 @@ public final class Margy {
 
     // ------------------------------------------------------------ settings
 
+    /**
+     * Whether the substitution is on. Until somebody has chosen in the settings it
+     * follows the account: off on the sign-in screen (so TikTok sees the phone as it
+     * is and does not refuse the login), on once an account is signed in.
+     */
     public static boolean isEnabled() {
         SharedPreferences p = prefs();
-        return p != null && p.getBoolean(KEY_ENABLED, true);
+        if (p == null) return false;
+        if (p.contains(KEY_ENABLED)) return p.getBoolean(KEY_ENABLED, false);
+        return signedIn();
+    }
+
+    private static boolean chosen() {
+        SharedPreferences p = prefs();
+        return p != null && p.contains(KEY_ENABLED);
+    }
+
+    private static boolean signedIn() {
+        try {
+            String id = Account.liveId();
+            return id != null && id.length() > 0;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     public static void setEnabled(boolean enabled) {
@@ -258,6 +279,7 @@ public final class Margy {
     /** True when the mod should be answering for the device at all. */
     public static boolean active() {
         if (context() == null) return false;
+        if (!chosen()) return signedIn();   // not chosen yet: follows the account
         Boolean known = frozenOn;
         if (known != null) return known;
         boolean on = isEnabled();

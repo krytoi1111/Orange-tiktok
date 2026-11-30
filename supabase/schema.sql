@@ -40,6 +40,19 @@ create policy badge_admin on public.badge for all using (public.is_admin()) with
 create policy held_admin  on public.held  for all using (public.is_admin()) with check (public.is_admin());
 create policy admins_self on public.admins for select using (user_id = auth.uid());
 
+-- Окно «Вышло новое обновление» (включается из админки в приложении или из веб-панели)
+create table if not exists public.notice (
+  id        int primary key default 1 check (id = 1),     -- всегда одна строка
+  update_on boolean not null default false,
+  title     text not null default 'Вышло новое обновление',
+  text      text not null default 'Мод пора обновить для обновления - @ttclickmod',
+  link      text not null default 'https://t.me/ttclickmod'
+);
+alter table public.notice enable row level security;
+drop policy if exists notice_admin on public.notice;
+create policy notice_admin on public.notice for all using (public.is_admin()) with check (public.is_admin());
+insert into public.notice (id) values (1) on conflict (id) do nothing;
+
 insert into public.badge (id, title, text, button, image, sort) values
   ('developer', 'Разработчик', 'Разработчик TikTok Click', '', 'builtin:developer', 0),
   ('sponsor',   'Спонсор',     'Спонсор TikTok Click',     '', 'builtin:sponsor',   1)

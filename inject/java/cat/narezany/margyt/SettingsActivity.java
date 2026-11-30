@@ -153,7 +153,6 @@ public class SettingsActivity extends Activity {
             new Shelf(4, "diary", "article", Text.DIARY, Text.PAGE_DIARY_NOTE, Text.DIARY),
             new Shelf(5, "update", "update", Text.UPDATE, Text.PAGE_UPDATE_NOTE, Text.CHANNEL, Text.UPDATE),
             new Shelf(5, "links", "link", Text.LINKS, Text.PAGE_LINKS_NOTE, Text.LINKS),
-            new Shelf(5, "thanks", "favorite_border", Text.THANKS, Text.PAGE_THANKS_NOTE, Text.THANKS),
             new Shelf(6, "plugins", "extension", Text.PLUGINS, "", Text.PLUGINS),
             new Shelf(7, "ghost", "visibility_off", GHOST, GHOST_NOTE, GHOST),
             new Shelf(7, "streaks", "schedule", Text.STREAKS, Text.PAGE_STREAKS_NOTE, Text.STREAKS),
@@ -692,7 +691,7 @@ public class SettingsActivity extends Activity {
         }
         Shelf open = shelf(settingsPage);
         if (open != null && open.group != settingsGroup) { settingsPage = null; open = null; }
-        column.addView(title(settingsGroup == 0 ? (Version.LITE ? "Click Lite" : "Click") : open != null ? open.title : groupName(settingsGroup)));
+        column.addView(title(settingsGroup == 0 ? (Version.LITE ? "TikTok Click Lite" : "TikTok Click") : open != null ? open.title : groupName(settingsGroup)));
         if(settingsGroup==0 || searchQuery.length()>0)column.addView(searchBox());
         if (open != null && open.note.length() > 0) { View lead = lead(open.note); lead.setTag(LEAD, Boolean.TRUE); column.addView(lead); }
         // a search builds every page as if to show it, reads them, and shows what it found instead
@@ -876,6 +875,8 @@ public class SettingsActivity extends Activity {
                 // the developers' alone: give and take badges by account id
                 badges.addView(line());
                 badges.addView(actionRow("fingerprint", "Выдать бейдж по ID", null, () -> AdminPanel.askTarget(this)));
+                badges.addView(line());
+                badges.addView(actionRow("update", "Окно «Вышло обновление»", null, () -> AdminPanel.updateSheet(this)));
             }
             column.addView(wrap(badges));
         }
@@ -1173,8 +1174,6 @@ public class SettingsActivity extends Activity {
         links.addView(linkRow("group", Local.of("Telegram-канал"), "@ttclickmod", CHANNEL));
         links.addView(line());
         links.addView(linkRow("star", Local.of("Поддержать"), "dalink.to/healboon", "https://dalink.to/healboon"));
-        links.addView(line());
-        links.addView(quiet(Local.of("TikTok Click основан на MargyT (автор narezany), GPL-3.0.")));
         column.addView(wrap(links));
 
         column.addView(section(Text.DIAGNOSTICS));
@@ -3897,9 +3896,8 @@ public class SettingsActivity extends Activity {
         // than moving the name into print nobody reads
         // a named update reads "Click Fun Update (2.2.1)": a name is easier to remember than numbers
         String mod = Version.NAME.length() > 0 ? Version.NAME + " (" + Version.MOD + ")" : Version.MOD;
-        view.setText((Version.LITE ? "Click Lite " : "Click ") + mod
-                + (Version.LITE ? " beta  ·  TikTok Lite " : "  ·  TikTok ") + Version.TIKTOK
-                + "\n" + Text.MADE_BY);
+        view.setText((Version.LITE ? "TikTok Click Lite " : "TikTok Click ") + Version.MOD
+                + (Version.LITE ? " beta  ·  TikTok Lite " : "  ·  TikTok ") + Version.TIKTOK);
         view.setTextColor(skin.muted());
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         view.setGravity(Gravity.CENTER);

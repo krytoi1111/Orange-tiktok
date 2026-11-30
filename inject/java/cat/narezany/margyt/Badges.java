@@ -386,6 +386,7 @@ public static final String KEY = "badges_on";
 
             Looks.learn(root);
             Frames.learn(root);
+            if (live) UpdateNotice.learn(root.optJSONObject("update"));
 
             Map<String, java.util.List<Badge>> built =
                     new HashMap<String, java.util.List<Badge>>();
