@@ -111,27 +111,25 @@ public final class Mine {
     public static void ask(final Runnable then) {
         final String uid = Account.id();
         if (uid == null || uid.length() == 0) return;
-        Net.away("badges: mine", new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    String said = Net.post(Badges.SERVER + "/claim",
-                            new JSONObject().put("uid", uid).toString());
-                    if (said == null) return;
-                    JSONObject answer = new JSONObject(said);
-                    Proof.heard(answer.optBoolean("proved", false));
-                    read(answer);
-                    asked = true;
-                    fresh = true;
-                    if (then != null) {
-                        new android.os.Handler(android.os.Looper.getMainLooper())
-                                .post(then);
-                    }
-                } catch (Throwable error) {
-                    Diary.note("badges: mine -- " + error);
+        try {
+            // what the account holds is what the badge list says about it: no second server to ask
+            List<Held> mine = new ArrayList<Held>();
+            Badges.Badge[] own = Badges.of(uid);
+            if (own != null) {
+                for (Badges.Badge one : own) {
+                    if (one != null) mine.add(new Held(one.id, true));
                 }
             }
-        });
+            held = mine;
+            Proof.heard(true);
+            asked = true;
+            fresh = true;
+            if (then != null) {
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(then);
+            }
+        } catch (Throwable error) {
+            Diary.note("badges: mine -- " + error);
+        }
     }
 
     public static boolean everAsked() {

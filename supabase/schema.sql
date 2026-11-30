@@ -53,6 +53,18 @@ drop policy if exists notice_admin on public.notice;
 create policy notice_admin on public.notice for all using (public.is_admin()) with check (public.is_admin());
 insert into public.notice (id) values (1) on conflict (id) do nothing;
 
+create table if not exists public.reports (
+  id         uuid primary key,
+  created_at timestamptz not null default now(),
+  version    text not null default '',
+  summary    text not null default '',   -- первая строка стека: что именно упало
+  payload    jsonb not null              -- весь отчёт: стек, устройство, память
+);
+alter table public.reports enable row level security;
+drop policy if exists reports_admin on public.reports;
+create policy reports_admin on public.reports for all using (public.is_admin()) with check (public.is_admin());
+create index if not exists reports_created_idx on public.reports (created_at desc);
+
 insert into public.badge (id, title, text, button, image, sort) values
   ('developer', 'Разработчик', 'Разработчик TikTok Click', '', 'builtin:developer', 0),
   ('sponsor',   'Спонсор',     'Спонсор TikTok Click',     '', 'builtin:sponsor',   1)

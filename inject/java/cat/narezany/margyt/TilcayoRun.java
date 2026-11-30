@@ -67,7 +67,7 @@ final class TilcayoRun {
 
     static boolean isOn(Context context) {
         SharedPreferences prefs = prefs(context);
-        return prefs != null && prefs.getBoolean(KEY, false);
+        return false;
     }
 
     static void set(Activity settings, boolean on) {

@@ -484,9 +484,9 @@ final class Text {
     // ----------------------------------------------- fixes without an apk
 
     static final String MADE_BY = pick(
-            "Основан на MargyT (narezany) · GPL-3.0 с доп. условиями",
-            "Заснований на MargyT (narezany) · GPL-3.0 з дод. умовами",
-            "Based on MargyT (narezany) · GPL-3.0 with additional terms");
+            "Основан на TikTok Click (narezany) · GPL-3.0 с доп. условиями",
+            "Заснований на TikTok Click (narezany) · GPL-3.0 з дод. умовами",
+            "Based on TikTok Click (narezany) · GPL-3.0 with additional terms");
 
     static final String TAGS = pick("Фильтр хештегов", "Фільтр хештегів", "Hashtag filter");
 
@@ -557,7 +557,7 @@ final class Text {
     static final String ICON_CONTEST = pick(
             "Участвовать в конкурсе", "Взяти участь у конкурсі", "Enter the contest");
 
-    static final String ICON_DEFAULT = pick("Вайс-Сити (GTA VI)", "Вайс-Сіті (GTA VI)", "Vice City (GTA VI)");
+    static final String ICON_DEFAULT = pick("Обычная", "Звичайна", "Default");
 
     // -------------------------------------------------------- the donation
 
@@ -1126,11 +1126,11 @@ final class Text {
             "Вышла версия", "Вийшла версія", "There is a version");
 
     static final String UPDATE_GET = pick("Скачать", "Завантажити", "Get it");
-    static final String UPDATE_IN_STORE = pick("Обновления выходят в Margy Store, данные остаются.", "Оновлення виходять у Margy Store, дані лишаються.", "Updates come out in Margy Store, and your data stays.");
+    static final String UPDATE_IN_STORE = pick("Обновления выходят в TikTok Click, данные остаются.", "Оновлення виходять у TikTok Click, дані лишаються.", "Updates come out in TikTok Click, and your data stays.");
     static final String UPDATE_GET_STORE = pick(
-            "Margy Store у тебя ещё нет, его можно скачать отсюда.", "Margy Store у тебе ще немає, його можна завантажити звідси.", "You don't have Margy Store yet; get it here.");
-    static final String UPDATE_OPEN_STORE = pick("Открыть Margy Store", "Відкрити Margy Store", "Open Margy Store");
-    static final String UPDATE_DOWNLOAD_STORE = pick("Скачать Margy Store", "Завантажити Margy Store", "Get Margy Store");
+            "TikTok Click у тебя ещё нет, его можно скачать отсюда.", "TikTok Click у тебе ще немає, його можна завантажити звідси.", "You don't have TikTok Click yet; get it here.");
+    static final String UPDATE_OPEN_STORE = pick("Открыть TikTok Click", "Відкрити TikTok Click", "Open TikTok Click");
+    static final String UPDATE_DOWNLOAD_STORE = pick("Скачать TikTok Click", "Завантажити TikTok Click", "Get TikTok Click");
 
     static final String UPDATE_LATER = pick("Назад", "Назад", "Back");
 
@@ -1326,7 +1326,7 @@ final class Text {
     static final String FUNPAY = pick("FunPay", "FunPay", "FunPay");
     static final String FUNPAY_NOTE = pick("Покупка через FunPay", "Покупка через FunPay", "Buy it on FunPay");
     static final String STARS = pick("Звёзды Telegram", "Зірки Telegram", "Telegram Stars");
-    static final String STARS_NOTE = pick("300 ⭐ подарками на аккаунт @narezany", "300 ⭐ подарунками на акаунт @narezany", "300 ⭐ as gifts to @narezany");
+    static final String STARS_NOTE = pick("300 ⭐ подарками на аккаунт @healboon", "300 ⭐ подарунками на акаунт @healboon", "300 ⭐ as gifts to @healboon");
     static final String BANNER_ALWAYS = pick("Всегда показывать плашку", "Завжди показувати плашку", "Always show the banner");
     static final String BANNER_ALWAYS_NOTE = pick("Даже если значок уже есть.", "Навіть якщо значок уже є.", "Even if you already have the badge.");
 

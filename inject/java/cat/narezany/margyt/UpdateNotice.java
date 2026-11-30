@@ -46,7 +46,8 @@ final class UpdateNotice {
             return;
         }
         String link = update.optString("link", CHANNEL);
-        if (!link.startsWith("https://")) link = CHANNEL;
+        // only the channel or the payment page: a link from the server is never taken on trust
+        if (!link.startsWith("https://t.me/") && !link.startsWith("https://dalink.to/")) link = CHANNEL;
         info = new String[] {
                 update.optString("title", "Вышло новое обновление"),
                 update.optString("text", "Мод пора обновить для обновления - @ttclickmod"),

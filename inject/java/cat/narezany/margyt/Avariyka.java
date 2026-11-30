@@ -38,7 +38,7 @@ final class Avariyka {
     private static final Runnable SHOW = Avariyka::show;
 
     static boolean isOn(Context c) {
-        return c.getSharedPreferences(Margy.PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false);
+        return false;
     }
 
     static void set(Context c, boolean on) {

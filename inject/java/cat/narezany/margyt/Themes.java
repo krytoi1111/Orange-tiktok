@@ -250,6 +250,32 @@ public final class Themes {
         AppearanceColors.reset();
     }
 
+    private static final String KEY_SEEDED = "theme_default_seeded";
+    private static final String KEY_TIKTOK_OWN = "theme_tiktok_own";
+
+    /**
+     * The first time the mod runs, the Classic preset is on: it is the default look.
+     * Choosing "reset to TikTok's theme" is a choice and is kept: nothing is put back.
+     */
+    public static void seedDefault() {
+        try {
+            SharedPreferences p = prefs();
+            if (p == null || p.getBoolean(KEY_SEEDED, false)) return;
+            p.edit().putBoolean(KEY_SEEDED, true).apply();
+            if (p.getBoolean(KEY_TIKTOK_OWN, false) || p.contains(KEY_ON) || p.contains(KEY_PRESET)) return;
+            preset(0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** TikTok's own theme and its own pink, as it comes from TikTok. */
+    public static void tiktokOwn() {
+        reset();
+        Accent.set(Accent.TIKTOK);
+        SharedPreferences p = prefs();
+        if (p != null) p.edit().putBoolean(KEY_TIKTOK_OWN, true).putBoolean(KEY_SEEDED, true).apply();
+    }
+
     /** Which ready theme is on now, -1 for none. Kept as picked, and dropped by any change made by hand. */
     public static int currentPreset() {
         SharedPreferences p = prefs();
@@ -289,7 +315,7 @@ public final class Themes {
         AppearanceColors.reset();
         Accent.set(presetAccent(chosen));
         SharedPreferences p = prefs();
-        if (p != null) p.edit().putBoolean(KEY_ON, true)
+        if (p != null) p.edit().remove(KEY_TIKTOK_OWN).putBoolean(KEY_ON, true)
                 .putBoolean(KEY_MATERIAL, false)
                 .putInt(modeKey(KEY_BACKGROUND, dark), background)
                 .putInt(modeKey(KEY_TEXT, dark), text)

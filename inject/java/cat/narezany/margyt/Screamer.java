@@ -45,7 +45,7 @@ final class Screamer {
 
     static boolean isOn(Context context) {
         try {
-            return context.getSharedPreferences(Margy.PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false);
+            return false;
         } catch (Throwable error) {
             return false;
         }

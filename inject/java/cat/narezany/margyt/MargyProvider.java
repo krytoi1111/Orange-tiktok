@@ -29,6 +29,7 @@ public final class MargyProvider extends ContentProvider {
         Context context = getContext();
         if (context == null) return true;
         Margy.attach(context);
+        try { Themes.seedDefault(); } catch (Throwable ignored) {}
         try { CrashReports.start(context); } catch(Throwable ignored) {}
         if (!Version.LITE) SocialLibrary.start();
         // before TikTok builds the services the ghost stands in front of

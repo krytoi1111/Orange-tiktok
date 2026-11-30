@@ -157,12 +157,6 @@ public class SettingsActivity extends Activity {
             new Shelf(7, "ghost", "visibility_off", GHOST, GHOST_NOTE, GHOST),
             new Shelf(7, "streaks", "schedule", Text.STREAKS, Text.PAGE_STREAKS_NOTE, Text.STREAKS),
             new Shelf(7, "notifications", "notifications", Text.NOTIFICATIONS, Text.PAGE_NOTIFICATIONS_NOTE, Text.NOTIFICATIONS),
-            new Shelf(8, "rubble", "open_with", Text.FUN_RUBBLE, Text.PAGE_RUBBLE_NOTE, Text.FUN_RUBBLE),
-            new Shelf(8, "tilcayo", "animation", Text.FUN_TILCAYO_RUN, Text.PAGE_TILCAYO_NOTE, Text.FUN_TILCAYO_RUN),
-            new Shelf(8, "screamers", "animation", Text.FUN_SCREAMERS, Text.PAGE_SCREAMERS_NOTE, Text.FUN_SCREAMERS),
-            new Shelf(8, "avariyka", "notifications", Text.FUN_AVARIYKA, Text.PAGE_AVARIYKA_NOTE, Text.FUN_AVARIYKA),
-            new Shelf(8, "lag", "bug_report", Text.FUN_LAG, "", Text.FUN_LAG),
-            new Shelf(8, "cat", "image", Text.FUN_CAT, Text.PAGE_CAT_NOTE, Text.FUN_CAT),
         };
         return shelves;
     }
@@ -1096,17 +1090,6 @@ public class SettingsActivity extends Activity {
         LinearLayout plugins = card();
         plugins.addView(actionRow("add", Local.of("Добавить плагин"), null, this::showPluginAdd));
         plugins.addView(line());
-        if (DevLink.linked(this)) {
-            plugins.addView(actionRow("extension", Local.of("MargyCode подключён"), Local.of("Его агент пишет и ставит плагины. Нажми, чтобы отключить"), () -> {
-                DevLink.unlink(this);
-                rebuild();
-            }));
-        } else {
-            plugins.addView(actionRow("extension", Local.of("Писать плагины через ИИ"), Local.of("Установи MargyCode и подключи Click в его настройках. Агент сам напишет плагин и проверит его прямо на телефоне"), () -> {
-                android.content.Intent code = getPackageManager().getLaunchIntentForPackage(DevLink.MARGYCODE);
-                if (code != null) startActivity(code); else Screen.say(Local.of("MargyCode не установлен, он есть в Margy Store"));
-            }));
-        }
         List<Plugins.Info> installed = Plugins.list();
         List<ScriptPlugins.Program> commands=ScriptPlugins.list(this);
         if(installed.isEmpty()&&commands.isEmpty())plugins.addView(quiet(Local.of("Пока нет установленных плагинов")));
@@ -2157,11 +2140,51 @@ public class SettingsActivity extends Activity {
 
     /** The badges anybody can still get, each with what it takes and the button that starts on it. */
     private void badgesToGet() {
-        if (!Proof.proved()) {
-            LinearLayout prove = card();
-            prove.addView(proveRow());
-            column.addView(wrap(prove));
-        }
+        final String dalink = "https://dalink.to/healboon";
+        LinearLayout sponsor = card();
+        sponsor.addView(actionRow("star", Local.of("Получить значок Спонсора"), null, () -> open(dalink)));
+        sponsor.addView(line());
+
+        android.text.SpannableStringBuilder how = new android.text.SpannableStringBuilder();
+        how.append("Чтобы получить значок спонсора, ");
+        linkSpan(how, "нажмите на это", () -> open(dalink));
+        how.append(", и вас перекинет на DaLink. Вы должны отправить сумму не менее 300 руб., а в никнейм напишите свой UID, ");
+        linkSpan(how, "его можно скопировать тут", () -> {
+            String uid = Account.id();
+            if (uid == null || uid.length() == 0) {
+                Toast.makeText(this, "ID пока неизвестен: открой свой профиль в TikTok", Toast.LENGTH_LONG).show();
+            } else {
+                copy("UID", uid);
+            }
+        });
+        how.append(".");
+        TextView words = new TextView(this);
+        words.setText(how);
+        words.setTextColor(skin.muted());
+        words.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
+        words.setLineSpacing(0, 1.15f);
+        words.setPadding(edge(), dp(14), edge(), dp(16));
+        words.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
+        words.setHighlightColor(0);
+        sponsor.addView(words);
+        column.addView(wrap(sponsor));
+    }
+
+    /** A piece of text that is a button: heavy, underlined, in the colour of the headings. */
+    private void linkSpan(android.text.SpannableStringBuilder into, String label, final Runnable action) {
+        int start = into.length();
+        into.append(label);
+        into.setSpan(new android.text.style.ClickableSpan() {
+            @Override public void onClick(View view) {
+                action.run();
+            }
+
+            @Override public void updateDrawState(android.text.TextPaint paint) {
+                paint.setColor(skin.text);
+                paint.setUnderlineText(true);
+                paint.setFakeBoldText(true);
+            }
+        }, start, into.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     private LinearLayout getCard(String id, String how, String act, Runnable action) {
@@ -2188,8 +2211,8 @@ public class SettingsActivity extends Activity {
             proveAccount();
             return;
         }
-        final Panel panel = Panel.with(this, skin, Local.of("Код из Margy Chat"));
-        panel.text(Local.of("Его показывает Margy Chat в настройках, в разделе «Аккаунт»: «Привязать Click». Код живёт 15 минут."));
+        final Panel panel = Panel.with(this, skin, Local.of("Код из TikTok Click"));
+        panel.text(Local.of("Его показывает TikTok Click в настройках, в разделе «Аккаунт»: «Привязать Click». Код живёт 15 минут."));
         final android.widget.EditText code = panel.field("ABC123");
         code.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         code.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(6), new android.text.InputFilter.AllCaps()});
@@ -2204,7 +2227,7 @@ public class SettingsActivity extends Activity {
                     if (isFinishing() || isDestroyed()) return;
                     if (ok) {
                         panel.close();
-                        Screen.say(Local.of("Значок «Выжил в Margy Chat» твой"));
+                        Screen.say(Local.of("Значок «Выжил в TikTok Click» твой"));
                         ordering = null;
                         badgesTab = 0;
                         rebuild();
@@ -3529,7 +3552,7 @@ public class SettingsActivity extends Activity {
 
     /** Keep theme presets together in one menu row instead of three buttons. */
     private void chooseThemePreset() {
-        final String[] choices = {Text.THEME_PRESET_DARK, Text.THEME_PRESET_BLUE,
+        final String[] choices = {Text.THEME_PRESET_DARK + " (" + Local.of("по умолчанию") + ")", Text.THEME_PRESET_BLUE,
                 Text.THEME_PRESET_VICE + NewChip.MARK, Text.THEME_RESET};
         // the one that is on is ticked; with none on, "TikTok's own" is
         int on = Themes.currentPreset();
@@ -3537,7 +3560,7 @@ public class SettingsActivity extends Activity {
                 .setTitle(Text.THEME_PRESETS)
                 .setSingleChoiceItems(choices, on < 0 ? choices.length - 1 : on, (dialog, index) -> {
                     if (index <= 2) Themes.preset(index);
-                    else Themes.reset();
+                    else Themes.tiktokOwn();
                     dialog.dismiss();
                     markChanged();
                     rebuild();
@@ -3896,8 +3919,7 @@ public class SettingsActivity extends Activity {
         // than moving the name into print nobody reads
         // a named update reads "Click Fun Update (2.2.1)": a name is easier to remember than numbers
         String mod = Version.NAME.length() > 0 ? Version.NAME + " (" + Version.MOD + ")" : Version.MOD;
-        view.setText((Version.LITE ? "TikTok Click Lite " : "TikTok Click ") + Version.MOD
-                + (Version.LITE ? " beta  ·  TikTok Lite " : "  ·  TikTok ") + Version.TIKTOK);
+        view.setText("TikTok Click by @ttclickmod");
         view.setTextColor(skin.muted());
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         view.setGravity(Gravity.CENTER);
@@ -4261,10 +4283,10 @@ public class SettingsActivity extends Activity {
      */
     private View space() {
         java.util.List<ThanksSpace.Person> people = new java.util.ArrayList<>();
-        people.add(new ThanksSpace.Person("Click", Local.of("Основан на MargyT (narezany), GPL-3.0"), ThanksSpace.EGG_HEART, null));
+        people.add(new ThanksSpace.Person("Click", Local.of("Основан на TikTok Click (narezany), GPL-3.0"), ThanksSpace.EGG_HEART, null));
         people.add(new ThanksSpace.Person("@saintcursed", Local.of("Автор LotusTok: призрак, папки, редактор интерфейса, анимация набора и другое"),
                 ThanksSpace.EGG_LOTUS, () -> open(LOTUSTOK)));
-        people.add(new ThanksSpace.Person("TT Extras", Local.of("Плагин для MargyT: из него призрак и длинные комментарии"),
+        people.add(new ThanksSpace.Person("TT Extras", Local.of("Плагин для TikTok Click: из него призрак и длинные комментарии"),
                 ThanksSpace.EGG_GHOST, null));
         java.util.List<ThanksSpace.Planet> planets = new java.util.ArrayList<>();
         return new ThanksSpace(this, people, planets,
@@ -4310,7 +4332,7 @@ public class SettingsActivity extends Activity {
     private void ownerLinks() {
         try {
             new ModDialog.Builder(this, skin)
-                    .setTitle("@narezany")
+                    .setTitle("@healboon")
                     .setItems(new CharSequence[]{"Telegram", "TikTok"}, (dialog, which) ->
                             open(which == 0 ? OWNER_TELEGRAM : OWNER_TIKTOK))
                     .setNegativeButton(Text.CANCEL, null)

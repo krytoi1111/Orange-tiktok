@@ -128,8 +128,8 @@ final class NavBar {
         Boolean known = enabled;
         if (known != null) return known;
         SharedPreferences prefs = prefs();
-        if (prefs == null) return true;
-        boolean value = prefs.getBoolean(KEY, true);
+        if (prefs == null) return false;
+        boolean value = prefs.getBoolean(KEY, false);
         enabled = value;
         return value;
     }

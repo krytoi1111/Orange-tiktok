@@ -112,14 +112,14 @@ public final class DevLink {
         probe.close();
         prefs(context).edit().putString("token", token.toString()).putInt("port", port).apply();
         listen(context.getApplicationContext());
-        Diary.note("MargyCode connected");
+        Diary.note("TikTok Click connected");
         return new Object[] {port, token.toString()};
     }
 
     static synchronized void unlink(Context context) {
         prefs(context).edit().clear().apply();
         stop();
-        Diary.note("MargyCode disconnected");
+        Diary.note("TikTok Click disconnected");
     }
 
     private static synchronized void stop() {

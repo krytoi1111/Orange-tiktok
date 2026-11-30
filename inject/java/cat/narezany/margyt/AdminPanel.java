@@ -26,7 +26,11 @@ final class AdminPanel {
     static boolean owner() {
         try {
             String me = Account.id();
-            if (me != null) for (String one : BadgeArt.DEVELOPERS) if (one.equals(me)) return true;
+            if (me == null) return false;
+            for (String one : BadgeArt.DEVELOPERS) if (one.equals(me)) return true;
+            // or anybody who has been given the developer badge
+            Badges.Badge[] own = Badges.of(me);
+            if (own != null) for (Badges.Badge badge : own) if (badge != null && "developer".equals(badge.id)) return true;
         } catch (Throwable ignored) {
         }
         return false;
