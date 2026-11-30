@@ -1183,56 +1183,6 @@ public class SettingsActivity extends Activity {
         if (DevMode.isOn()) addDeveloperRows(diary);
         column.addView(wrap(diary));
 
-        column.addView(section(Text.THANKS));
-        donateAnchor = wrap(actionRow("favorite_border", Text.THANKS, Text.PAGE_THANKS_NOTE, this::showThanks));
-        column.addView(donateAnchor);
-
-        column.addView(section(Text.FUN_SCREAMERS));
-        LinearLayout screamers = card();
-        screamers.addView(new SettingsPictures.Scream(this, skin));
-        screamers.addView(liveToggleRow("animation", Text.FUN_SCREAMERS, Screamer.isOn(this),
-                on -> Screamer.set(this, on)));
-        screamers.addView(quiet(Text.SCREAMERS_NOTE));
-        screamers.addView(line());
-        screamers.addView(liveToggleRow("volume_up", Text.SCREAMER_SOUND, Screamer.loud(this),
-                on -> Screamer.setLoud(this, on)));
-        screamers.addView(line());
-        screamers.addView(actionRow("play_arrow", Text.SCREAMER_NOW, null, () -> Screamer.now(this)));
-        column.addView(wrap(screamers));
-
-        column.addView(section(Text.FUN_RUBBLE));
-        LinearLayout rubble = card();
-        rubble.addView(new SettingsPictures.Fall(this, skin));
-        rubble.addView(liveToggleRow("open_with", Text.FUN_RUBBLE, Rubble.on(), on -> { if (on) Rubble.arm(this); else Rubble.stop(); }));
-        rubble.addView(quiet(Text.RUBBLE_NOTE));
-        column.addView(wrap(rubble));
-
-        column.addView(section(Text.FUN_TILCAYO_RUN));
-        LinearLayout runway = card();
-        runway.addView(new TilcayoRun.Runway(this, false),
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(130)));
-        runway.addView(liveToggleRow("animation", Text.FUN_TILCAYO_RUN, TilcayoRun.isOn(this), on -> TilcayoRun.set(this, on)));
-        runway.addView(quiet(Text.TILCAYO_RUN_NOTE));
-        runway.addView(line());
-        runway.addView(labeled(Text.TILCAYO_SKINS, tilcayoSkins()));
-        column.addView(wrap(runway));
-
-        column.addView(section(Text.FUN_AVARIYKA));
-        LinearLayout avariyka = card();
-        avariyka.addView(new SettingsPictures.Emergency(this, skin));
-        avariyka.addView(liveToggleRow("notifications", Text.FUN_AVARIYKA, Avariyka.isOn(this), on -> Avariyka.set(this, on)));
-        avariyka.addView(quiet(Text.AVARIYKA_NOTE));
-        column.addView(wrap(avariyka));
-
-        column.addView(section(Text.FUN_LAG));
-        LinearLayout lag = card();
-        lag.addView(liveToggleRow("bug_report", Text.FUN_LAG, FakeLag.isOn(this), on -> FakeLag.set(this, on)));
-        lag.addView(quiet(Text.LAG_NOTE));
-        column.addView(wrap(lag));
-
-        column.addView(section(Text.FUN_CAT));
-        column.addView(fatCat());
-
         // from LotusTok (@saintcursed), with the ghost and long comments from the TT Extras plugin
         // the interface editor is held back until it is reliable: built, not shown
         if (EDITOR_READY) column.addView(section(EDITOR));
@@ -1346,46 +1296,6 @@ public class SettingsActivity extends Activity {
         column.addView(wrap(ghost));
 
     }
-
-    /** The fat tilcayo, as wide as the screen will have him. */
-    private View fatCat() {
-        final ImageView cat = new ImageView(this);
-        cat.setAdjustViewBounds(true);
-        cat.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        cat.setContentDescription(Text.FUN_CAT);
-        GradientDrawable round = new GradientDrawable();
-        round.setColor(skin.card);
-        round.setCornerRadius(dp(28));
-        cat.setBackground(round);
-        cat.setClipToOutline(true);
-        cat.setMinimumHeight(dp(160));
-        if (fatCatPicture != null) {
-            cat.setImageBitmap(fatCatPicture);
-        } else {
-            final Context app = getApplicationContext();
-            Net.away("fat cat", () -> {
-                try {
-                    byte[] raw = Cats.fat(app);
-                    if (raw == null) return;
-                    final android.graphics.Bitmap picture =
-                            android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.length);
-                    runOnUiThread(() -> {
-                        fatCatPicture = picture;
-                        if (picture != null && cat.isAttachedToWindow()) cat.setImageBitmap(picture);
-                    });
-                } catch (Throwable error) {
-                    Diary.note("fat cat: " + error);
-                }
-            });
-        }
-        LinearLayout box = new LinearLayout(this);
-        box.setPadding(edge(), 0, edge(), dp(6));
-        box.addView(cat, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return box;
-    }
-
-    private static android.graphics.Bitmap fatCatPicture;
 
     /** A row that opens something, with a word or two beside its name saying what kind of thing it is. */
     private View chipRow(String picture, String title, String[] chips, final Runnable action) {
@@ -5463,7 +5373,7 @@ public class SettingsActivity extends Activity {
                 Local.of("Серии и уведомления"), Text.FUN_NOTE};
         // Shelf order on screen: what people touch daily first, the project itself last.
         // Lite has the shelves that have something on them for it
-        int[] shelf = Version.LITE ? new int[] {1, 3, 2, 4, 8, 5} : new int[] {1, 2, 3, 7, 4, 6, 8, 5};
+        int[] shelf = Version.LITE ? new int[] {1, 3, 2, 4, 5} : new int[] {1, 2, 3, 7, 4, 6, 5};
         for (int n = 0; n < shelf.length; n++) {
             final int i = shelf[n];
             final int chosen = i;
