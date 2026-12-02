@@ -45,9 +45,10 @@ public final class Launcher {
         out[0] = DEFAULT;
         int at = 1;
         // the build keeps its own order (an alias is named by its place); the list on screen puts the classic second
-        for (String key : Shots.KEYS) if (CLASSIC.equals(key)) out[at++] = key;
+        boolean classicChosen = CLASSIC.equals(chosen());
+        for (String key : Shots.KEYS) if (classicChosen && CLASSIC.equals(key)) out[at++] = key;
         for (String key : Shots.KEYS) if (!CLASSIC.equals(key)) out[at++] = key;
-        return out;
+        return java.util.Arrays.copyOf(out, at);
     }
 
     /** The two Material icons as they were until 2.1.0, kept for whoever had them. */
@@ -162,6 +163,30 @@ public final class Launcher {
         }
     }
 
+    static void repair(Context context) {
+        try {
+            PackageManager packages = context.getPackageManager();
+            String self = context.getPackageName();
+            ensure(packages, self, Shots.ENTRY, true);
+            String which = chosen();
+            for (int i = 0; i < Shots.COMPONENTS.length; i++) ensure(packages, self, Shots.COMPONENTS[i], Shots.KEYS[i].equals(which));
+            ensure(packages, self, Shots.DEFAULT, DEFAULT.equals(which));
+        } catch (Throwable error) {
+            Diary.note("icon repair: " + error);
+        }
+    }
+
+    private static void ensure(PackageManager packages, String self, String component, boolean on) {
+        ComponentName name = new ComponentName(self, component);
+        int state = packages.getComponentEnabledSetting(name);
+        boolean enabled = state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                || (state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && (component.equals(Shots.ENTRY) || component.equals(Shots.DEFAULT)));
+        if (enabled == on) return;
+        packages.setComponentEnabledSetting(name,
+                on ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP);
+    }
+
     private static void set(PackageManager packages, String self,
                             String component, boolean on) {
         packages.setComponentEnabledSetting(
@@ -194,6 +219,8 @@ public final class Launcher {
     }
 
     private static final Map<String, Bitmap> drawn = new HashMap<String, Bitmap>();
+
+    static void trimMemory() { synchronized (drawn) { drawn.clear(); } }
 
     private static int indexOf(String which) {
         if (which == null) return -1;

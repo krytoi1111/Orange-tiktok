@@ -38,7 +38,7 @@ public final class MotionBlur {
         if (on == null) {
             Context c = Margy.context();
             if (c == null) return false;
-            on = c.getSharedPreferences(Margy.PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false);
+            on = !DevicePerformance.light() && c.getSharedPreferences(Margy.PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false);
         }
         return on && android.os.Build.VERSION.SDK_INT >= 31;
     }

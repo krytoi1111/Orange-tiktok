@@ -49,10 +49,13 @@ public final class Watch implements Application.ActivityLifecycleCallbacks {
         if (!Version.LITE) {
             TabBadges.attach(activity);
             NavBar.attach(activity);
+            QuickPanel.attach(activity);
+            Stickers.watch(activity);
             Md3.attach(activity);
             CommentStyle.attach(activity);
             ChatFolders.attach(activity);
             InboxClean.attach(activity);
+            ChatM3.attach(activity);
             ViewEditor.attach(activity);
             Ghost.resumed(activity);
             TextAnim.resumed(activity);
@@ -69,9 +72,9 @@ public final class Watch implements Application.ActivityLifecycleCallbacks {
         }
     }
 
-    @Override public void onActivityCreated(Activity activity, Bundle state) { LiteLogin.created(activity); }
+    @Override public void onActivityCreated(Activity activity, Bundle state) { LiteLogin.created(activity); LeakWatch.created(activity); }
     @Override public void onActivityStarted(Activity activity) {}
     @Override public void onActivityStopped(Activity activity) {}
     @Override public void onActivitySaveInstanceState(Activity activity, Bundle out) {}
-    @Override public void onActivityDestroyed(Activity activity) { TextAnim.destroyed(activity); }
+    @Override public void onActivityDestroyed(Activity activity) { TextAnim.destroyed(activity); LeakWatch.destroyed(activity); }
 }

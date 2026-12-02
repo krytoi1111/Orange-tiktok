@@ -41,7 +41,7 @@ public final class SettingsCell {
 
     private SettingsCell() {}
 
-    private static final String CELLS = "X.0MUp", STATE = "X.0MUl", COPY = "margyt";
+    private static final String CELLS = "X.0omY", STATE = "X.0omU", COPY = "margyt";
     private static final String TRIED = "settings_cell_tried";
 
     private static volatile Object state;

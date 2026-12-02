@@ -87,18 +87,25 @@ public class SettingsActivity extends Activity {
 
     /** Where the mod, its people and its money live. */
     private static final String CHANNEL = "https://t.me/ttclickmod";
-    private static final String FORUM = CHANNEL;
-    private static final String OWNER_TELEGRAM = CHANNEL;
-    private static final String OWNER_TIKTOK = CHANNEL;
-    private static final String CHANNEL_WRITE = CHANNEL;
-    private static final String TTCUZ = CHANNEL;
-    private static final String GIT = CHANNEL;
-    private static final String DOCS_PLUGINS = CHANNEL;
-    private static final String DOCS_STYLES = CHANNEL;
-    private static final String YOOMONEY = CHANNEL;
-    private static final String BOOSTY = CHANNEL;
-    private static final String FUNPAY = CHANNEL;
-    private static final String STARS = CHANNEL;
+    private static final String AUTHOR_CHANNEL = "https://t.me/margytiktok";
+    private static final String FORUM = "https://t.me/margeletforum";
+    private static final String OWNER_TELEGRAM = "https://t.me/narezany";
+    private static final String OWNER_TIKTOK =
+            "https://tiktok.com/@narezany?_r=1&_t=ZT-99hPDJ26hji_";
+    /** Where a receipt goes: the channel's own messages, not somebody's inbox. */
+    private static final String CHANNEL_WRITE = "https://t.me/margytiktok?direct";
+    private static final String TTCUZ = "https://t.me/ttcuzmod";
+    private static final String SKYTOK = "https://t.me/SkyTok_Mod";
+    private static final String GIT = "https://git.narez.xyz/narezany/MargyT";
+    private static final String DOCS_PLUGINS =
+            "https://git.narez.xyz/narezany/MargyT/src/branch/main/docs/plugins.md";
+    private static final String DOCS_STYLES =
+            "https://git.narez.xyz/narezany/MargyT/src/branch/main/docs/mtui.md";
+    private static final String YOOMONEY = "https://yoomoney.ru/to/4100118196133693";
+    private static final String BOOSTY = "https://boosty.to/ega_link";
+    private static final String FUNPAY = "https://funpay.com/lots/offer?id=80127335";
+    /** Stars go as gifts to this account; the link opens it in Telegram. */
+    private static final String STARS = "https://t.me/narezany";
 
     private boolean countriesOpen;
     private boolean accentOpen;
@@ -134,6 +141,7 @@ public class SettingsActivity extends Activity {
             new Shelf(1, "font", "text_fields", Text.FONT, Text.PAGE_FONT_NOTE, Text.FONT),
             new Shelf(1, "typing", "edit", TYPING, TYPING_NOTE, TYPING),
             new Shelf(1, "motionblur", "animation", MOTION_BLUR, MOTION_BLUR_NOTE, MOTION_BLUR),
+            new Shelf(1, "uimotion", "animation", UI_MOTION, UI_MOTION_NOTE, UI_MOTION),
             new Shelf(2, "badges", "verified", Text.BADGES, Text.PAGE_BADGES_NOTE, Text.BADGES),
             new Shelf(2, "frames", "account_circle", FRAMES, FRAMES_NOTE, FRAMES),
             new Shelf(2, "gradient", "palette", Text.GRADIENT, Text.PAGE_GRADIENT_NOTE, Text.GRADIENT),
@@ -141,22 +149,24 @@ public class SettingsActivity extends Activity {
             new Shelf(2, "account", "fingerprint", Text.ACCOUNT, Text.PAGE_ACCOUNT_NOTE, Text.ACCOUNT),
             new Shelf(2, "reposts", "repeat", REPOSTS, REPOSTS_NOTE, REPOSTS),
             new Shelf(3, "feed", "view_compact", Text.FEED, Text.PAGE_FEED_NOTE, Text.FEED, Text.SIMPLE_FEED, Text.DATE_FILTER),
-            new Shelf(3, "video", "play_circle", Text.VIDEO, Text.PAGE_VIDEO_NOTE, Text.VIDEO, Text.FPS),
+            new Shelf(3, "video", "play_circle", Text.VIDEO, Text.PAGE_VIDEO_NOTE, Text.VIDEO, AMBIENT, Text.FPS),
             new Shelf(3, "sponsor", "fast_forward", SPONSOR, SPONSOR_NOTE, SPONSOR),
+            new Shelf(3, "region", "public", Text.REGION, Text.PAGE_REGION_NOTE, Text.REGION, Text.COUNTRY),
             new Shelf(3, "burn", "eye_open", BURN, Text.PAGE_BURN_NOTE, BURN),
             new Shelf(3, "motion", "animation", MOTION, MOTION_NOTE, MOTION),
-            new Shelf(3, "region", "public", Text.REGION, Text.PAGE_REGION_NOTE, Text.REGION, Text.COUNTRY),
             new Shelf(4, "downloads", "download", Text.DOWNLOADS, Text.PAGE_DOWNLOADS_NOTE, Text.DOWNLOADS),
-            new Shelf(4, "cleanlinks", "link", CLEAN_LINKS, CLEAN_LINKS_NOTE, CLEAN_LINKS),
             new Shelf(4, "backup", "restore", Text.BACKUP, Text.PAGE_BACKUP_NOTE, Text.BACKUP),
             new Shelf(4, "diagnostics", "bug_report", Text.DIAGNOSTICS, Text.PAGE_DIAGNOSTICS_NOTE, Text.DIAGNOSTICS),
             new Shelf(4, "diary", "article", Text.DIARY, Text.PAGE_DIARY_NOTE, Text.DIARY),
             new Shelf(5, "update", "update", Text.UPDATE, Text.PAGE_UPDATE_NOTE, Text.CHANNEL, Text.UPDATE),
             new Shelf(5, "links", "link", Text.LINKS, Text.PAGE_LINKS_NOTE, Text.LINKS),
             new Shelf(6, "plugins", "extension", Text.PLUGINS, "", Text.PLUGINS),
-            new Shelf(7, "ghost", "visibility_off", GHOST, GHOST_NOTE, GHOST),
+            new Shelf(9, "ghost", "visibility_off", GHOST, GHOST_NOTE, GHOST),
+            new Shelf(9, "cleanlinks", "link", CLEAN_LINKS, CLEAN_LINKS_NOTE, CLEAN_LINKS),
             new Shelf(7, "streaks", "schedule", Text.STREAKS, Text.PAGE_STREAKS_NOTE, Text.STREAKS),
             new Shelf(7, "notifications", "notifications", Text.NOTIFICATIONS, Text.PAGE_NOTIFICATIONS_NOTE, Text.NOTIFICATIONS),
+            new Shelf(9, "applock", "lock", ENTRY_PROTECTION, "", ENTRY_PROTECTION),
+            new Shelf(3, "nofeed", "visibility_off", NO_FEED, NO_FEED_NOTE, NO_FEED),
         };
         return shelves;
     }
@@ -165,6 +175,7 @@ public class SettingsActivity extends Activity {
         java.util.List<Shelf> out = new java.util.ArrayList<>();
         for (Shelf one : shelves()) {
             if (one.group != group) continue;
+            if (one.id.equals("party") && !Party.open()) continue;
             if (Version.LITE) { boolean any = false; for (String section : one.sections) any |= inLite(section); if (!any) continue; }
             out.add(one);
         }
@@ -236,9 +247,12 @@ public class SettingsActivity extends Activity {
 
         setContentView(root);
         Design.page(this, root, skin.page);
+        if(getIntent().getBooleanExtra("margyt_quick",false))settingsGroup=QUICK_PAGE;
         rebuild();
         maybeAskForSupport();
         if(getIntent().getBooleanExtra("margyt_tutorial",false))root.postDelayed(()->Tutorial.show(this),350L);
+        // from the birthday game: it needs a proved account, and this is where proving starts
+        if(getIntent().getBooleanExtra("margyt_prove",false))root.postDelayed(this::proveAccount,350L);
         openPluginFile(getIntent());
         openStyleFile(getIntent());
         openStats(getIntent());
@@ -258,6 +272,33 @@ public class SettingsActivity extends Activity {
     }
 
     private static final int STATS_PAGE = 96;
+    private static final int QUICK_PAGE = 95;
+
+    private void quickCard(View toggle, String note) {
+        LinearLayout card = card();
+        card.addView(toggle);
+        card.addView(quiet(note));
+        column.addView(wrap(card));
+    }
+
+    private void quickPage() {
+        if (MotionCues.available(this)) quickCard(liveToggleRow("animation", Local.of("Защита от укачивания"), MotionCues.enabled(),
+                on -> MotionCues.setEnabled(this, on)),
+                Local.of("Точки по краям экрана двигаются вместе с машиной, как на iPhone. Глазам становится понятно, что ты едешь, и меньше укачивает. Когда телефон не двигается, точки исчезают."));
+        quickCard(liveToggleRow("speed", Local.of("Режим производительности"), DevicePerformance.light(), DevicePerformance::setLight),
+                Local.of("Убирает живое размытие, вращение аватарок, градиенты и тяжёлую анимацию. Помогает, когда телефон греется или TikTok тормозит."));
+        quickCard(liveToggleRow("visibility_off", Local.of("Режим призрака"), Ghost.on(Ghost.KEY), on -> Ghost.set(Ghost.KEY, on)),
+                Local.of("Никто не увидит, что ты в сети, читаешь или печатаешь, смотрел историю или профиль. «В сети» спрячется после перезапуска TikTok."));
+        quickCard(liveToggleRow("fast_forward", Local.of("Спонсор-блок"), SponsorBlock.enabled(), on -> SponsorBlock.set(SponsorBlock.KEY_ON, on)),
+                Local.of("Куски, где автор что-то рекламирует, пропускаются сами, а вернуться можно кнопкой «Вернуть»."));
+        LinearLayout all = card();
+        all.addView(actionRow("tune", Local.of("Все настройки TikTok Click"), null, () -> {
+            if (navigating) return;
+            navigating = true;
+            Motion.navigate(column, 1f, () -> { settingsGroup = 0; settingsPage = null; page.scrollTo(0, 0); navigate(); navigating = false; });
+        }));
+        column.addView(wrap(all));
+    }
 
     private static String whole(long n) {
         return String.format(Locale.ROOT, "%,d", n).replace(',', '\u00A0');
@@ -266,6 +307,50 @@ public class SettingsActivity extends Activity {
     private static String share(long part, long of) {
         if (of <= 0) return "—";
         return String.format(Locale.ROOT, "%.2f%%", part * 100.0 / of).replace('.', ',');
+    }
+
+    private void editAdWords() {
+        Panel p = Panel.with(this, skin, Local.of("Слова рекламы"));
+        p.text(Local.of("Видео, в описании которого есть такое слово, скрывается, а где его произносят в субтитрах — пропускается. По одному слову или фразе в строке."));
+        final android.widget.EditText words = p.field(Local.of("Например: ggdrop, промокод"));
+        words.setSingleLine(false); words.setMinLines(4); words.setMaxLines(10); words.setGravity(Gravity.TOP | Gravity.START);
+        words.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        words.setText(AdWords.own());
+        final boolean[] builtIn = {AdWords.defaults()};
+        p.view(liveToggleRow("block", Local.of("Встроенный список") + " (" + AdWords.BUILT_IN.length + ")", builtIn[0], on -> builtIn[0] = on));
+        p.text(Local.of("Встроенные") + ": " + String.join(", ", AdWords.BUILT_IN));
+        p.primary(Local.of("Сохранить"), () -> { AdWords.setWords(words.getText().toString(), builtIn[0]); Screen.say(Local.of("Сохранено. Сработает с новыми видео.")); });
+        p.quiet(Text.CANCEL, null);
+        p.show();
+    }
+
+    private static String[] localised(String[] russian) {
+        String[] out = new String[russian.length];
+        for (int i = 0; i < out.length; i++) out[i] = Local.of(russian[i]);
+        return out;
+    }
+
+    private static final int BEAT_PERMISSION = 0x7442;
+
+    /** Beat vibration reads TikTok's sound through Android's Visualizer, which needs "record audio" granted first. */
+    private void setBeat(boolean on) {
+        if (on && !BeatHaptics.allowed(this)) {
+            Screen.say(Local.of("Android спросит про микрофон: так мод слышит музыку TikTok. Сам микрофон не включается"));
+            requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, BEAT_PERMISSION);
+            return;
+        }
+        BeatHaptics.set(on);
+        rebuild();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code != BEAT_PERMISSION) return;
+        boolean granted = results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        BeatHaptics.set(granted);
+        if (!granted) Screen.say(Local.of("Без этого разрешения вибрация в ритм не работает"));
+        rebuild();
     }
 
     private View statRow(String picture, String title, String value) {
@@ -600,12 +685,14 @@ public class SettingsActivity extends Activity {
     }
 
     void tutorialStep(int step) {
-        settingsGroup=step==1 ? 1 : step==2 ? 3 : step==3 ? 2 : 0;
-        if(step==1)accentOpen=true;
-        searchQuery="";rebuild();
-        String section=step==1 ? Text.ACCENT : step==2 ? BURN : step==3 ? Text.GRADIENT : null;
-        View target=section==null ? null : sectionTargets.get(section);
-        if(target!=null)page.post(()->page.smoothScrollTo(0,Math.max(0,target.getTop()-dp(20))));
+        String id=step>=0 && step<Text.TUTORIAL_PAGES.length ? Text.TUTORIAL_PAGES[step] : null;
+        Shelf open=shelf(id);
+        if(open!=null && Version.LITE && !shelvesOf(open.group).contains(open))open=null;
+        settingsGroup=open==null ? 0 : open.group;
+        settingsPage=open==null ? null : open.id;
+        searchQuery="";
+        if(page!=null)page.scrollTo(0,0);
+        rebuild();
     }
 
     @Override
@@ -659,6 +746,12 @@ public class SettingsActivity extends Activity {
             restoreScroll(0);
             return;
         }
+        if (settingsGroup == QUICK_PAGE) {
+            column.addView(title(Local.of("Быстрые настройки")));
+            quickPage();
+            restoreScroll(0);
+            return;
+        }
         if (settingsGroup == STATS_PAGE) {
             column.addView(title(Local.of("Статистика видео")));
             statsPage();
@@ -693,6 +786,12 @@ public class SettingsActivity extends Activity {
         if (settingsGroup == 0 && !searching) {
             column.addView(groupNavigation());
             column.addView(wrap(actionRow("info",Local.of("Обучение"),null,() -> Tutorial.show(this))));
+            LinearLayout performance = card();
+            View row = liveToggleRow("speed", Local.of("Режим производительности"), DevicePerformance.light(),
+                    on -> { DevicePerformance.setLight(on); rebuild(); });
+            performance.addView(row);
+            if (row instanceof LinearLayout) info((LinearLayout) row, Local.of("Облегчает мод для слабых телефонов. Стекло и Fluent рисуются без живого размытия, выключаются вращение аватарок, размытие движения и анимации интерфейса, а Ambient и поиск рекламы по звуку по умолчанию выключены.\n\nНа телефонах, которые умеют только 32 бита, режим включён сам, но его можно выключить. Часть изменений применится после перезапуска."));
+            column.addView(wrap(performance));
             column.addView(versions());
             showRestartBar();
             restoreScroll(0);
@@ -791,6 +890,13 @@ public class SettingsActivity extends Activity {
         loading.addView(toggleRow("tune", Design.caption(Text.MD3_INBOX), Md3.isOn(Md3.KEY_INBOX), on -> Md3.set(Md3.KEY_INBOX, on)));
         loading.addView(line());
         loading.addView(toggleRow("chat_bubble", Design.caption(Text.DESIGN_COMMENTS), CommentStyle.enabled(), CommentStyle::set));
+        loading.addView(line());
+        // 2.4, from LotusTok: a chat in the shapes of Material 3 Expressive
+        loading.addView(toggleRow("chat", Design.caption(CHAT_MD3), ChatM3.isEnabled(), ChatM3::setEnabled));
+        loading.addView(liveToggleRow("chat_bubble", Text.MESSAGE_TIMES, MessageTimes.enabled(), on -> {
+            getSharedPreferences(Margy.PREFS, MODE_PRIVATE).edit().putBoolean(MessageTimes.KEY, on).apply();
+            MessageTimes.reload();
+        }));
         column.addView(wrap(loading));
 
         column.addView(section(Text.THEME));
@@ -912,6 +1018,16 @@ public class SettingsActivity extends Activity {
                 .hide(SettingsPictures.Feed.PHOTO, Feed.hides(Feed.KEY_PHOTOS))
                 .hide(SettingsPictures.Feed.STORY, Feed.hides(Feed.KEY_STORIES));
         feed.addView(strip);
+        // 2.4, from ttcuz: advertising TikTok does not call an ad (casinos, case drops, betting) is hidden or skipped
+        feed.addView(actionRow("edit", Local.of("Слова рекламы"), Local.of("Свои слова и встроенный список"), this::editAdWords));
+        feed.addView(line());
+        // 2.4, from ttcuz: how the feed turns from one video to the next
+        feed.addView(actionRow("swap_vert", Local.of("Эффект прокрутки"), FeedScroll.name(), () ->
+                new ModDialog.Builder(this).setSingleChoiceItems(localised(FeedScroll.NAMES), FeedScroll.effect(), (d, i) -> { FeedScroll.set(i); d.dismiss(); rebuild(); }).show()));
+        if (FeedScroll.effect() != FeedScroll.NONE || FeedScroll.blur())
+            feed.addView(slider("tune", Local.of("Сила эффекта"), FeedScroll.strength(), 100, 0, "%", FeedScroll::setStrength));
+        feed.addView(liveToggleRow("animation", Local.of("Глубина при прокрутке"), FeedScroll.depth(), on -> { FeedScroll.setDepth(on); rebuild(); }));
+        feed.addView(line());
         feed.addView(toggleRow("visibility_off", Text.HIDE_LIVE, Feed.hides(Feed.KEY_LIVE), on -> {
             Feed.setHides(Feed.KEY_LIVE, on);
             strip.hide(SettingsPictures.Feed.LIVE, on).settle();
@@ -926,7 +1042,11 @@ public class SettingsActivity extends Activity {
             Feed.setHides(Feed.KEY_STORIES,on);
             strip.hide(SettingsPictures.Feed.STORY, on).settle();
         }));
+        feed.addView(line());
+        feed.addView(actionRow("tag", Local.of("Формат чисел"), NumberStyle.names()[NumberStyle.style()],
+                this::chooseNumberStyle));
         column.addView(wrap(feed));
+
 
         column.addView(section(Text.SIMPLE_FEED));
         LinearLayout simpler = card();
@@ -964,6 +1084,7 @@ public class SettingsActivity extends Activity {
         dates.addView(caption(Text.DATE_FILTER_NOTE));
         column.addView(wrap(dates));
 
+
         column.addView(section(Text.VIDEO));
         LinearLayout video = card();
         // a finger on the edge of a video: the speed while held, and swiped down to keep it
@@ -990,8 +1111,24 @@ public class SettingsActivity extends Activity {
             Flags.set(Flags.KEY_SPEED_LOCK, on);
             speedArt.set(PlayerTools.speed(), on);
         }));
+        // 2.4, from ttcuz: the phone taps along with the music of the video
+        video.addView(line());
+        video.addView(liveToggleRow("vibration", Local.of("Вибрация в ритм музыки"), BeatHaptics.on(), this::setBeat));
+        if (BeatHaptics.on()) {
+            video.addView(actionRow("music_note", Local.of("Вибрировать на"), Local.of(BeatHaptics.MODES[BeatHaptics.mode()]), () ->
+                    new ModDialog.Builder(this).setSingleChoiceItems(localised(BeatHaptics.MODES), BeatHaptics.mode(), (dialog, index) -> { BeatHaptics.setMode(index); dialog.dismiss(); rebuild(); }).show()));
+            video.addView(actionRow("tune", Local.of("Сила вибрации"), Local.of(BeatHaptics.POWERS[BeatHaptics.power()]), () ->
+                    new ModDialog.Builder(this).setSingleChoiceItems(localised(BeatHaptics.POWERS), BeatHaptics.power(), (dialog, index) -> { BeatHaptics.setPower(index); dialog.dismiss(); rebuild(); }).show()));
+        }
 
         column.addView(wrap(video));
+
+        // 2.4: the bars round a video glow in its colours, as on YouTube
+        column.addView(section(AMBIENT));
+        LinearLayout ambient = card();
+        ambient.addView(liveToggleRow("gradient", Local.of("Режим Ambient"), Ambient.on(), Ambient::set));
+        ambient.addView(caption(Local.of("Полосы вокруг видео светятся его же цветами, как в YouTube.")));
+        column.addView(wrap(ambient));
 
         column.addView(section(Text.FPS));
         LinearLayout fps = card();
@@ -1041,7 +1178,7 @@ public class SettingsActivity extends Activity {
                 burnArt.burn(true, Dim.strength(), on).settle();
             }));
         }
-        burn.addView(quiet(Local.of("Глаз в ленте включает и выключает приглушение на лету.")));
+        burn.addView(quiet(Local.of("Глаз в ленте включает и выключает приглушение. При каждом запуске TikTok оно выключено, пока не нажмёшь на глаз.")));
         column.addView(wrap(burn));
 
         column.addView(section(Text.DOWNLOADS));
@@ -1146,7 +1283,29 @@ public class SettingsActivity extends Activity {
         notifications.addView(liveToggleRow("notifications",Text.NOTIFY_OTHER,ModNotifications.option(2),on->{ModNotifications.set(ModNotifications.OTHER,on);notices.set(2,on).settle();if(!on)rebuildAfterSwitchAnimation();}));
         notifications.addView(liveToggleRow("notifications_off",Text.NOTIFY_NO_PROMPTS,ModNotifications.noPrompts(),on->{AccountAppearance.prefs(this).edit().putBoolean(ModNotifications.NO_PROMPTS,on).apply();ModNotifications.reload();}));
         notifications.addView(actionRow("settings",Text.NOTIFY_SETTINGS,null,()->ModNotifications.settings(this)));
+        notifications.addView(line());
+        notifications.addView(liveToggleRow("chat", Local.of("Пункт «Прочитать всё» во входящих"),
+                InboxReadAll.enabled(), InboxReadAll::set));
         column.addView(wrap(notifications));
+
+        column.addView(section(ENTRY_PROTECTION));
+        LinearLayout protection = card();
+        protection.addView(liveToggleRow("lock", Local.of("Защита входа в TikTok"), AppLock.app(), on -> {
+            if (!AppLock.set(this, AppLock.APP, on)) rebuild();
+        }));
+        protection.addView(line());
+        protection.addView(liveToggleRow("chat", Local.of("Защита переписок"), AppLock.chats(), on -> {
+            if (!AppLock.set(this, AppLock.CHATS, on)) rebuild();
+        }));
+        protection.addView(line());
+        protection.addView(actionRow("fingerprint", Local.of("Способ разблокировки"),
+                Local.of(AppLock.METHODS[AppLock.method()]), this::chooseAppLockMethod));
+        if (AppLock.usesPin()) {
+            protection.addView(line());
+            protection.addView(actionRow("key", Local.of("Сменить код"), null,
+                    () -> AppLock.choosePin(this, this::rebuild)));
+        }
+        column.addView(wrap(protection));
 
         column.addView(section(Text.CHANNEL));
         column.addView(channelBanner());
@@ -1157,6 +1316,24 @@ public class SettingsActivity extends Activity {
         links.addView(linkRow("group", Local.of("Telegram-канал"), "@ttclickmod", CHANNEL));
         links.addView(line());
         links.addView(linkRow("star", Local.of("Поддержать"), "dalink.to/healboon", "https://dalink.to/healboon"));
+        links.addView(line());
+        // The author's notices (section 7 of the licence): who made MargyT, where it lives, how to support him,
+        // and that this build is a modified one that does not come from him.
+        links.addView(quiet(Local.of("TikTok Click — изменённая версия MargyT. Её сделал не автор MargyT (narezany), и он за неё не отвечает. Лицензия: GPL-3.0 с дополнительными условиями.")));
+        links.addView(line());
+        links.addView(linkRow("group", Local.of("Автор MargyT"), "@narezany", OWNER_TELEGRAM));
+        links.addView(line());
+        links.addView(linkRow("extension", Local.of("Проект MargyT"), "narezany/MargyT", GIT));
+        links.addView(line());
+        links.addView(linkRow("group", Local.of("Канал MargyT"), "@margytiktok", AUTHOR_CHANNEL));
+        links.addView(line());
+        links.addView(linkRow("star", Local.of("Поддержать автора MargyT"), "ЮMoney", YOOMONEY));
+        links.addView(line());
+        links.addView(linkRow("public", Local.of("Поддержать автора MargyT"), "Boosty", BOOSTY));
+        links.addView(line());
+        links.addView(linkRow("public", Local.of("Поддержать автора MargyT"), "FunPay", FUNPAY));
+        links.addView(line());
+        links.addView(linkRow("star", Local.of("Поддержать автора MargyT"), "Telegram Stars", STARS));
         column.addView(wrap(links));
 
         column.addView(section(Text.DIAGNOSTICS));
@@ -1240,7 +1417,7 @@ public class SettingsActivity extends Activity {
             SponsorBlock.set(SponsorBlock.KEY_ON, on);
             rebuildAfterSwitchAnimation();
         }));
-        sponsor.addView(quiet(Local.of("Куски, где автор что-то рекламирует, пропускаются сами, а вернуться можно кнопкой «Вернуть». Отметить рекламу: зажми «Поделиться» и выбери «Отметить рекламу». Нужен подтверждённый аккаунт.")));
+        sponsor.addView(quiet(Local.of("Куски, где автор что-то рекламирует, пропускаются сами, а вернуться можно кнопкой «Вернуть». Рекламу в роликах отмечает Нарезанный.")));
         if (SponsorBlock.enabled()) {
             sponsor.addView(line());
             sponsor.addView(liveToggleRow("fast_forward", Local.of("Пропускать рекламу"), SponsorBlock.skipOn(),
@@ -1270,6 +1447,20 @@ public class SettingsActivity extends Activity {
         reposts.addView(actionRow("repeat", Local.of("Удалить все мои репосты"), Local.of("Все репосты пропадут из профиля"), () -> RepostPurge.begin(this)));
         column.addView(wrap(reposts));
 
+        // 2.4, after SkyTok: TikTok's buttons spring, follow pops, rows ease in
+        column.addView(section(UI_MOTION));
+        LinearLayout motion = card();
+        motion.addView(liveToggleRow("touch_app", Local.of("Пружинящие кнопки"), UiMotion.on(UiMotion.KEY_PRESS), on -> UiMotion.set(UiMotion.KEY_PRESS, on)));
+        motion.addView(line());
+        motion.addView(liveToggleRow("person_add", Local.of("«Подписаться» подпрыгивает"), UiMotion.on(UiMotion.KEY_FOLLOW), on -> UiMotion.set(UiMotion.KEY_FOLLOW, on)));
+        motion.addView(line());
+        motion.addView(liveToggleRow("view_compact", Local.of("Плавное появление комментариев и чатов"), UiMotion.on(UiMotion.KEY_LISTS), on -> UiMotion.set(UiMotion.KEY_LISTS, on)));
+        motion.addView(line());
+        motion.addView(actionRow("tune", Local.of("Сила"), Local.of(UiMotion.STRENGTHS[UiMotion.strength()]), () ->
+                new ModDialog.Builder(this).setSingleChoiceItems(localised(UiMotion.STRENGTHS), UiMotion.strength(), (d, i) -> { UiMotion.setStrength(i); d.dismiss(); rebuild(); }).show()));
+        motion.addView(caption(Local.of("Идея из SkyTok.")));
+        column.addView(wrap(motion));
+
         column.addView(section(GHOST));
         LinearLayout ghost = card();
         final NewPictures.Ghosting ghostArt = new NewPictures.Ghosting(this, skin, Ghost.on(Ghost.KEY));
@@ -1286,7 +1477,8 @@ public class SettingsActivity extends Activity {
                     {Ghost.READ, Local.of("Не отправлять «прочитано»")},
                     {Ghost.TYPING, Local.of("Не отправлять «печатает»")},
                     {Ghost.STORIES, Local.of("Не отмечать просмотр историй")},
-                    {Ghost.PROFILES, Local.of("Не отмечать посещение профилей")}};
+                    {Ghost.PROFILES, Local.of("Не отмечать посещение профилей")},
+                    {Ghost.VIEWS, Local.of("Не отправлять просмотры видео")}};
             for (String[] part : parts) {
                 final String key = part[0];
                 ghost.addView(line());
@@ -1626,6 +1818,59 @@ public class SettingsActivity extends Activity {
      * At the head of the badge list because nothing under it saves until this
      * is done, and because the reason is worth seeing once.
      */
+    private View giftRow() {
+        LinearLayout row = row();
+        row.setPadding(dp(16), 0, dp(16), 0);
+        row.addView(icon("star"));
+        LinearLayout text = new LinearLayout(this);
+        text.setOrientation(LinearLayout.VERTICAL);
+        text.addView(label(Local.of("Подарочный код")));
+        text.addView(detail(Local.of("Введи код и получи то, что к нему привязано")));
+        row.addView(text, grow());
+        row.setOnClickListener(v -> askGiftCode());
+        return sized(row, 64);
+    }
+
+    private void askGiftCode() {
+        if (!Proof.proved()) {
+            Screen.say(Local.of("Сначала подтверди аккаунт, код привяжется к нему."));
+            proveAccount();
+            return;
+        }
+        final Panel panel = Panel.with(this, skin, Local.of("Подарочный код"));
+        panel.text(Local.of("Введи код целиком, например ABCD-EFGH-JKLM. Один код можно активировать один раз."));
+        final android.widget.EditText field = panel.field("XXXX-XXXX-XXXX");
+        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
+                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        panel.primaryKeepOpen(Local.of("Активировать"), () -> {
+            String code = field.getText().toString().trim();
+            if (code.length() < 12) {
+                Screen.say(Local.of("В коде 12 знаков."));
+                return;
+            }
+            panel.busy(true, Local.of("Проверяю код..."));
+            GiftCode.redeem(code, (ok, said) -> {
+                panel.busy(false, null);
+                if (Mine.PROVE.equals(said)) {
+                    panel.close();
+                    proveAccount();
+                    return;
+                }
+                if (ok) {
+                    panel.close();
+                    new ModDialog.Builder(this).setTitle(Local.of("Подарок получен")).setMessage(said)
+                            .setPositiveButton(Text.CLOSE, null).show();
+                    ordering = null;
+                    Mine.ask(this::rebuild);
+                    return;
+                }
+                Screen.say(said);
+            });
+        });
+        panel.quiet(Text.CANCEL, null);
+        panel.show();
+    }
+
     private View proveRow() {
         boolean done = Proof.proved();
         LinearLayout row = row();
@@ -1639,6 +1884,12 @@ public class SettingsActivity extends Activity {
         row.addView(text, grow());
 
         if (!done) row.setOnClickListener(v -> proveAccount());
+        else row.setOnClickListener(v -> new ModDialog.Builder(this)
+                .setTitle(Local.of("Сбросить подтверждение?"))
+                .setMessage(Local.of("Аккаунт придётся подтвердить заново. Значки и градиент останутся."))
+                .setPositiveButton(Local.of("Сбросить"), (d, w) -> { Proof.reset(); ordering = null; rebuild(); })
+                .setNegativeButton(Text.CANCEL, null)
+                .show());
         return sized(row, 64);
     }
 
@@ -1648,6 +1899,25 @@ public class SettingsActivity extends Activity {
      * where doing it by itself did not work.
      */
     private void proveAccount() {
+        if (CommentProof.available()) {
+            Screen.say(Text.PROVE_COMMENT_GOING);
+            CommentProof.start((proved, said) -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (proved) {
+                    Screen.say(Text.PROVE_OK);
+                    ordering = null;
+                    Mine.ask(this::rebuild);
+                    rebuild();
+                    return;
+                }
+                proveByBio();
+            });
+            return;
+        }
+        proveByBio();
+    }
+
+    private void proveByBio() {
         if (!BioProof.available()) {
             proveByHand();
             return;
@@ -2188,7 +2458,6 @@ public class SettingsActivity extends Activity {
         // this that empty answer is what stayed on screen
         if (Mine.tookFresh() && !rearranged) ordering = null;
         if (ordering == null) ordering = Mine.held();
-        rows.addView(proveRow());
         if (ordering.isEmpty()) {
             rows.addView(quiet(Mine.everAsked() ? Text.MINE_NONE : Text.MINE_WAIT));
             return rows;
@@ -3463,17 +3732,49 @@ public class SettingsActivity extends Activity {
     /** Keep theme presets together in one menu row instead of three buttons. */
     private void chooseThemePreset() {
         final String[] choices = {Text.THEME_PRESET_DARK + " (" + Local.of("по умолчанию") + ")", Text.THEME_PRESET_BLUE,
-                Text.THEME_PRESET_VICE + NewChip.MARK, Text.THEME_RESET};
+                Text.THEME_RESET};
         // the one that is on is ticked; with none on, "TikTok's own" is
         int on = Themes.currentPreset();
         new ModDialog.Builder(this, skin)
                 .setTitle(Text.THEME_PRESETS)
                 .setSingleChoiceItems(choices, on < 0 ? choices.length - 1 : on, (dialog, index) -> {
-                    if (index <= 2) Themes.preset(index);
+                    if (index <= 1) Themes.preset(index);
                     else Themes.tiktokOwn();
                     dialog.dismiss();
                     markChanged();
                     rebuild();
+                })
+                .setNegativeButton(Text.CANCEL, null)
+                .show();
+    }
+
+    private void chooseNumberStyle() {
+        new ModDialog.Builder(this, skin)
+                .setTitle(Local.of("Формат чисел"))
+                .setSingleChoiceItems(NumberStyle.names(), NumberStyle.style(), (dialog, index) -> {
+                    dialog.dismiss();
+                    NumberStyle.setStyle(index);
+                    rebuild();
+                })
+                .setNegativeButton(Text.CANCEL, null)
+                .show();
+    }
+
+    private void chooseAppLockMethod() {
+        String[] choices = {Local.of(AppLock.METHODS[AppLock.SYSTEM]), Local.of(AppLock.METHODS[AppLock.CODE])};
+        new ModDialog.Builder(this, skin)
+                .setTitle(Local.of("Способ разблокировки"))
+                .setSingleChoiceItems(choices, AppLock.method(), (dialog, index) -> {
+                    dialog.dismiss();
+                    if (index == AppLock.method()) return;
+                    if (index == AppLock.CODE) {
+                        AppLock.choosePin(this, this::rebuild);
+                    } else if ((AppLock.app() || AppLock.chats()) && !AppLock.possible(this)) {
+                        Screen.say(Local.of("Для этого способа нужна блокировка экрана на Android 9 или новее"));
+                    } else {
+                        AppLock.clearPin();
+                        rebuild();
+                    }
                 })
                 .setNegativeButton(Text.CANCEL, null)
                 .show();
@@ -4193,7 +4494,7 @@ public class SettingsActivity extends Activity {
      */
     private View space() {
         java.util.List<ThanksSpace.Person> people = new java.util.ArrayList<>();
-        people.add(new ThanksSpace.Person("Click", Local.of("Основан на TikTok Click (narezany), GPL-3.0"), ThanksSpace.EGG_HEART, null));
+        people.add(new ThanksSpace.Person("Click", "TikTok Click", ThanksSpace.EGG_HEART, null));
         people.add(new ThanksSpace.Person("@saintcursed", Local.of("Автор LotusTok: призрак, папки, редактор интерфейса, анимация набора и другое"),
                 ThanksSpace.EGG_LOTUS, () -> open(LOTUSTOK)));
         people.add(new ThanksSpace.Person("TT Extras", Local.of("Плагин для TikTok Click: из него призрак и длинные комментарии"),
@@ -4881,6 +5182,10 @@ public class SettingsActivity extends Activity {
         name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         name.setPadding(dp(12), 0, 0, 0);
         bar.addView(name);
+        if (settingsGroup == 0 && !Version.LITE) {
+            // the mailbox, at the far end of the bar
+            bar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        }
         bar.setContentDescription(settingsGroup == 0 ? "TikTok" : Local.of("Настройки"));
         bar.setOnClickListener(v -> goBack());
         return bar;
@@ -5346,7 +5651,8 @@ public class SettingsActivity extends Activity {
             case 6: return Local.of("Плагины");
             case 7: return Local.of("Чаты, серии, уведомления");
             case 8: return Text.FUN;
-            default: return "Click";
+            case 9: return Local.of("Приватность");
+            default: return "TikTok Click";
         }
     }
 
@@ -5357,23 +5663,25 @@ public class SettingsActivity extends Activity {
                 Local.of("Скачивание, копии настроек, диагностика и журнал."),
                 Local.of("Здесь находятся версия мода, обновления, журнал и участники."), Local.of("Магазин и настройки плагинов. Ставь только те, которым доверяешь."),
                 Local.of("Автопродление серий и уведомления мода."),
-                Text.FUN_HELP};
+                Text.FUN_HELP,
+                Local.of("Что TikTok узнаёт о вас: призрак, замок на вход и ссылки без меток слежки.")};
         Panel.with(this,skin,Local.of("Подсказки")).text(notes[Math.max(0,Math.min(notes.length-1,settingsGroup))])
                 .quiet(Local.of("Обучение"),() -> Tutorial.show(this)).primary(Local.of("Понятно"),null).show();
     }
 
     private View groupNavigation() {
         LinearLayout list = card();
-        String[] icons = {"palette", "group", "play_circle", "tune", "info", "extension", "chat", "flare"};
+        String[] icons = {"palette", "group", "play_circle", "tune", "info", "extension", "chat", "flare", "lock"};
         String[] notes = {Local.of("Акцент, тема и шрифты"),
                 Local.of("Значки, градиент и аккаунт"),
                 Local.of("Просмотр, кнопки, защита экрана и регион"),
                 Local.of("Скачивание, копии и диагностика"),
                 Local.of("Версия, обновления и участники"), Local.of("Магазин и установленные"),
-                Local.of("Серии и уведомления"), Text.FUN_NOTE};
+                Local.of("Серии и уведомления"), Text.FUN_NOTE,
+                Local.of("Призрак, замок и чистые ссылки")};
         // Shelf order on screen: what people touch daily first, the project itself last.
         // Lite has the shelves that have something on them for it
-        int[] shelf = Version.LITE ? new int[] {1, 3, 2, 4, 5} : new int[] {1, 2, 3, 7, 4, 6, 5};
+        int[] shelf = Version.LITE ? new int[] {1, 3, 2, 4, 5} : new int[] {1, 2, 3, 9, 7, 4, 6, 5};
         for (int n = 0; n < shelf.length; n++) {
             final int i = shelf[n];
             final int chosen = i;
@@ -5409,6 +5717,9 @@ public class SettingsActivity extends Activity {
     /** The pages of a shelf, each with what it is for. */
     private View shelfList(java.util.List<Shelf> pages) {
         LinearLayout list = card();
+        // 2.4: a shelf of many pages shows its first four, the ones most looked for, and the rest behind "more"
+        final boolean fold = false;
+        final java.util.List<View> later = new java.util.ArrayList<>();
         for (int n = 0; n < pages.size(); n++) {
             final Shelf one = pages.get(n);
             if (n > 0) list.addView(line());
@@ -5430,6 +5741,24 @@ public class SettingsActivity extends Activity {
                 Motion.navigate(column, 1f, () -> { settingsPage = one.id; page.scrollTo(0, 0); navigate(); navigating = false; });
             });
             list.addView(entry);
+            if (fold && n >= 4) {
+                later.add(entry);
+                if (list.getChildCount() >= 2) later.add(list.getChildAt(list.getChildCount() - 2));
+                entry.setVisibility(View.GONE);
+            }
+        }
+        if (fold && !later.isEmpty()) {
+            for (View hidden : later) hidden.setVisibility(View.GONE);
+            final View sep = line();
+            list.addView(sep);
+            final View[] more = new View[1];
+            more[0] = actionRow("expand_more", Local.of("Ещё") + " " + (pages.size() - 4), null, () -> {
+                for (View hidden : later) hidden.setVisibility(View.VISIBLE);
+                if (more[0] != null) more[0].setVisibility(View.GONE);
+                sep.setVisibility(View.GONE);
+                if (list instanceof Expressive.Group) ((Expressive.Group) list).refresh();
+            });
+            list.addView(more[0]);
         }
         return wrap(list);
     }
@@ -5538,6 +5867,9 @@ public class SettingsActivity extends Activity {
     }
 
     private static final String BURN = Local.of("Защита экрана");
+    /** The birthday game (2.3.1): in the silly things for good, from the 24th of November on. */
+    private static final String PARTY_GAME = Party.title();
+    private static final String PARTY_NOTE = Party.note();
     private static final String FRAMES = Local.of("Рамки аватарки"),
             FRAMES_NOTE = Local.of("Рамка вокруг аватарки, её видят все с модом"),
             MOTION = Local.of("Защита от укачивания"),
@@ -5556,8 +5888,17 @@ public class SettingsActivity extends Activity {
             REPOSTS = Local.of("Мои репосты"),
             REPOSTS_NOTE = Local.of("Удалить все репосты разом"),
             MESSAGES = Local.of("Личные сообщения"),
+            CHAT_MD3 = Local.of("MD3 чат"),
+            AMBIENT = Local.of("Ambient"),
+            NO_FEED = Local.of("Без рекомендаций"),
+            NO_FEED_NOTE = Local.of("Ни ленты «Для вас», ни кнопки «Главная»"),
+            UI_MOTION = Local.of("Анимации интерфейса"),
+            UI_MOTION_NOTE = Local.of("Кнопки пружинят, списки плавно появляются"),
+            CHAT_MD3_NOTE = Local.of("Переписка в формах Material 3"),
             MESSAGES_NOTE = Local.of("Папки чатов и полоса историй"),
             INBOX_CLEAN = Local.of("Что скрыть во «Входящих»"),
+            COMMENT_OPTIONS = Local.of("Настройки комментариев"),
+            ENTRY_PROTECTION = Local.of("Защита входа"),
             GHOST = Local.of("Режим призрака"),
             GHOST_NOTE = Local.of("Без «в сети», «прочитано» и «печатает»");
     private static final String LOTUSTOK = "https://github.com/pikmis/lotustok";
@@ -5601,6 +5942,7 @@ public class SettingsActivity extends Activity {
     private void goBack() {
         if(navigating)return;
         if (settingsGroup == STATS_PAGE) { finish(); return; }
+        if (settingsGroup == QUICK_PAGE) { finish(); return; }
         if (searchQuery.length() > 0) { searchQuery = ""; rebuild(); }
         else if (settingsPage != null && shelvesOf(settingsGroup).size() > 1) {
             navigating=true;Motion.navigate(column,-1f,()->{settingsPage=null;navigate();navigating=false;});

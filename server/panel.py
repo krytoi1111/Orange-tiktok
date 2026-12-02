@@ -387,7 +387,8 @@ def main_page(badges, plugins, gradients=(), said="", crashes=(), verdicts=(), f
           <p><button>Сменить</button></p>
         </form>
 
-        <p><a class='button quiet' href="/admin/devices">Устройства админки</a>
+        <p><a class='button quiet' href="/admin/gifts">Подарочные коды</a>
+           <a class='button quiet' href="/admin/devices">Устройства админки</a>
            <a class='button quiet' href="/admin/out">Выйти</a></p>
         """ % ("".join(rows) or "<tr><td class=dim>пока пусто</td></tr>",
                frames_block(frames) if frames else "",

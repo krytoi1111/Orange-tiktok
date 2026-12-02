@@ -71,13 +71,13 @@ final class InboxClean {
         if (listId != -1) return;
         android.content.res.Resources res = context.getResources();
         String pkg = context.getPackageName();
-        listId = res.getIdentifier("l78", "id", pkg);
-        noteId = res.getIdentifier("q4n", "id", pkg);
-        headerId = res.getIdentifier("q3l", "id", pkg);
-        personId = res.getIdentifier("p3w", "id", pkg);
-        followId = res.getIdentifier("u96", "id", pkg);
-        removeId = res.getIdentifier("fy3", "id", pkg);
-        faceId = res.getIdentifier("wq0", "id", pkg);
+        listId = res.getIdentifier("lcy", "id", pkg);
+        noteId = res.getIdentifier("qex", "id", pkg);
+        headerId = res.getIdentifier("qds", "id", pkg);
+        personId = res.getIdentifier("pdp", "id", pkg);
+        followId = res.getIdentifier("umd", "id", pkg);
+        removeId = res.getIdentifier("g5c", "id", pkg);
+        faceId = res.getIdentifier("x5o", "id", pkg);
     }
 
     private static void frame(View decor) {

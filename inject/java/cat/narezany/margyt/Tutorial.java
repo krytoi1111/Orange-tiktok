@@ -10,7 +10,7 @@ import java.lang.ref.WeakReference;
 
 /** The crash-report question first, then five short steps: once on a foreground home screen, always in settings. */
 final class Tutorial {
-    private static final String DONE = "tutorial_done_v1";
+    private static final String DONE = "tutorial_done_v2";
     private static WeakReference<Dialog> open = new WeakReference<Dialog>(null);
     private static WeakReference<Activity> owner = new WeakReference<Activity>(null);
     private static final String[] TITLES = Text.TUTORIAL_TITLES;

@@ -34,26 +34,26 @@ public final class GlassVideo {
         GlassBackdrop.textureUpdated(texture);
         View view=render.get();
         if(!(view instanceof TextureView) || ((TextureView)view).getSurfaceTexture()!=texture)return;
-        if(!aid.equals(NativeRead.aid(NativeRead.get(controller.get(),"LLJJJIL"))))return;
+        if(!aid.equals(NativeRead.aid(NativeRead.get(controller.get(),"LLJJLIIIJLLLLLLLZ"))))return;
         long stamp;try{stamp=texture.getTimestamp();}catch(RuntimeException released){return;}
         if(textureReady && stamp==textureStamp)return;
         textureReady=true;textureStamp=stamp;GlassBackdrop.frameAvailable();
     }
     static boolean frameReady(View view){return !(view instanceof TextureView) || textureReady;}
     private static void event(Object owner,String id,long time,boolean force){
-        if(!Design.frosted())return;
+        if(!Design.frosted()&&!Ambient.on())return;
         if(Looper.myLooper()!=Looper.getMainLooper()){MAIN.post(()->event(owner,id,time,force));return;}
         long now=SystemClock.uptimeMillis();
         if(!force && controller.get()==owner && aid.equals(id) && position==time)return;
         if(!force && controller.get()==owner && aid.equals(id) && now-lastEvent<90)return;
-        Object cell=NativeRead.get(owner,"LLLILZ");
-        String selected=NativeRead.aid(NativeRead.get(owner,"LLJJJIL"));
+        Object cell=NativeRead.get(owner,"LLLIL");
+        String selected=NativeRead.aid(NativeRead.get(owner,"LLJJLIIIJLLLLLLLZ"));
         if(id==null || selected.isEmpty() || !selected.equals(id))return;
-        Object renderer=NativeRead.get(cell,"Q3");
+        Object renderer=NativeRead.get(cell,"X3");
         Object view=NativeRead.get(renderer,"getVideoView");
         Object handle=NativeRead.get(renderer,"getSurface");
         // Verified BaseFeedPlayerView + 0qYR API for TikTok's other player implementation.
-        Object player=NativeRead.get(cell,"V");
+        Object player=NativeRead.get(cell,"S");
         Object holder=NativeRead.get(player,"getSurfaceHolder");
         Object holderView=NativeRead.get(holder,"getView"),holderSurface=NativeRead.get(holder,"getSurface");
         if(holderView instanceof View && holderSurface instanceof Surface && ((Surface)holderSurface).isValid()){
@@ -73,10 +73,11 @@ public final class GlassVideo {
             generation++;controller=new WeakReference<>(owner);manager=new WeakReference<>(NativeRead.get(owner,"getPlayerManager"));
             render=new WeakReference<>(next);surface=new WeakReference<>(nextSurface);aid=id;
             textureStamp=Long.MIN_VALUE;textureReady=false;
-            android.util.Log.w("OrangeGlass","Current renderer "+type(next)+", surface="+(nextSurface!=null)+", generation="+generation);
+            android.util.Log.w("ClickGlass","Current renderer "+type(next)+", surface="+(nextSurface!=null)+", generation="+generation);
+            Ambient.videoChanged();
         }
         position=time;lastEvent=now;playing=true;lastCheck=0;
-        GlassBackdrop.videoChanged(changed);
+        if(Design.frosted())GlassBackdrop.videoChanged(changed);
     }
     private static String type(Object value){return value==null?"none":value.getClass().getSimpleName();}
     private static View surfaceView(View view,int depth,int[] budget){

@@ -22,12 +22,12 @@ public final class OfflineComments {
  private static final ConcurrentHashMap<String,String> errors=new ConcurrentHashMap<String,String>();
  private static WeakReference<Object> active=new WeakReference<Object>(null);
  private static SharedPreferences prefs(){return Margy.context().getSharedPreferences(Margy.PREFS,0);}
- private static String account(){String uid=Account.liveId();return uid!=null&&uid.matches("[0-9]{1,24}")?uid:"local";}
+ private static String account(){String uid=Account.liveId();return uid!=null&&Ids.uid(uid)?uid:"local";}
  private static File archive(String account,String aid){return new File(new File(Margy.context().getFilesDir(),"margyt"),"offline-comments-"+account+"-"+aid+".zip");}
  public static void cached(Object post,String videoPath){
   try{
    if(Margy.context()==null||!prefs().getBoolean(ENABLED,false))return;
-   String aid=NativeRead.aid(post);if(!aid.matches("[0-9]{1,24}")||videoPath==null||videoPath.isEmpty())return;
+   String aid=NativeRead.aid(post);if(!Ids.uid(aid)||videoPath==null||videoPath.isEmpty())return;
    String user=account(),key=user+":"+aid;
    if(!pending.add(key))return;
    int count=Math.max(1,Math.min(OfflineCommentArchive.MAX_COUNT,prefs().getInt(COUNT,10)));
@@ -51,7 +51,7 @@ public final class OfflineComments {
  private static List<OfflineCommentArchive.Row> fetch(String aid,String author,int type,int count)throws Exception{
   Class<?> apiType=Class.forName("com.ss.android.ugc.aweme.comment.commentlist.api.CommentApi$RealApi");
   Object factory=Class.forName("com.ss.android.ugc.aweme.comment.commentlist.api.CommentApi").getField("LIZ").get(null);
-  Object api=Class.forName("X.01TL").getMethod("create",Class.class).invoke(factory,apiType);
+  Object api=Class.forName("X.05y0").getMethod("create",Class.class).invoke(factory,apiType);
   Method request=null;for(Method m:apiType.getMethods())if(m.getName().equals("fetchCommentListV2")&&m.getParameterTypes().length==36)request=m;
   if(request==null)throw new IOException("native comment API changed");
   LinkedHashMap<String,OfflineCommentArchive.Row> rows=new LinkedHashMap<String,OfflineCommentArchive.Row>();
@@ -64,7 +64,7 @@ public final class OfflineComments {
    Class<?>[] types=request.getParameterTypes();Object[] args=new Object[types.length];
    for(int i=0;i<types.length;i++){if(types[i]==int.class)args[i]=0;else if(types[i]==long.class)args[i]=0L;else if(types[i]==boolean.class)args[i]=false;}
    args[0]=aid;args[1]=cursor;args[2]=Math.min(50,candidateCount-rows.size());args[3]="";args[7]="";args[13]=Collections.emptyList();args[15]="offline_mode";args[22]=author;args[23]=type;args[24]=page+1;
-   Object task=request.invoke(api,args);Class<?> taskType=Class.forName("X.0Vgo");
+   Object task=request.invoke(api,args);Class<?> taskType=Class.forName("X.01Ae");
    Method completed=taskType.getMethod("LJIILIIL"),wait=taskType.getMethod("LJIJJLI",long.class,TimeUnit.class);
    long pageDeadline=Math.min(deadline,SystemClock.elapsedRealtime()+20000);
    while(!(Boolean)completed.invoke(task)){
@@ -99,16 +99,16 @@ public final class OfflineComments {
  public static void content(Object component){active=new WeakReference<Object>(component);}
  public static void closed(Object component){if(active.get()==component)active.clear();}
  private static boolean hasNativeArchive(String aid){
-  if(aid==null||!aid.matches("[0-9]{1,24}")||Margy.context()==null)return false;
+  if(aid==null||!Ids.uid(aid)||Margy.context()==null)return false;
   Object component=active.get();if(component==null)return false;
-  Object pager=NativeRead.get(component,"Bc");
-  return aid.equals(NativeRead.aid(NativeRead.get(pager,"LJII")))&&archive(account(),aid).isFile();
+  Object pager=NativeRead.get(component,"Pc");
+  return aid.equals(NativeRead.aid(NativeRead.get(pager,"LJIIIIZZ")))&&archive(account(),aid).isFile();
  }
  /** Return the native task type before Retrofit tries the network. */
  public static Object nativeTask(String aid){
   if(!hasNativeArchive(aid))return null;
   final String user=account();
-  try{return Class.forName("X.0Vgo").getMethod("LIZ",Callable.class).invoke(null,(Callable<Object>)()->nativeResponse(user,aid));}
+  try{return Class.forName("X.01Ae").getMethod("LIZ",Callable.class).invoke(null,(Callable<Object>)()->nativeResponse(user,aid));}
   catch(Throwable e){Diary.note("offline native task: "+e.getClass().getSimpleName());return null;}
  }
  /** Both current comment implementations consume the same native response. */
@@ -116,10 +116,10 @@ public final class OfflineComments {
   if(!hasNativeArchive(aid))return null;
   final String user=account();
   try{
-   Class<?> type=Class.forName("X.19ZK");
+   Class<?> type=Class.forName("X.03My");
    Object observable=type.getMethod("LJJJJIZL",Callable.class).invoke(null,(Callable<Object>)()->nativeResponse(user,aid));
-   Object scheduler=Class.forName("X.19e5").getMethod("LIZ").invoke(null);
-   return type.getMethod("LJLI",Class.forName("X.19do")).invoke(observable,scheduler);
+   Object scheduler=Class.forName("X.03b4").getMethod("LIZ").invoke(null);
+   return type.getMethod("LJLI",Class.forName("X.03Md")).invoke(observable,scheduler);
   }catch(Throwable e){Diary.note("offline native observable: "+e.getClass().getSimpleName());return null;}
  }
  private static Object nativeResponse(String user,String aid)throws Exception{
@@ -146,7 +146,7 @@ public final class OfflineComments {
    LinearLayout wrapper=new LinearLayout(nativeView.getContext());wrapper.setOrientation(1);wrapper.setLayoutParams(nativeView.getLayoutParams());
    wrapper.addView(nativeView,new LinearLayout.LayoutParams(-1,-2));
    TextView button=new TextView(nativeView.getContext());button.setText(Local.of("Сохранённые комментарии"));button.setTextSize(13);button.setTextColor(Skin.of(nativeView).text);button.setGravity(Gravity.CENTER);button.setPadding(0,dp(nativeView.getContext(),8),0,dp(nativeView.getContext(),8));
-   button.setOnClickListener(v->{Activity activity=activity(v.getContext());if(activity==null)return;Object component=active.get();Object pager=NativeRead.get(component,"Bc");String aid=NativeRead.aid(NativeRead.get(pager,"LJII"));if(aid.matches("[0-9]{1,24}"))show(activity,account(),aid);else library(activity);});wrapper.addView(button,new LinearLayout.LayoutParams(-1,dp(nativeView.getContext(),40)));return wrapper;
+   button.setOnClickListener(v->{Activity activity=activity(v.getContext());if(activity==null)return;Object component=active.get();Object pager=NativeRead.get(component,"Pc");String aid=NativeRead.aid(NativeRead.get(pager,"LJIIIIZZ"));if(Ids.uid(aid))show(activity,account(),aid);else library(activity);});wrapper.addView(button,new LinearLayout.LayoutParams(-1,dp(nativeView.getContext(),40)));return wrapper;
   }catch(Throwable e){return nativeView;}
  }
  private static Activity activity(Context context){for(int i=0;i<10;i++){if(context instanceof Activity)return (Activity)context;if(!(context instanceof ContextWrapper))break;Context next=((ContextWrapper)context).getBaseContext();if(next==context)break;context=next;}return null;}

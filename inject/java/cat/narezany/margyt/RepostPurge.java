@@ -140,7 +140,7 @@ final class RepostPurge {
         final Object service = Class.forName("com.ss.android.ugc.aweme.upvote.service.UpvoteServiceImpl")
                 .getConstructor().newInstance();
         final Method fetch = service.getClass().getMethod("LJFF", String.class, long.class, int.class, Integer.class);
-        final Method first = Class.forName("X.19ZK").getMethod("LIZLLL");   // the stream's blockingFirst
+        final Method first = Class.forName("X.03My").getMethod("LIZLLL");   // the stream's blockingFirst
         Map<String, Entry> out = new LinkedHashMap<String, Entry>();
 
         long offset = 0;
@@ -252,9 +252,9 @@ final class RepostPurge {
                 int done = 0, refused = 0;
                 String why = null;
                 try {
-                    Object operator = Class.forName("X.0pPL").getConstructor().newInstance();
-                    Method delete = operator.getClass().getMethod("LLLLL", Integer.class, String.class, String.class);
-                    Method wait = Class.forName("X.19X3").getMethod("LJ");   // the single's blockingGet
+                    Object operator = Class.forName("X.186f").getConstructor().newInstance();
+                    Method delete = operator.getClass().getMethod("LLLIIL", Integer.class, String.class, String.class);
+                    Method wait = Class.forName("X.06ZI").getMethod("LJ");   // the single's blockingGet
                     for (Entry entry : entries) {
                         if (cancelled || activity.isFinishing()) break;
                         try {

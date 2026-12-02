@@ -200,7 +200,7 @@ final class Diag {
             @Override public void run() {
                 try {
                     View root = anywhere.getRootView();
-                    for (String name : new String[] {"dx_", "a5x"}) {
+                    for (String name : new String[] {"e3m", "a5x"}) {
                         int id = root.getResources().getIdentifier(name, "id", root.getContext().getPackageName());
                         View row = id == 0 ? null : root.findViewById(id);
                         say("sheet row " + name + ": " + (row == null ? "not found" : row.getClass().getName() + " " + ((ViewGroup) row).getChildCount() + " cells"));

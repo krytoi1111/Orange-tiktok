@@ -68,8 +68,14 @@ public final class Themes {
     public static void setMaterial(boolean on) {
         SharedPreferences prefs = prefs();
         if (prefs != null) prefs.edit().putBoolean(KEY_MATERIAL, on).apply();
-        // the wallpaper's colours are the wallpaper's accent too: one switch for the whole look
-        if (on) { forgetPreset(); Accent.setMaterial(true); }
+        // the wallpaper's colours are the wallpaper's accent too: one switch for the whole look. With a seed picked
+        // below the accent follows that seed, as picking it does, not the wallpaper (it did, until 2.3.1)
+        if (on) {
+            forgetPreset();
+            int seed = MaterialSeeds.seed();
+            if (seed == 0) Accent.setMaterial(true);
+            else Accent.set(MaterialSeeds.tone(seed, 48, 0, 60));
+        }
         forget();
     }
 
@@ -260,6 +266,7 @@ public final class Themes {
     public static void seedDefault() {
         try {
             SharedPreferences p = prefs();
+            if (p != null && p.getInt(KEY_PRESET, -1) == 2) preset(0);   // the removed Vice City theme: Classic instead
             if (p == null || p.getBoolean(KEY_SEEDED, false)) return;
             p.edit().putBoolean(KEY_SEEDED, true).apply();
             if (p.getBoolean(KEY_TIKTOK_OWN, false) || p.contains(KEY_ON) || p.contains(KEY_PRESET)) return;
@@ -293,20 +300,20 @@ public final class Themes {
 
     /** The accent each ready theme brings: TikTok's own, a clear blue, Vice City's neon pink. */
     private static int presetAccent(int chosen) {
-        return chosen == 1 ? 0xFF3D8BFF : chosen == 2 ? 0xFFFF4FA3 : 0;
+        return chosen == 1 ? 0xFF3D8BFF : 0;
     }
 
     private static int presetBackground(int chosen, boolean dark) {
         return dark
-                ? (chosen == 1 ? 0xFF0D1B2A : chosen == 2 ? 0xFF1B1030 : 0xFF161823)
-                : (chosen == 1 ? 0xFFEAF3FA : chosen == 2 ? 0xFFFCE8F3 : 0xFFF8F8F8);
+                ? (chosen == 1 ? 0xFF0D1B2A : 0xFF161823)
+                : (chosen == 1 ? 0xFFEAF3FA : 0xFFF8F8F8);
     }
 
     private static int presetText(int chosen, boolean dark) {
-        return dark ? 0xFFFFFFFF : chosen == 2 ? 0xFF2A1240 : 0xFF161823;
+        return dark ? 0xFFFFFFFF : 0xFF161823;
     }
 
-    /** 0 classic, 1 blue, 2 Vice City (the GTA VI release): night violet or sunset pink, with a neon pink accent. */
+    /** 0 classic, 1 blue. */
     public static void preset(int chosen) {
         boolean dark = isDark();
         int background = presetBackground(chosen, dark);
@@ -319,7 +326,7 @@ public final class Themes {
                 .putBoolean(KEY_MATERIAL, false)
                 .putInt(modeKey(KEY_BACKGROUND, dark), background)
                 .putInt(modeKey(KEY_TEXT, dark), text)
-                .putInt(KEY_STRENGTH, 100).putBoolean(KEY_GRADIENT, chosen == 2).putInt(KEY_PRESET, chosen).apply();
+                .putInt(KEY_STRENGTH, 100).putBoolean(KEY_GRADIENT, false).putInt(KEY_PRESET, chosen).apply();
         forget();
     }
 
@@ -471,6 +478,19 @@ public final class Themes {
             new ArrayList<WeakReference<View>>();
 
     /** Refresh custom role colours in visible TikTok screens after a setting changes. */
+    /** Only the accent repainted, for the adaptive interface: no fonts, no badges, no other colours. */
+    static void repaintAccent() {
+        Accent.epoch++;
+        synchronized (watchedRoots) {
+            for (int i = watchedRoots.size() - 1; i >= 0; i--) {
+                View root = watchedRoots.get(i).get();
+                if (root == null) { watchedRoots.remove(i); continue; }
+                Accent.repaintTree(root);
+                root.invalidate();
+            }
+        }
+    }
+
     public static void repaintVisible() {
         // asked for after a setting has changed, whichever it was: nothing
         // remembered about any view is to be trusted

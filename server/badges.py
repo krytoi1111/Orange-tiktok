@@ -57,6 +57,8 @@ import patcher
 import mc
 import admin_mod
 import sponsor
+import mail
+import gifts
 import tiktok
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -580,6 +582,7 @@ def a_read_to_spare():
 
 #: how many codes one account may have out at once, one per asker
 PROOFS_EACH = 5
+PROOF_VIDEO = "7705493180019494157"
 
 
 def prove(body, ip):
@@ -698,6 +701,18 @@ def prove_check(body, ip):
     if not a_read_to_spare():
         return 503, {"error": "too many at once, try again in a minute"}
 
+    cid = str(body.get("cid") or "")
+    if cid:
+        said = tiktok.comment(PROOF_VIDEO, cid)
+        if not said:
+            return 400, {"error": "the code is not in that profile yet"}
+        if said["uid"] != uid:
+            return 403, {"error": "that name belongs to another account"}
+        if not any(one in said["text"].lower() for one in codes):
+            return 400, {"error": "the code is not in that profile yet"}
+        who = {"uid": uid, "username": said["username"]}
+        return proved_now(uid, who, name, now)
+
     # the id is what is being proved, so the page is reached from the id
     # rather than from a name anybody typed. A name sent with the request is
     # only a fallback for the day the share link stops answering
@@ -718,6 +733,10 @@ def prove_check(body, ip):
     if not any(one in said for one in codes):
         return 400, {"error": "the code is not in that profile yet"}
 
+    return proved_now(uid, who, name, now)
+
+
+def proved_now(uid, who, name, now):
     token = secrets.token_hex(16)
     db = connect()
     db.execute("INSERT INTO owner (uid, token, claimed, proved, proved_at, name)"
@@ -965,6 +984,39 @@ def chat_badge(body, ip):
         if code == 200:
             out["badges"] = mine(uid)
         return code, out
+    finally:
+        db.close()
+
+
+#: The birthday badge (MargyT 2.3.1): for finishing the birthday game, from Нарезанный's birthday on
+PARTY = "party_hat"
+PARTY_FROM = 1795467600            # 2026-11-24 00:00 UTC+3
+PARTY_UNTIL = 1796072400           # 2026-12-01 00:00 UTC+3: the invitation runs out, the game stays
+
+
+def party(body, ip):
+    """The party hat, for an account that has proved itself and finished the birthday game.
+
+    Before the day only the owner can take it, to try it out; everybody else hears "too early".
+    """
+    db = connect()
+    try:
+        uid = vouched(db, body)
+        if not uid:
+            return 403, {"error": "prove"}
+        now = int(time.time())
+        owner = db.execute("SELECT 1 FROM held WHERE uid = ? AND badge = 'owner'", (uid,)).fetchone()
+        if now < PARTY_FROM and not owner:
+            return 425, {"error": "too early"}
+        if now >= PARTY_UNTIL:
+            return 410, {"error": "that one is over"}
+        wait = too_soon(db, uid, ip)
+        if wait:
+            return 429, {"error": "too often", "wait": wait}
+        db.execute("INSERT OR IGNORE INTO held (uid, badge, given_at) VALUES (?, ?, ?)", (uid, PARTY, now))
+        wrote(db, uid, ip)
+        db.commit()
+        return 200, {"badges": mine(uid)}
     finally:
         db.close()
 
@@ -1393,6 +1445,14 @@ class Handler(BaseHTTPRequestHandler):
                  "text": row[3]}, wearers))
             return
 
+        if path == "/admin/gifts":
+            db = connect()
+            made = [c for c in query.get("made", [""])[0].split(",") if c]
+            body = gifts.page_body(db, made)
+            db.close()
+            self.html(panel.page("Подарочные коды", body, query.get("said", [""])[0]))
+            return
+
         if path == "/admin/devices":
             db = connect()
             rows = admin_mod.devices_all(db)
@@ -1523,6 +1583,7 @@ class Handler(BaseHTTPRequestHandler):
                     if sane(uid):
                         db.execute("INSERT OR IGNORE INTO held (uid, badge, given_at)"
                                    " VALUES (?, ?, ?)", (uid, which, now))
+                        gifts.granted(db, uid, which)
                         given += 1
                 db.commit()
             db.close()
@@ -1555,6 +1616,34 @@ class Handler(BaseHTTPRequestHandler):
                 db.commit()
             db.close()
             self.go("/admin")
+            return
+
+        if path == "/admin/gifts/new":
+            length = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(min(length, 65536)).decode("utf-8", "replace")
+            said = parse_qs(raw)
+            try:
+                uses_max = int((said.get("uses_max") or ["1"])[0] or 1)
+                count = int((said.get("count") or ["1"])[0] or 1)
+            except ValueError:
+                self.go("/admin/gifts?said=числа не числа")
+                return
+            db = connect()
+            made = gifts.make(db, said.get("badge") or [], said.get("frame") or [], uses_max, count,
+                              (said.get("note") or [""])[0].strip())
+            db.close()
+            if not made:
+                self.go("/admin/gifts?said=отметь хотя бы один значок или рамку")
+                return
+            self.go("/admin/gifts?made=%s&said=создано кодов: %d" % (",".join(made), len(made)))
+            return
+
+        if path == "/admin/gifts/off":
+            said = self.form()
+            db = connect()
+            gifts.toggle(db, said.get("code", ""))
+            db.close()
+            self.go("/admin/gifts")
             return
 
         if path == "/admin/device/forget":
@@ -1771,6 +1860,14 @@ class Handler(BaseHTTPRequestHandler):
             code, out = dep_play(body, ip)
         elif path == "/margychat":
             code, out = chat_badge(body, ip)
+        elif path == "/party":
+            code, out = party(body, ip)
+        elif path == "/mail":
+            code, out = mail.inbox(body)
+        elif path == "/gift":
+            code, out = gifts.redeem(body, ip)
+        elif path == "/supporter/invite":
+            code, out = gifts.invite(body, ip)
         elif path == "/verdict":
             code, out = verdict(body, ip)
         elif path == "/mod/device":
@@ -1799,11 +1896,16 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     admin_mod.use.update(connect=connect, vouched=vouched, sane=sane,
-                         telegram=patcher._telegram, owner_tg=guard.OWNER)
+                         telegram=patcher._telegram, owner_tg=guard.OWNER, granted=gifts.granted)
     prepare()
     sponsor.use.update(connect=connect, vouched=vouched)
     db = connect()
     sponsor.prepare(db)
+    mail.use.update(connect=connect, sane=sane)
+    mail.prepare(db)
+    gifts.use.update(connect=connect, vouched=vouched, supporter=SUPPORTER, group=patcher.group,
+                     telegram=patcher._telegram, tell=admin_mod._tell)
+    gifts.prepare(db)
     db.close()
     server = ThreadingHTTPServer(("127.0.0.1", 8080), Handler)
     server.serve_forever()

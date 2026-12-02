@@ -51,6 +51,7 @@ public final class MargyProvider extends ContentProvider {
         }
         try {
             Launcher.settle(context);
+            Launcher.repair(context);
         } catch (Throwable error) {
             Diary.note("icons: " + error);
         }
@@ -68,6 +69,23 @@ public final class MargyProvider extends ContentProvider {
             if (!Version.LITE) Updater.start(context);
         } catch (Throwable error) {
             Diary.note("updates failed to start: " + error);
+        }
+        // the mood's tempo, set again for this process
+        try {
+            CacheGuard.start(context);
+        } catch (Throwable error) {
+            Diary.note("cache guard failed to start: " + error);
+        }
+        try {
+            MemoryGuard.install(context);
+        } catch (Throwable error) {
+            Diary.note("memory guard failed to start: " + error);
+        }
+        try {
+            Context application = context.getApplicationContext();
+            if (application instanceof Application) Visits.start((Application) application);
+        } catch (Throwable error) {
+            Diary.note("visit tracking failed to start: " + error);
         }
         try {
             DevLink.start(context);

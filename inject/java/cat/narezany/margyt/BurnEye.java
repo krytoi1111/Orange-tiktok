@@ -197,7 +197,7 @@ final class BurnEye {
     // HomepageToolBar (TikTok 47.2.41) uses a keyed tag in its new
     // implementation and an ordinary tag in its legacy implementation.
     private static String toolbarTag(View view) {
-        Object value=view.getTag(0x7f0a374f);
+        Object value=view.getTag(0x7f0a37d0);
         if(!(value instanceof String))value=view.getTag();
         return value instanceof String?((String)value).toLowerCase(java.util.Locale.ROOT):"";
     }

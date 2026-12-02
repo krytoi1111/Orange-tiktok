@@ -54,7 +54,7 @@ final class ProfileVerdict {
     private static View column(Object component, View view) {
         // TikTok 47.2.41: the header's own column, holding the name and counts, the bio,
         // the chips and the highlights. The container's fields hold the whole page instead.
-        View header = named(view, "t7l", 0);
+        View header = named(view, "tkf", 0);
         if (vertical(header)) return header;
         for (Class<?> step = component.getClass(); step != null && step != Object.class; step = step.getSuperclass()) {
             if (!step.getName().endsWith("HeaderBaseContainerComponent")) continue;
@@ -89,6 +89,7 @@ final class ProfileVerdict {
             Badges.Verdict verdict = Badges.verdict(uid);
             ground = Md3.behind(block);
             Frames.profile(block, uid, ink());
+            ProfileJoined.show(block, uid, ink());
             View plate = find(block);
             if (plate != null) recolour(plate);
             boolean marking = uid != null && AdminPanel.owner() && !uid.equals(Account.id());

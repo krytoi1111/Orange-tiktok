@@ -214,7 +214,7 @@ public final class Streaks {
     /** The app asking whether to show one. */
     public static boolean showsStreak(IStreakService from, String conversation, boolean flag) {
         note(from, conversation);
-        try{if(from==null)return false;Method m;try{m=from.getClass().getMethod("LJJJI",String.class,boolean.class);}catch(NoSuchMethodException e){m=from.getClass().getMethod("h0",String.class,boolean.class);}m.setAccessible(true);return Boolean.TRUE.equals(m.invoke(from,conversation,flag));}catch(Throwable error){Diary.note("streak visibility: "+error);return false;}
+        try{if(from==null)return false;Method m;try{m=from.getClass().getMethod("n0",String.class,boolean.class);}catch(NoSuchMethodException e){m=from.getClass().getMethod("h0",String.class,boolean.class);}m.setAccessible(true);return Boolean.TRUE.equals(m.invoke(from,conversation,flag));}catch(Throwable error){Diary.note("streak visibility: "+error);return false;}
     }
 
     // The rest are the same thing: questions the app asks about one
@@ -780,7 +780,7 @@ public final class Streaks {
      */
     private static StreakData readStreak(IStreakService from,String conversation,boolean fresh){
         if(from==null)return null;
-        try{Method m;try{m=from.getClass().getMethod("LJIJJLI",String.class,boolean.class);}catch(NoSuchMethodException e){m=from.getClass().getMethod("J",String.class,boolean.class);}m.setAccessible(true);Object data=m.invoke(from,conversation,fresh);return data instanceof StreakData?(StreakData)data:null;}catch(Throwable error){Diary.note("streak read: "+error);return null;}
+        try{Method m;try{m=from.getClass().getMethod("O",String.class,boolean.class);}catch(NoSuchMethodException e){m=from.getClass().getMethod("J",String.class,boolean.class);}m.setAccessible(true);Object data=m.invoke(from,conversation,fresh);return data instanceof StreakData?(StreakData)data:null;}catch(Throwable error){Diary.note("streak read: "+error);return null;}
     }
     private static StreakData ask(String conversation) {
         IStreakService from = service;
@@ -990,7 +990,7 @@ public final class Streaks {
     /** 47.2.41 exposes the source as 12qb interface, implemented by 13GH. */
     static Object sourceFor(Class<?> contract) {
         if(!contract.isEnum()&&!contract.isInterface())return null;Object source=constant(contract,SOURCE);if(source!=null)return source;
-        try{Class<?> nativeSource=Class.forName("X.13GH");source=constant(nativeSource,SOURCE);return source!=null&&contract.isInstance(source)?source:null;}catch(Throwable ignored){return null;}
+        try{Class<?> nativeSource=Class.forName("X.0YwO");source=constant(nativeSource,SOURCE);return source!=null&&contract.isInstance(source)?source:null;}catch(Throwable ignored){return null;}
     }
     /** A named constant on an enum; never guess another sending source. */
     private static Object constant(Class<?> type, String name) {

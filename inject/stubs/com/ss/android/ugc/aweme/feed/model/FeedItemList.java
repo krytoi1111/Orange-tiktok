@@ -9,4 +9,8 @@ public class FeedItemList {
     public List getItems() {
         throw new UnsupportedOperationException("stub");
     }
+
+    public void setItems(List items) {
+        throw new UnsupportedOperationException("stub");
+    }
 }

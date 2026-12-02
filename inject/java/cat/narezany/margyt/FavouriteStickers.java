@@ -15,7 +15,7 @@ final class FavouriteStickers {
         if(!uid.equals(account)){account=uid;repository=null;lastRead=lastLoad=0;generation++;Streaks.clearStickers();}
         long now=android.os.SystemClock.uptimeMillis();if(now-lastRead<300)return false;lastRead=now;
         try{
-            if(repository==null){Method getter=Class.forName("X.1HIS").getMethod("LLLLLZIL");repository=getter.invoke(null);}
+            if(repository==null){Method getter=Class.forName("X.085z").getMethod("LLLLZI");repository=getter.invoke(null);}
             return readRepository(repository);
         }catch(Throwable ignored){return false;}
     }

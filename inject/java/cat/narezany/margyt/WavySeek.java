@@ -68,10 +68,10 @@ final class WavySeek {
         }
     }
 
-    /** TikTok 47.2.41 names the feed's bar "vpz", inside "video_seek_bar". */
+    /** TikTok 47.2.41 names the feed's bar "w4p", inside "video_seek_bar". */
     private static View find(View view, int depth, int[] budget) {
         if (view == null || depth > 40 || budget[0]-- <= 0) return null;
-        if (view instanceof SeekBar && "vpz".equals(Names.of(view))) return view;
+        if (view instanceof SeekBar && "w4p".equals(Names.of(view))) return view;
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {

@@ -83,6 +83,12 @@ public final class Proof {
         forget();
     }
 
+    static void reset() {
+        forget();
+        code = "";
+        Mine.dropKey();
+    }
+
     private static void forget() {
         SharedPreferences prefs = prefs();
         if (prefs != null) prefs.edit().remove(KEY_PROVED).apply();
@@ -155,6 +161,10 @@ public final class Proof {
      * making somebody type their own name into a box.
      */
     public static void check(final String name, final Then then) {
+        check(name, null, then);
+    }
+
+    public static void check(final String name, final String cid, final Then then) {
         final String uid = Account.id();
         if (uid == null || uid.length() == 0) {
             answer(then, false, Text.PROVE_NO_ACCOUNT);
@@ -165,11 +175,18 @@ public final class Proof {
         Net.away("proof: check", new Runnable() {
             @Override
             public void run() {
-                Net.Said said = asked.length() > 0
+                Net.Said said = cid != null
+                        ? Net.talk(Badges.SERVER + "/prove/check",
+                                json("uid", uid, "holder", holder, "cid", cid))
+                        : asked.length() > 0
                         ? Net.talk(Badges.SERVER + "/prove/check",
                                 json("uid", uid, "holder", holder, "name", asked))
                         : Net.talk(Badges.SERVER + "/prove/check",
                                 json("uid", uid, "holder", holder));
+                if (!said.ok() && cid != null) {
+                    answer(then, false, trouble(said));
+                    return;
+                }
                 if (!said.ok()) {
                     // whatever went wrong, the code on the card may no longer
                     // be the one the server is waiting for, so it is asked

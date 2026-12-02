@@ -208,7 +208,7 @@ public final class AvatarShape {
             Context context = Margy.context();
             if (context == null) return false;
             try {
-                known = context.getSharedPreferences(Margy.PREFS, Context.MODE_PRIVATE)
+                known = !DevicePerformance.light() && context.getSharedPreferences(Margy.PREFS, Context.MODE_PRIVATE)
                         .getBoolean(SPIN_KEY, false) ? 1 : 0;
             } catch (Throwable error) {
                 known = 0;

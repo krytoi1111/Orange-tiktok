@@ -63,14 +63,14 @@ public final class SpeedGesture {
     private static Object ability(Object component) {
         Object edge = read(component, "LLJL"); // LX/16wu owns the actual speed touch path.
         if (edge != null) return edge;
-        edge = read(component, "LLLILZJ");
+        edge = read(component, "LLJJL");
         if (edge != null) return edge;
         // Older feed component layout keeps EdgeSpeedupAbility in a Kotlin lazy.
-        return call(read(component, "LLLL"), "getValue");
+        return call(read(component, "LLJLLIL"), "getValue");
     }
 
     private static boolean isSpeeding(Object ability) {
-        Object value = call(ability, "R62");
+        Object value = call(ability, "ua2");
         return value instanceof Boolean && ((Boolean) value).booleanValue();
     }
 

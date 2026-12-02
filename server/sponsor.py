@@ -149,6 +149,8 @@ def report(body, ip):
         uid = use["vouched"](db, body)
         if not uid:
             return 403, {"error": "prove"}
+        if not owner(db, uid):
+            return 403, {"error": "owner only"}
         aid = body.get("aid")
         if not aid_ok(aid):
             return 400, {"error": "no such video"}

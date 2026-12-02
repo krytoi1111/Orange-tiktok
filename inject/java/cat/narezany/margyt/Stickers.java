@@ -72,31 +72,27 @@ public static final String KEY = "save_stickers";
 
     // ------------------------------------------------ where the taps land
 
-    // The names are 47.2.41's and live in `margyt/dexpatch.py` beside the
-    // shapes they are matched by. A release that renames them matches nothing,
-    // and the taps go where they always went.
-
-    public static void RQ1(Object ability, Object view, Object a, Object b,
+    public static void jU1(Object ability, Object view, Object a, Object b,
                            StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "RQ1", view, a, b, sticker);
+        onwards(ability, "jU1", view, a, b, sticker);
     }
 
-    public static void rP(Object ability, Object view, Object a, Object b,
+    public static void xQ(Object ability, Object view, Object a, Object b,
                           StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "rP", view, a, b, sticker);
+        onwards(ability, "xQ", view, a, b, sticker);
     }
 
-    public static void DD2(Object ability, Object picture, Object manager, Object a,
+    public static void pI2(Object ability, Object picture, Object manager, Object a,
                            StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "DD2", picture, manager, a, sticker);
+        onwards(ability, "pI2", picture, manager, a, sticker);
     }
 
-    public static void vQ1(Object ability, Object corner, StickerTemplate sticker) {
+    public static void OT1(Object ability, Object corner, StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "vQ1", corner, sticker);
+        onwards(ability, "OT1", corner, sticker);
     }
 
     /**
@@ -130,6 +126,7 @@ public static final String KEY = "save_stickers";
             String url = find(sticker, new HashSet<Object>(), 0);
             if (url == null) return;
             latest = url;
+            seenAt = android.os.SystemClock.uptimeMillis();
             offer();
         } catch (Throwable error) {
             Diary.note("sticker: " + error);
@@ -161,35 +158,105 @@ public static final String KEY = "save_stickers";
     static void sheet(Object sticker) {
         if (!isEnabled()) return;
         try {
+            tappedAt = android.os.SystemClock.uptimeMillis();
             String url = find(sticker, new HashSet<Object>(), 0);
-            if (url == null) return;
-            latest = url;
-            final long until = android.os.SystemClock.uptimeMillis() + LOOK_FOR;
-            if (looking != null) MAIN.removeCallbacks(looking);
-            looking = new Runnable() {
-                @Override
-                public void run() {
-                    if (looking != this) return;
-                    boolean placed = false;
-                    try {
-                        placed = place();
-                    } catch (Throwable error) {
-                        Diary.note("sticker button: " + error);
-                    }
-                    if (placed) {
-                        looking = null;
-                    } else if (android.os.SystemClock.uptimeMillis() < until) {
-                        MAIN.postDelayed(this, 60L);
-                    } else {
-                        looking = null;
-                        offer();
-                    }
-                }
-            };
-            MAIN.post(looking);
+            if (url != null) { latest = url; seenAt = android.os.SystemClock.uptimeMillis(); }
+            hunt(url != null);
         } catch (Throwable error) {
             Diary.note("sticker: " + error);
         }
+    }
+
+    private static final int WATCHED = 0x7e0c05b3;
+    private static long seenAt;
+
+    static void watch(Activity activity) {
+        try {
+            if (!isEnabled()) return;
+            final android.view.View decor = activity.getWindow().getDecorView();
+            if (decor.getTag(WATCHED) != null) return;
+            decor.setTag(WATCHED, Boolean.TRUE);
+            decor.getViewTreeObserver().addOnWindowFocusChangeListener(has -> { if (!has && isEnabled()) hunt(false); });
+        } catch (Throwable error) {
+            Diary.note("sticker watch: " + error);
+        }
+    }
+
+    private static void hunt(final boolean fallBack) {
+        final long until = android.os.SystemClock.uptimeMillis() + LOOK_FOR;
+        if (looking != null) MAIN.removeCallbacks(looking);
+        looking = new Runnable() {
+            @Override
+            public void run() {
+                if (looking != this) return;
+                boolean placed = false;
+                try {
+                    placed = place();
+                } catch (Throwable error) {
+                    Diary.note("sticker button: " + error);
+                }
+                if (placed) {
+                    looking = null;
+                } else if (android.os.SystemClock.uptimeMillis() < until) {
+                    MAIN.postDelayed(this, 80L);
+                } else {
+                    looking = null;
+                    if (fallBack) offer();
+                }
+            }
+        };
+        MAIN.postDelayed(looking, 60L);
+    }
+
+    private static boolean ownWindow(android.view.View window) {
+        Context context = window.getContext();
+        while (context instanceof android.content.ContextWrapper && !(context instanceof Activity))
+            context = ((android.content.ContextWrapper) context).getBaseContext();
+        return context instanceof Activity && ((Activity) context).getWindow().getDecorView() == window;
+    }
+
+    private static android.widget.ImageView picture(android.view.View view, int wide, int depth, int[] budget) {
+        if (view == null || depth > 30 || --budget[0] < 0 || view.getVisibility() != android.view.View.VISIBLE) return null;
+        if (view instanceof android.widget.ImageView) {
+            int w = view.getWidth(), h = view.getHeight();
+            if (w >= wide * 0.22f && h > 0 && Math.abs(w - h) <= Math.max(w, h) * 0.3f) return (android.widget.ImageView) view;
+        }
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                android.widget.ImageView found = picture(group.getChildAt(i), wide, depth + 1, budget);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static String urlOf(android.view.View image) {
+        try {
+            Method get = image.getClass().getMethod("getController");
+            Object controller = get.invoke(image);
+            return controller == null ? null : find(controller, new HashSet<Object>(), 0);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static void save(final android.widget.ImageView image) {
+        final Context context = Margy.context();
+        if (context == null) return;
+        String url = latest != null && android.os.SystemClock.uptimeMillis() - seenAt < 20000L ? latest : null;
+        if (url == null && image != null) url = urlOf(image);
+        if (url != null) { latest = url; save(); return; }
+        if (image == null || image.getWidth() <= 0) { Screen.say(Text.STICKER_FAILED); return; }
+        final android.graphics.Bitmap shot = android.graphics.Bitmap.createBitmap(image.getWidth(), image.getHeight(), android.graphics.Bitmap.Config.ARGB_8888);
+        image.draw(new android.graphics.Canvas(shot));
+        Net.away("sticker", () -> {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            shot.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
+            String at = Gallery.save(context, out.toByteArray(),
+                    Gallery.name("sticker", String.valueOf(System.currentTimeMillis()), "png"), "image/png");
+            Screen.say(at == null ? Text.STICKER_FAILED : Text.SAVED);
+        });
     }
 
     private static void offer() {
@@ -218,15 +285,126 @@ public static final String KEY = "save_stickers";
     }
 
     /** True once the button is in the sheet, or was already. */
+
+    private static android.widget.TextView firstButton(android.view.View view, int depth, int[] budget) {
+        if (view == null || depth > 30 || --budget[0] < 0 || view.getVisibility() != android.view.View.VISIBLE) return null;
+        if (button(view) && view.getParent() instanceof android.view.ViewGroup) {
+            android.view.ViewGroup around = (android.view.ViewGroup) view.getParent();
+            int buttons = 0;
+            for (int i = 0; i < around.getChildCount(); i++) {
+                android.view.View child = around.getChildAt(i);
+                if (button(child)) buttons++;
+            }
+            if (buttons == 2) return (android.widget.TextView) view;
+        }
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                android.widget.TextView found = firstButton(group.getChildAt(i), depth + 1, budget);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static long tappedAt;
+    private static final java.util.Set<String> SHEET_BUTTONS = new java.util.HashSet<>(java.util.Arrays.asList("wiv", "vi6"));
+
+    private static boolean known(android.view.View one, android.view.View two) {
+        try {
+            android.content.res.Resources res = one.getResources();
+            return one.getId() != android.view.View.NO_ID && two.getId() != android.view.View.NO_ID
+                    && SHEET_BUTTONS.contains(res.getResourceEntryName(one.getId()))
+                    && SHEET_BUTTONS.contains(res.getResourceEntryName(two.getId()));
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static boolean placeTop(android.view.View window) {
+        if (window == null || ownWindow(window)) return false;
+        android.widget.TextView first = firstButton(window, 0, new int[] {4000});
+        if (first == null || first.getHeight() <= 0 || !(first.getParent() instanceof android.view.ViewGroup)) return false;
+        android.view.ViewGroup around = (android.view.ViewGroup) first.getParent();
+        android.widget.TextView second = null;
+        for (int i = 0; i < around.getChildCount(); i++) {
+            android.view.View child = around.getChildAt(i);
+            if (child != first && button(child)) second = (android.widget.TextView) child;
+        }
+        if (second == null) return false;
+        if (around.getTag(PLACED) != null) return true;
+        boolean fresh = android.os.SystemClock.uptimeMillis() - tappedAt < 5000L;
+        if (!known(first, second) && !(fresh && picture(window, window.getWidth(), 0, new int[] {4000}) != null)) return false;
+        final android.widget.ImageView image = picture(window, window.getWidth(), 0, new int[] {4000});
+        if (around instanceof android.widget.LinearLayout
+                && ((android.widget.LinearLayout) around).getOrientation() == android.widget.LinearLayout.HORIZONTAL) {
+            add((android.widget.LinearLayout) around, image);
+            return true;
+        }
+        float density = around.getResources().getDisplayMetrics().density;
+        final int tall = first.getHeight();
+        int gap = Math.max(second.getLeft() - first.getRight(), Math.round(8 * density));
+        final android.widget.TextView left = first.getLeft() <= second.getLeft() ? first : second;
+        final android.widget.TextView right = left == first ? second : first;
+        if (right.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
+            android.view.ViewGroup.MarginLayoutParams how = (android.view.ViewGroup.MarginLayoutParams) right.getLayoutParams();
+            how.setMarginEnd(how.getMarginEnd() + tall + gap);
+            if (how.width > 0) how.width = Math.max(tall, how.width - tall - gap);
+            right.setLayoutParams(how);
+        }
+        final android.widget.ImageView mine = round(around.getContext(), left, tall, image);
+        around.addView(mine, new android.view.ViewGroup.LayoutParams(tall, tall));
+        final int space = gap;
+        around.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            mine.setX(right.getRight() + space);
+            mine.setY(right.getTop());
+        });
+        around.setTag(PLACED, Boolean.TRUE);
+        around.requestLayout();
+        return true;
+    }
+
+    private static android.widget.ImageView round(Context context, android.widget.TextView like, int tall, final android.widget.ImageView image) {
+        float density = context.getResources().getDisplayMetrics().density;
+        android.widget.ImageView mine = new android.widget.ImageView(context);
+        android.graphics.drawable.Drawable ground = null;
+        try {
+            android.graphics.drawable.Drawable theirs = like.getBackground();
+            if (theirs != null && theirs.getConstantState() != null)
+                ground = theirs.getConstantState().newDrawable(context.getResources()).mutate();
+        } catch (Throwable ignored) {
+        }
+        int ink = like.getCurrentTextColor();
+        if (ground == null) {
+            android.graphics.drawable.GradientDrawable plain = new android.graphics.drawable.GradientDrawable();
+            plain.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            plain.setColor((ink & 0x00FFFFFF) | 0x1F000000);
+            ground = plain;
+        }
+        mine.setBackground(ground);
+        mine.setImageDrawable(SettingsGlyph.make("download", ink));
+        mine.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);
+        int inset = Math.max(0, (tall - Math.round(24 * density)) / 2);
+        mine.setPadding(inset, inset, inset, inset);
+        mine.setContentDescription(Text.SAVE_STICKER);
+        mine.setClickable(true);
+        mine.setOnClickListener(v -> save(image));
+        Motion.press(mine);
+        return mine;
+    }
+
     private static boolean place() {
         List<android.view.View> open = windows();
         for (int i = open.size() - 1; i >= 0; i--) {
+            if (ownWindow(open.get(i))) continue;
+            if (placeTop(open.get(i))) return true;
+            if (android.os.SystemClock.uptimeMillis() - tappedAt >= 5000L) continue;
             android.widget.LinearLayout row = row(open.get(i), 0, new int[] {4000});
             if (row == null) continue;
             if (row.getTag(PLACED) != null) return true;
             // not yet measured: come back when it has a height to copy
             if (row.getChildAt(0).getHeight() <= 0) return false;
-            add(row);
+            add(row, picture(open.get(i), open.get(i).getWidth(), 0, new int[] {4000}));
             return true;
         }
         return false;
@@ -276,15 +454,22 @@ public static final String KEY = "save_stickers";
     }
 
     private static void add(android.widget.LinearLayout row) {
+        add(row, null);
+    }
+
+    private static void add(android.widget.LinearLayout row, final android.widget.ImageView image) {
         Context context = row.getContext();
-        android.widget.TextView first = (android.widget.TextView) row.getChildAt(0);
-        android.view.View second = row.getChildAt(1);
+        android.widget.TextView first = null;
+        android.view.View second = null;
+        for (int i = 0; i < row.getChildCount(); i++) {
+            android.view.View child = row.getChildAt(i);
+            if (!button(child)) continue;
+            if (first == null) first = (android.widget.TextView) child; else if (second == null) second = child;
+        }
+        if (first == null || second == null) return;
         float density = context.getResources().getDisplayMetrics().density;
         int tall = first.getHeight();
         int gap = Math.max(second.getLeft() - first.getRight(), Math.round(8 * density));
-
-        // the two that are there share the row evenly however they came to;
-        // told to share it by weight, they make room for a third on their own
         for (android.view.View one : new android.view.View[] {first, second}) {
             android.widget.LinearLayout.LayoutParams how =
                     (android.widget.LinearLayout.LayoutParams) one.getLayoutParams();
@@ -294,39 +479,7 @@ public static final String KEY = "save_stickers";
                 one.setLayoutParams(how);
             }
         }
-
-        android.widget.ImageView mine = new android.widget.ImageView(context);
-        // the look of the quieter of the two, which is the first
-        android.graphics.drawable.Drawable ground = null;
-        try {
-            android.graphics.drawable.Drawable theirs = first.getBackground();
-            if (theirs != null && theirs.getConstantState() != null) {
-                ground = theirs.getConstantState().newDrawable(context.getResources()).mutate();
-            }
-        } catch (Throwable ignored) {
-        }
-        int ink = first.getCurrentTextColor();
-        if (ground == null) {
-            android.graphics.drawable.GradientDrawable plain =
-                    new android.graphics.drawable.GradientDrawable();
-            plain.setColor((ink & 0x00FFFFFF) | 0x1F000000);
-            plain.setCornerRadius(4 * density);
-            ground = plain;
-        }
-        mine.setBackground(ground);
-        mine.setImageDrawable(SettingsGlyph.make("download", ink));
-        mine.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);
-        int inset = Math.max(0, (tall - Math.round(24 * density)) / 2);
-        mine.setPadding(inset, inset, inset, inset);
-        mine.setContentDescription(Text.SAVE_STICKER);
-        mine.setClickable(true);
-        mine.setOnClickListener(new android.view.View.OnClickListener() {
-            @Override
-            public void onClick(android.view.View pressed) {
-                save();
-            }
-        });
-
+        android.widget.ImageView mine = round(context, first, tall, image);
         android.widget.LinearLayout.LayoutParams where =
                 new android.widget.LinearLayout.LayoutParams(tall, tall);
         where.setMarginStart(gap);
@@ -343,6 +496,10 @@ public static final String KEY = "save_stickers";
     /** The best http address anywhere inside an object, or null. */
     private static String find(Object thing, Set<Object> seen, int depth) {
         if (thing == null || depth > DEEP) return null;
+        if (thing instanceof android.net.Uri) {
+            String value = thing.toString();
+            return value.startsWith("http") ? value : null;
+        }
         if (thing instanceof String) {
             String value = (String) thing;
             return value.startsWith("http") ? value : null;

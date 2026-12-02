@@ -89,15 +89,15 @@ final class SimpleFeed {
         String name = Names.of(view);
         if (name.length() > 0) {
             switch (name) {
-                case "uvh": top(view); return;              // the row of feed tabs
+                case "v9j": top(view); return;              // the row of feed tabs
                 case "title_shadow": hide(view, View.INVISIBLE); return;
-                case "i_a": hide(up(view, 2), View.GONE); return;      // author picture and follow
+                case "ig2": hide(up(view, 2), View.GONE); return;      // author picture and follow
                 case "o6r": hide(up(view, 1), View.GONE); return;      // "♫ sound name"
-                case "pnv": hide(up(view, 1), View.INVISIBLE); return; // the spinning record
+                case "pyj": hide(up(view, 1), View.INVISIBLE); return; // the spinning record
                 case "videomusiccoverblock": hide(view, View.INVISIBLE); return;
                 case "desc": caption(view); return;
-                case "lje": shrink(view, RAIL, 1f, 1f); break;         // the column of buttons
-                case "bqx": shrink(view, CAPTION, 0f, 1f); break;      // name, caption and the rest
+                case "lq1": shrink(view, RAIL, 1f, 1f); break;         // the column of buttons
+                case "bwy": shrink(view, CAPTION, 0f, 1f); break;      // name, caption and the rest
                 default: break;
             }
         }
@@ -115,7 +115,7 @@ final class SimpleFeed {
             View child = group.getChildAt(i);
             String name = Names.of(child);
             // search stays, and LIVE while the eye stands in it
-            if ("k_5".equals(name) || "k_2".equals(name) && Dim.isConfigured()) { show(child); continue; }
+            if ("kgd".equals(name) || "kga".equals(name) && Dim.isConfigured()) { show(child); continue; }
             hide(child, View.INVISIBLE);
         }
     }

@@ -2,7 +2,7 @@ package cat.narezany.margyt;
 import android.view.View;import android.view.ViewGroup;import android.view.ViewTreeObserver;import android.widget.TextView;import java.lang.ref.WeakReference;
 /** Use TikTok 47.2.41's own postTimeView. There is no floating duplicate. */
 final class DateOverlay {
-    static final int NATIVE_DATE=0x7f0a93a5;
+    static final int NATIVE_DATE=0x7f0a9649;
     private static WeakReference<View> source=new WeakReference<>(null),watched=new WeakReference<>(null);
     private static WeakReference<TextView> label=new WeakReference<>(null);
     private static ViewTreeObserver.OnPreDrawListener observer;

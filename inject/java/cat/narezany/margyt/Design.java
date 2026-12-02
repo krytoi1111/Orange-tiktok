@@ -111,6 +111,7 @@ final class Design {
     static boolean draw(Canvas canvas, Drawable drawable, View view, RectF rect, float top, float bottom, int colour, float press) {
         if (!frosted()) return false;
         if (GlassBackdrop.capturing) return false;
+        if (CommentStyle.anyOpen()) return false;
         if (view == null || rect.width() <= 0 || rect.height() <= 0) return false;
         GlassOptics optics = OPTICS.get(drawable);
         if (optics == null) { optics = new GlassOptics(); OPTICS.put(drawable, optics); }

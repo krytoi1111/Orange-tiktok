@@ -109,12 +109,12 @@ public static void main(String[] args){
  ck(followers.getLayoutParams().height==72&&activity.getLayoutParams().height==72&&system.getLayoutParams().height==72&&money.getLayoutParams().height==72,"native service rows remain visible alongside shortcuts");
  ck(filters.getChildCount()==1&&filters.getLayoutParams().height==44,"no shortcut tiles: the filter header stays native");
  ck(chat.getLayoutParams().height==76&&name.getText().toString().equals("Person")&&preview.getText().toString().equals("Real native message"),"chat style preserves real content");
- LinearLayout fab=(LinearLayout)inboxPage.getChildAt(inboxPage.getChildCount()-1);fab.performClick();ck(compose==1,"compose uses native picker without sending anything");
- ck(fab.getParent()==inboxPage&&root.getChildCount()==2,"compose is owned by the inbox page rather than the activity content");
+ View last=inboxPage.getChildAt(inboxPage.getChildCount()-1);ck(!\"Новый чат\".equals(String.valueOf(last.getContentDescription())),\"there is no big New chat button\");
+ ck(root.getChildCount()==2,\"the inbox page is the second child of the activity content\");
  FrameLayout conversationPage=new FrameLayout(c);root.addView(conversationPage);
- ck(root.indexOfChild(inboxPage)<root.indexOfChild(conversationPage)&&fab.getParent()==inboxPage,"a newly opened conversation covers the entire inbox including its compose button");
- inboxPage.setVisibility(View.GONE);InboxMd3.frame();ck(!fab.isShown()&&fab.getVisibility()==View.GONE,"leaving inbox hides compose before the next draw without a delayed scan");
- inboxPage.setVisibility(View.VISIBLE);root.removeView(conversationPage);InboxMd3.frame();ck(fab.isShown(),"returning to inbox restores its own button");
+ ck(root.indexOfChild(inboxPage)<root.indexOfChild(conversationPage),\"a newly opened conversation covers the entire inbox\");
+ inboxPage.setVisibility(View.GONE);InboxMd3.frame();
+ inboxPage.setVisibility(View.VISIBLE);root.removeView(conversationPage);InboxMd3.frame();
  int views=filters.getChildCount();for(int i=0;i<8;i++)InboxMd3.list(list,true);ck(filters.getChildCount()==views&&list.getChildCount()==6,"repeated layout creates no duplicate headers or rows");
  InboxMd3.folder(main,true);ck(InboxMd3.nativeInk(mainLabel)==0xff9988ff,"chip painting preserves native selection signal");
  ck(count.getLayoutParams().height==18&&((LinearLayout.LayoutParams)count.getLayoutParams()).gravity==Gravity.CENTER_VERTICAL&&!count.getIncludeFontPadding(),"folder counter has a compact centred box");
@@ -152,7 +152,7 @@ public static void main(String[] args){
  ck(cell.getLayoutParams().width==104&&cell.getLayoutParams().height==150,"self story cell is not narrowed or shortened");
  ck(note.getScaleY()==1&&note.getTranslationY()==0&&caption.getTranslationY()==0,"native notes and captions keep their layout");
  caption.getLayoutParams().height=26;InboxMd3.refresh();ck(caption.getLayoutParams().height==26,"native larger text measurement is preserved");
- ProfileLayout.shown=false;InboxMd3.refresh();ck(fab.getVisibility()==View.GONE,"offscreen cached inbox cannot overlay the profile or feed");ProfileLayout.shown=true;
+ ProfileLayout.shown=false;InboxMd3.refresh();ProfileLayout.shown=true;
  // A recycled notification row must regain its original dimensions and opacity.
  ((TextView)followers.findViewById(id("nhq"))).setText("another native row");((TextView)followers.findViewById(id("brn"))).setText("Unknown type");
  InboxMd3.refresh();ck(followers.getLayoutParams().height==72&&followers.getAlpha()==1,"rebound row is restored instead of left hidden");

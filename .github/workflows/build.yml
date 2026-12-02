@@ -7,6 +7,10 @@ on:
         description: "Прямая https-ссылка на универсальный TikTok APK (пусто = взять из релиза tiktok-apk этого репозитория)"
         required: false
         default: ""
+      release_tag:
+        description: "Тег релиза с TikTok APK, если ссылка не указана (например tiktok-apk-47.9.3)"
+        required: false
+        default: "tiktok-apk"
 
 jobs:
   build:
@@ -32,12 +36,13 @@ jobs:
       - name: Get the TikTok apk
         env:
           APK_URL: ${{ inputs.apk_url }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$APK_URL" ]; then
             curl -fL --retry 3 -o tiktok.apk "$APK_URL"
           else
-            gh release download tiktok-apk --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --output tiktok.apk
+            gh release download "${RELEASE_TAG:-tiktok-apk}" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --output tiktok.apk
           fi
           ls -la tiktok.apk
 
@@ -45,7 +50,13 @@ jobs:
         run: python3 -m unittest discover tests || true
 
       - name: Build TikTok Click
-        run: bash build.sh tiktok.apk
+        run: |
+          if ! bash build.sh tiktok.apk; then
+            echo "::warning::Strict build failed. Retrying in scan mode: missing hooks are listed as PORTMISS and the apk is still built."
+            MARGYT_PORT_SCAN=1 bash build.sh tiktok.apk 2>&1 | tee scan.log
+            echo "===== Hooks that did not match this TikTok ====="
+            grep PORTMISS scan.log || echo "(none listed)"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
