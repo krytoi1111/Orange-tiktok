@@ -6,5 +6,5 @@ File: liquidglass/src/main/java/com/example/liquidglass/GlassLensRenderer.kt
 License: MIT (full upstream notice in LICENSE).
 
 GlassShader.java adapts LENS_AGSL to a Java string. GlassOptics supplies uniforms
-and a shared, bounded backdrop for MargyT's existing Android Views. The original
+and a shared, bounded backdrop for TikTok Click's existing Android Views. The original
 Kotlin library, Compose, native libraries and Android resources are not bundled.

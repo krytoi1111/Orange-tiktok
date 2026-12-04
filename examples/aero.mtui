@@ -1,7 +1,7 @@
 {
   "mtui": 1,
   "name": "Aero",
-  "author": "narezany",
+  "author": "healboon",
   "description": "Стекло помягче: крупные скругления, сильнее размытие, почти без радуги по краю, переключатели как во Fluent.",
   "base": "glass",
   "controls": "fluent",

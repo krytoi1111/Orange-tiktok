@@ -1,11 +1,11 @@
-# MargyT plugins
+# TikTok Click plugins
 
 A plugin is code that runs inside TikTok, in the same process the app does,
 loaded by the mod when the app starts.
 
-Margy's plugins are Python. These are not, and the reason is repacking rather
-than taste. Margy is a fork: it builds its own apk, so a Python runtime goes in
-at build time. MargyT edits an apk somebody else built — carrying CPython's
+TTClick's plugins are Python. These are not, and the reason is repacking rather
+than taste. TTClick is a fork: it builds its own apk, so a Python runtime goes in
+at build time. TikTok Click edits an apk somebody else built — carrying CPython's
 native libraries and its standard library into a 340 MB archive whose alignment
 is not ours to decide is a different project with a doubtful ending.
 `DexClassLoader` is an ordinary Android API that costs nothing and needs no
@@ -26,7 +26,7 @@ This is written the same way in the settings screen, so nobody finds out later.
 An ordinary zip renamed to `.mtp`:
 
 ```
-margyt.hello.mtp
+ttclick.hello.mtp
 ├── manifest.json   required
 ├── classes.dex     required
 └── icon.png        optional
@@ -40,14 +40,14 @@ Without one the list draws a dot in the accent colour.
 
 ```json
 {
-  "id": "margyt.hello",
+  "id": "ttclick.hello",
   "name": "Hello",
   "name_ru": "Привет",
   "version": "1.0",
-  "author": "narezany",
+  "author": "healboon",
   "description": "Writes a line in the mod's diary every time TikTok starts.",
   "description_ru": "Пишет строку в журнал мода при каждом запуске TikTok.",
-  "entry": "cat.narezany.hello.Hello",
+  "entry": "cat.healboon.hello.Hello",
   "min_api": 1
 }
 ```
@@ -58,27 +58,27 @@ Without one the list draws a dot in the accent colour.
 | `name` | The name in the list. Required. |
 | `version` | A string, shown next to the name. Required. |
 | `author` | Who wrote it. Required. |
-| `entry` | The class that extends `MargyPlugin`, in full. Required. |
+| `entry` | The class that extends `TTClickPlugin`, in full. Required. |
 | `description` | A line or two: what it does. |
 | `min_api` | The oldest plugin api the plugin works with. The loader refuses a plugin that wants a newer one, with a reason rather than a crash. Defaults to 1. |
 | `name_ru`, `description_uk`, … | The same field in another language. The app takes the one matching the phone's language and falls back to the plain field. |
 
 ## The plugin itself
 
-Extend `MargyPlugin` and override what you care about. Everything has a body
+Extend `TTClickPlugin` and override what you care about. Everything has a body
 that does nothing, so a plugin that only wants one hook writes one method, and
 hooks added in later versions of the mod do not break it.
 
 ```java
-package cat.narezany.hello;
+package cat.healboon.hello;
 
 import android.content.Context;
-import cat.narezany.margyt.plugin.MargyPlugin;
+import cat.healboon.ttclick.plugin.TTClickPlugin;
 
-public final class Hello extends MargyPlugin {
+public final class Hello extends TTClickPlugin {
     @Override
     public void onStart(Context context) {
-        margyt().log("hello");
+        ttclick().log("hello");
     }
 }
 ```
@@ -107,7 +107,7 @@ throw the same exception on every frame either.
 
 ### What the mod hands you
 
-`margyt()` returns a `PluginContext`:
+`ttclick()` returns a `PluginContext`:
 
 | | |
 |---|---|
@@ -123,17 +123,17 @@ There is no hooking of TikTok's own methods at runtime. Without root there is
 no Xposed, and the app's own code is obfuscated and rewritten between releases;
 the hooks above are the ones the mod can promise to still mean the same thing
 next month. If you need one that is not here, the honest route is a patch to
-`margyt/dexpatch.py` that adds a call site, and a hook next to these — open an
+`ttclick/dexpatch.py` that adds a call site, and a hook next to these — open an
 issue rather than reaching in with reflection that will break.
 
 ## Building one
 
 ```bash
-python3 -m margyt.plugin examples/hello
+python3 -m ttclick.plugin examples/hello
 ```
 
 That compiles `java/` against `android.jar` and the plugin api, dexes it, and
-writes `margyt.hello.mtp` next to the manifest. It needs a JDK and Python 3 and
+writes `ttclick.hello.mtp` next to the manifest. It needs a JDK and Python 3 and
 nothing else: the toolchain is the same pinned one `build.sh` downloads into
 `tools/`, so whichever you run first fetches it.
 
@@ -149,12 +149,12 @@ examples/hello/
 ├── manifest.json
 ├── icon.png                     optional
 └── java/
-    └── cat/narezany/hello/Hello.java
+    └── cat/healboon/hello/Hello.java
 ```
 
 ## Installing one
 
-**Settings and privacy → MargyT → Plugins → Install a plugin**, and pick the
+**Settings and privacy → TikTok Click → Plugins → Install a plugin**, and pick the
 `.mtp`. It is unpacked into the app's own files, so no storage permission is
 involved and the picker is the only way in.
 
@@ -164,12 +164,12 @@ restarted, which is why the mod asks for one. Hold a row to remove a plugin.
 
 ## Versions
 
-`MargyPlugin.API` is the plugin api version, and it goes up whenever a hook
+`TTClickPlugin.API` is the plugin api version, and it goes up whenever a hook
 changes shape. A plugin declares the oldest it works with as `min_api`, and the
 loader refuses anything newer than it knows rather than calling a hook that no
 longer means what the plugin thought.
 
-| api | MargyT | What changed |
+| api | TikTok Click | What changed |
 |---|---|---|
 | 1 | 0.4 | The first one: start, the three activity hooks, colour, region. |
 
@@ -217,12 +217,12 @@ Text on its way into a view.
 ## Putting something on the screen
 
 ```java
-margyt().addSettingsRow("Title", "the line under it", () -> { ... });
-margyt().showWindow("Title", "A sentence.");
-margyt().offer("Do the thing", () -> { ... });
-margyt().progress("Working", 40);
-margyt().progressGone();
-Activity now = margyt().screen();
+ttclick().addSettingsRow("Title", "the line under it", () -> { ... });
+ttclick().showWindow("Title", "A sentence.");
+ttclick().offer("Do the thing", () -> { ... });
+ttclick().progress("Working", 40);
+ttclick().progressGone();
+Activity now = ttclick().screen();
 ```
 
 `addSettingsRow` puts a row in the mod's own settings under the plugin's
@@ -240,8 +240,8 @@ an ordinary `Intent` if it really does want a screen from another app.
 ## Off the main thread
 
 ```java
-margyt().away("fetching", () -> {
-    byte[] raw = margyt().fetch("https://example.invalid/thing.json");
+ttclick().away("fetching", () -> {
+    byte[] raw = ttclick().fetch("https://example.invalid/thing.json");
 });
 ```
 
@@ -272,17 +272,9 @@ Additive API; old plugins do not need recompilation. Use `min_api: 4` if your pl
 
 ```java
 @Override public void onAccountChanged(String uid) {
-    boolean enabled = margyt().accountPrefs().getBoolean("enabled", false);
-    margyt().log("account preferences loaded: " + enabled);
+    boolean enabled = ttclick().accountPrefs().getBoolean("enabled", false);
+    ttclick().log("account preferences loaded: " + enabled);
 }
 ```
 
 Registered setting rows still use `prefs()` for backward compatibility. A plugin may use `accountPrefs()` for its own account-specific interface and state.
-
-## Letting an agent write one
-
-[MargyCode](https://margy.narez.xyz/app/109), an AI client for the same phone, can write plugins and try them on the running app. Connect the two in **MargyCode → Settings → Plugins for MargyT**; MargyT asks whether to let it in, and shows what that means. It's undone with one row under **Plugins** in the mod's settings.
-
-Once they're paired, a small server runs inside TikTok on 127.0.0.1, answering only to the key handed over when pairing. Through it the agent installs a plugin and starts it, reads the diary, looks at the views on the screen, searches TikTok's classes and taps. The building happens on the MargyCode side: ecj and d8 run on the phone, with no computer involved.
-
-The agent gets what a plugin gets, which is everything TikTok has. Connect it only if you trust the model you work with.

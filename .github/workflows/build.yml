@@ -53,7 +53,7 @@ jobs:
         run: |
           if ! bash build.sh tiktok.apk; then
             echo "::warning::Strict build failed. Retrying in scan mode: missing hooks are listed as PORTMISS and the apk is still built."
-            MARGYT_PORT_SCAN=1 bash build.sh tiktok.apk 2>&1 | tee scan.log
+            TTCLICK_PORT_SCAN=1 bash build.sh tiktok.apk 2>&1 | tee scan.log
             echo "===== Hooks that did not match this TikTok ====="
             grep PORTMISS scan.log || echo "(none listed)"
           fi

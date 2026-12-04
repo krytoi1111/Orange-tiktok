@@ -272,7 +272,7 @@ def _sided(sides, around):
 
 
 def _reach(shape, around):
-    """MargyT's AvatarShape.reach: how far a shape reaches in a direction, up is zero."""
+    """TikTok Click's AvatarShape.reach: how far a shape reaches in a direction, up is zero."""
     if shape == "cookie": return 0.92 + 0.08 * np.cos(9 * around)
     if shape == "clover": return 0.84 + 0.16 * np.cos(4 * around + np.pi)
     if shape == "burst": return 0.90 + 0.10 * np.cos(12 * around)
@@ -318,7 +318,7 @@ def shape_outline(shape):
 
 
 def shape_distance(shape, x, y, radius):
-    """How far each point is outside the avatar's edge (negative inside), for MargyT's avatar shapes."""
+    """How far each point is outside the avatar's edge (negative inside), for TikTok Click's avatar shapes."""
     if shape == "circle":
         return np.sqrt(x * x + y * y) - radius
     outline = shape_outline(shape) * radius

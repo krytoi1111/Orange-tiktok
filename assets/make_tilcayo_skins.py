@@ -4,7 +4,7 @@
     python3 assets/make_tilcayo_skins.py   ->  assets/tilcayo_run_alien.png, _gold.png, _crown.png
 
 alien: green all over, two antennas with glowing tips; gold: a yellow-to-orange gradient map, for
-those who supported MargyT; crown: the owner's crown (server/icons/frame_owner.png) on its head.
+those who supported TikTok Click; crown: the owner's crown (server/icons/frame_owner.png) on its head.
 Same size as tilcayo_run.png; drawn four times larger and brought down, for clean edges.
 """
 import os

@@ -113,28 +113,28 @@ STUBS.update({
  public ImageView(android.content.Context c){super(c);}public void setImageDrawable(android.graphics.drawable.Drawable d){image=d;}
  public android.graphics.drawable.Drawable getDrawable(){return image;}public void setScaleType(ScaleType s){}public void setColorFilter(int c,android.graphics.PorterDuff.Mode m){}
 }''',
-    'cat/narezany/margyt/Md3.java': '''package cat.narezany.margyt;class Md3{static int page=0xfff2edf7;
+    'cat/healboon/ttclick/Md3.java': '''package cat.healboon.ttclick;class Md3{static int page=0xfff2edf7;
  static int behind(android.view.View v){return page;}static int ink(int fill){return NavBar.bright(fill)<.5f?-1:0xff161823;}}
 ''',
-    'cat/narezany/margyt/NavBar.java': '''package cat.narezany.margyt;class NavBar{
+    'cat/healboon/ttclick/NavBar.java': '''package cat.healboon.ttclick;class NavBar{
  static float bright(int c){return (((c>>16)&255)*299+((c>>8)&255)*587+(c&255)*114)/255000f;}
  static int mix(int a,int b,float f){int c=0xff000000;for(int shift=0;shift<=16;shift+=8)c|=Math.round(((a>>shift)&255)*(1-f)+((b>>shift)&255)*f)<<shift;return c;}}
 ''',
-    'cat/narezany/margyt/Accent.java': 'package cat.narezany.margyt;class Accent{static int colour(){return 0xff978fc3;}}',
-    'cat/narezany/margyt/Fonts.java': 'package cat.narezany.margyt;class Fonts{static void apply(android.widget.TextView v){}}',
-    'cat/narezany/margyt/Motion.java': 'package cat.narezany.margyt;class Motion{static void press(android.view.View v){v.setBackground(new android.graphics.drawable.RippleDrawable(v.getBackground()));}}',
-    'cat/narezany/margyt/Local.java': 'package cat.narezany.margyt;class Local{static String of(String s){return s;}}',
-    'cat/narezany/margyt/SettingsGlyph.java': 'package cat.narezany.margyt;class SettingsGlyph{static android.graphics.drawable.Drawable make(String s,int c){return new android.graphics.drawable.Drawable();}}',
-    'cat/narezany/margyt/Diary.java': 'package cat.narezany.margyt;class Diary{static void note(String s){throw new AssertionError(s);}static void detail(String s){throw new AssertionError(s);}}',
-    'cat/narezany/margyt/Popup.java': 'package cat.narezany.margyt;class Popup{static String title;static void show(android.view.View v,String t,String b,String k,android.graphics.drawable.Drawable d){title=t;}}',
-    'cat/narezany/margyt/ProfileVerdict.java': 'package cat.narezany.margyt;class ProfileVerdict{static boolean plate(android.view.View v){return v.getTag(42)!=null;}}',
+    'cat/healboon/ttclick/Accent.java': 'package cat.healboon.ttclick;class Accent{static int colour(){return 0xff978fc3;}}',
+    'cat/healboon/ttclick/Fonts.java': 'package cat.healboon.ttclick;class Fonts{static void apply(android.widget.TextView v){}}',
+    'cat/healboon/ttclick/Motion.java': 'package cat.healboon.ttclick;class Motion{static void press(android.view.View v){v.setBackground(new android.graphics.drawable.RippleDrawable(v.getBackground()));}}',
+    'cat/healboon/ttclick/Local.java': 'package cat.healboon.ttclick;class Local{static String of(String s){return s;}}',
+    'cat/healboon/ttclick/SettingsGlyph.java': 'package cat.healboon.ttclick;class SettingsGlyph{static android.graphics.drawable.Drawable make(String s,int c){return new android.graphics.drawable.Drawable();}}',
+    'cat/healboon/ttclick/Diary.java': 'package cat.healboon.ttclick;class Diary{static void note(String s){throw new AssertionError(s);}static void detail(String s){throw new AssertionError(s);}}',
+    'cat/healboon/ttclick/Popup.java': 'package cat.healboon.ttclick;class Popup{static String title;static void show(android.view.View v,String t,String b,String k,android.graphics.drawable.Drawable d){title=t;}}',
+    'cat/healboon/ttclick/ProfileVerdict.java': 'package cat.healboon.ttclick;class ProfileVerdict{static boolean plate(android.view.View v){return v.getTag(42)!=null;}}',
 })
 for name in ['bio.container.ProfileHeaderBioComponent', 'advancedfeature.assemble.ProfileHeaderAdvancedFeatureComponent']:
     full = 'com.ss.android.ugc.profile.platform.business.header.business.' + name
     package, simple = full.rsplit('.', 1)
     STUBS[full.replace('.', '/') + '.java'] = f'package {package};public class {simple}{{}}'
 
-STUBS['cat/narezany/margyt/Check.java'] = '''package cat.narezany.margyt;
+STUBS['cat/healboon/ttclick/Check.java'] = '''package cat.healboon.ttclick;
 import android.view.*;import android.widget.*;import android.graphics.drawable.*;
 public class Check{
  static android.content.Context c=new android.content.Context();
@@ -206,8 +206,8 @@ class ProfileMd3RuntimeTest(unittest.TestCase):
     def test_late_components_native_indices_themes_and_restoration(self):
         sources = dict(STUBS)
         for name in ['ProfileHead', 'ProfileMd3', 'ProfileParts', 'ProfileChips']:
-            sources[f'cat/narezany/margyt/{name}.java'] = (
-                ROOT / f'inject/java/cat/narezany/margyt/{name}.java').read_text()
+            sources[f'cat/healboon/ttclick/{name}.java'] = (
+                ROOT / f'inject/java/cat/healboon/ttclick/{name}.java').read_text()
         with tempfile.TemporaryDirectory() as directory:
             files = []
             for name, content in sources.items():
@@ -217,5 +217,5 @@ class ProfileMd3RuntimeTest(unittest.TestCase):
                 files.append(str(path))
             result = subprocess.run(['javac', '-d', directory, *files], capture_output=True, text=True)
             self.assertEqual(0, result.returncode, result.stderr)
-            result = subprocess.run(['java', '-cp', directory, 'cat.narezany.margyt.Check'], capture_output=True, text=True)
+            result = subprocess.run(['java', '-cp', directory, 'cat.healboon.ttclick.Check'], capture_output=True, text=True)
             self.assertEqual(0, result.returncode, result.stderr)

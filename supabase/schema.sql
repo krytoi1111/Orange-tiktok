@@ -67,7 +67,9 @@ create index if not exists reports_created_idx on public.reports (created_at des
 
 insert into public.badge (id, title, text, button, image, sort) values
   ('developer', 'Разработчик', 'Разработчик TikTok Click', '', 'builtin:developer', 0),
-  ('sponsor',   'Спонсор',     'Спонсор TikTok Click',     '', 'builtin:sponsor',   1)
+  ('sponsor',   'Спонсор',     'Спонсор TikTok Click',     '', 'builtin:sponsor',   1),
+  ('first',     'Первый пользователь', 'Первый пользователь! Этот аккаунт поддержал и скачал TikTok Click', '', 'builtin:first', 2),
+  ('fake',      'Чорт', 'Делает оскорбительные видео про мод, выдаёт себя за разработчика или распространяет фейковую информацию о TikTok Click.', '', 'builtin:fake', 3)
 on conflict (id) do nothing;
 
 -- ПОСЛЕ создания своего пользователя в Authentication -> Users:

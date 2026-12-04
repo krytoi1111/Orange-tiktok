@@ -1,4 +1,4 @@
-"""The birthday icon for 2.3.1 (Birthday Bash): MargyT's mint note in a burst of confetti.
+"""The birthday icon for 2.3.1 (Birthday Bash): TikTok Click's mint note in a burst of confetti.
 
 Writes icons/party/{background,foreground,full,monochrome}.png at 1024 px, in the 108-unit adaptive-icon square:
 the background is the mint, the note keeps its own place, the confetti stays inside the middle 72 units a launcher
@@ -56,7 +56,7 @@ KINDS = ["strip", "dot", "square", "triangle", "star", "curl", "squiggle"]
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    glyph = Image.open(os.path.join(ROOT, "icon_out", "margyt-1024-glyph.png")).convert("RGBA")
+    glyph = Image.open(os.path.join(ROOT, "icon_out", "ttclick-1024-glyph.png")).convert("RGBA")
     # a little smaller than the plain icon's, so the confetti has room round it
     k = 0.86
     note = Image.new("RGBA", (S, S), (0, 0, 0, 0))

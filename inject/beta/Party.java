@@ -1,4 +1,4 @@
-package cat.narezany.margyt;
+package cat.healboon.ttclick;
 
 import android.app.Activity;
 import android.content.Context;

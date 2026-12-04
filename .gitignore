@@ -21,9 +21,9 @@ __pycache__/
 *.pyc
 tools/jadx/
 
-# Margy Helper's provider credential and private chat memory.
+# TTClick Helper's provider credential and private chat memory.
 /server/elisart.key
-/server/margyai.db*
+/server/ttclickai.db*
 
 CLAUDE.md
 CLAUDE.local.md

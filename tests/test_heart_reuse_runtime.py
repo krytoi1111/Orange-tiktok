@@ -6,10 +6,10 @@ import tempfile
 import unittest
 
 from test_features_024_runtime import STUBS
-from margyt import dexpatch
+from ttclick import dexpatch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-HARNESS = r'''package cat.narezany.margyt;
+HARNESS = r'''package cat.healboon.ttclick;
 import android.view.View;import android.widget.ImageView;import android.animation.ValueAnimator;
 public class HeartReuseCheck{
  static void ck(boolean value,String message){if(!value)throw new AssertionError(message);}
@@ -45,8 +45,8 @@ class HeartReuseRuntimeTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which('javac') and shutil.which('java'), 'JDK required')
     def test_pool_reuse_cancellation_and_missing_target(self):
         sources = dict(STUBS)
-        sources['cat/narezany/margyt/Heart.java'] = (ROOT / 'inject/java/cat/narezany/margyt/Heart.java').read_text()
-        sources['cat/narezany/margyt/HeartReuseCheck.java'] = HARNESS
+        sources['cat/healboon/ttclick/Heart.java'] = (ROOT / 'inject/java/cat/healboon/ttclick/Heart.java').read_text()
+        sources['cat/healboon/ttclick/HeartReuseCheck.java'] = HARNESS
         with tempfile.TemporaryDirectory() as folder:
             paths = []
             for name, content in sources.items():
@@ -56,7 +56,7 @@ class HeartReuseRuntimeTest(unittest.TestCase):
                 paths.append(str(path))
             built = subprocess.run(['javac', '-d', folder, *paths], capture_output=True, text=True)
             self.assertEqual(0, built.returncode, built.stderr)
-            ran = subprocess.run(['java', '-cp', folder, 'cat.narezany.margyt.HeartReuseCheck'], capture_output=True, text=True)
+            ran = subprocess.run(['java', '-cp', folder, 'cat.healboon.ttclick.HeartReuseCheck'], capture_output=True, text=True)
             self.assertEqual(0, ran.returncode, ran.stderr)
 
     def test_native_setup_hook_is_once_per_use_and_idempotent(self):
@@ -82,4 +82,4 @@ class HeartReuseRuntimeTest(unittest.TestCase):
             self.assertLess(patched.index(marker), patched.index('const/4 p1'))
             self.assertEqual({}, dexpatch.rewrite_anchored(folder))
             self.assertEqual(patched, path.read_text())
-            self.assertIn('Lcat/narezany/margyt/' + marker, dexpatch.rewrite_targets())
+            self.assertIn('Lcat/healboon/ttclick/' + marker, dexpatch.rewrite_targets())
