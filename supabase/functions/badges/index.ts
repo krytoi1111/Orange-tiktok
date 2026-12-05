@@ -8,11 +8,14 @@ Deno.serve(async () => {
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, // есть в Edge Functions по умолчанию, в приложение не попадает
   );
-  const [badges, held, notice] = await Promise.all([
+  const [badges, held, notice, looks] = await Promise.all([
     sb.from("badge").select("id,title,text,button,colour,image").order("sort"),
     sb.from("held").select("badge_id,uid"),
     sb.from("notice").select("update_on,title,text,link").eq("id", 1).maybeSingle(),
+    sb.from("gradients").select("uid,colours"),
   ]);
+  const gradients: Record<string, string[]> = {};
+  for (const g of looks.data ?? []) gradients[g.uid] = g.colours;
   if (badges.error || held.error) {
     return new Response(JSON.stringify({ error: "db" }), { status: 500 });
   }
@@ -22,6 +25,7 @@ Deno.serve(async () => {
   const body = {
     badges: (badges.data ?? []).map((b) => ({ ...b, users: users[b.id] ?? [] })),
     verdicts: {},
+    gradients,
     update: {
       on: notice.data?.update_on ?? false,
       title: notice.data?.title ?? "Вышло новое обновление",

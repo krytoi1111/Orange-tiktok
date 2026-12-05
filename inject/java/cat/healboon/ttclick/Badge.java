@@ -370,6 +370,13 @@ public final class Badge {
             // not yet looked at.
             SpannableStringBuilder out = new SpannableStringBuilder(text);
             boolean drew = false;
+            // two badges at full size; more than two shrink a step each so the name still has room
+            int marks = 0;
+            for (int k = 0; k < out.length(); k++) {
+                char m = out.charAt(k);
+                if (Badges.isMark(m) && Badges.byMark(m) != null) marks++;
+            }
+            float scale = marks <= 2 ? 1f : marks == 3 ? 0.75f : marks == 4 ? 0.6f : 0.5f;
             int[] gradient = null;
             for (int i = out.length() - 1; i >= 0; i--) {
                 char c = out.charAt(i);
@@ -380,7 +387,7 @@ public final class Badge {
                 }
                 if (!Badges.isMark(c)) continue;
                 Badges.Badge badge = Badges.byMark(c);
-                Drawable picture = badge == null ? null : picture(view, badge);
+                Drawable picture = badge == null ? null : picture(view, badge, scale);
                 if (picture == null) {
                     out.delete(i, i + 1);
                     continue;
@@ -455,7 +462,7 @@ public final class Badge {
     }
 
     /** Sized to the text it sits in, so it matches whatever draws it. */
-    private static Drawable picture(TextView view, Badges.Badge badge) {
+    private static Drawable picture(TextView view, Badges.Badge badge, float scale) {
         Bitmap bitmap = badge.image.length() == 0
                 ? null : Badges.picture(view.getContext(), badge.image);
 
@@ -474,6 +481,7 @@ public final class Badge {
 
         int size = Math.round(view.getTextSize());
         if (size <= 0) size = Math.round(14 * view.getResources().getDisplayMetrics().density);
+        size = Math.max(1, Math.round(size * scale));
 
         // as wide as it is tall only if the drawing is. Trimming a badge to
         // its content leaves a picture of whatever shape that content is --

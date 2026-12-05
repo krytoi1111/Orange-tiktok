@@ -65,6 +65,15 @@ drop policy if exists reports_admin on public.reports;
 create policy reports_admin on public.reports for all using (public.is_admin()) with check (public.is_admin());
 create index if not exists reports_created_idx on public.reports (created_at desc);
 
+create table if not exists public.gradients (
+  uid        text primary key check (uid ~ '^[0-9]{10,25}$'),
+  colours    jsonb not null,                       -- ["FF8A00","FFD400", ...]
+  updated_at timestamptz not null default now()
+);
+alter table public.gradients enable row level security;
+drop policy if exists gradients_admin on public.gradients;
+create policy gradients_admin on public.gradients for all using (public.is_admin()) with check (public.is_admin());
+
 insert into public.badge (id, title, text, button, image, sort) values
   ('developer', 'Разработчик', 'Разработчик TikTok Click', '', 'builtin:developer', 0),
   ('sponsor',   'Спонсор',     'Спонсор TikTok Click',     '', 'builtin:sponsor',   1),

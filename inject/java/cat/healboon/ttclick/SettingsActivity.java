@@ -1624,6 +1624,7 @@ public class SettingsActivity extends Activity {
     private static boolean supporter() {
         try {
             if (Mine.holds(Tester.SUPPORTER)) return true;
+            if (AdminPanel.owner()) return true;   // the developers have every perk
             Badges.Badge[] worn = Badges.of(Account.id());
             if (worn != null) for (Badges.Badge one : worn) if (one != null && Tester.SUPPORTER.equals(one.id)) return true;
         } catch (Throwable ignored) {}
@@ -3488,21 +3489,6 @@ public class SettingsActivity extends Activity {
             if (which.equals(Launcher.chosen())) chosen = tile;
             strip.addView(tile);
         }
-        // the icons from before 2.1.0, only for whoever had the mod then
-        if (Launcher.legacyOffered()) {
-            TextView legacy = new TextView(this);
-            legacy.setText(Text.ICON_LEGACY);
-            legacy.setTextColor(accentInk());
-            M3Type.titleSmall(legacy);
-            legacy.setGravity(Gravity.CENTER);
-            legacy.setPadding(dp(14), 0, dp(6), dp(22));
-            strip.addView(legacy, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            for (String which : Launcher.LEGACY) {
-                View tile = iconTile(which, frames, named);
-                if (which.equals(Launcher.chosen())) chosen = tile;
-                strip.addView(tile);
-            }
-        }
         android.widget.HorizontalScrollView scroll = carousel(strip);
         box.addView(scroll);
         centre(scroll, chosen);
@@ -4149,7 +4135,6 @@ public class SettingsActivity extends Activity {
         panel.primary(Local.of("Создать из кнопок"),()->ScriptPlugins.edit(this,ScriptPlugins.SAMPLE,this::rebuild));
         panel.quiet(Local.of("Вставить JSON"),()->ScriptPlugins.edit(this,"",this::rebuild));
         panel.quiet(Local.of("Установить файл .mtp"),this::pickPlugin);
-        panel.quiet(Local.of("Магазин"),()->startActivity(new Intent(this,StoreActivity.class)));
         panel.quiet(Local.of("Документация"),()->startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(DOCS_PLUGINS))));
         panel.quiet(Text.CLOSE,null);panel.show();
     }

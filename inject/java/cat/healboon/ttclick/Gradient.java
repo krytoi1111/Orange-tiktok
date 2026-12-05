@@ -52,7 +52,7 @@ public final class Gradient {
     public static void save(final List<Integer> colours, final Said then) {
         final String uid = Account.id();
         final String token = Mine.token();
-        if (uid == null || token.length() == 0) {
+        if (uid == null) {
             if (then != null) then.said(false, Mine.PROVE);
             return;
         }
@@ -87,7 +87,7 @@ public final class Gradient {
     public static void drop(final Said then) {
         final String uid = Account.id();
         final String token = Mine.token();
-        if (uid == null || token.length() == 0) {
+        if (uid == null) {
             if (then != null) then.said(false, Mine.PROVE);
             return;
         }

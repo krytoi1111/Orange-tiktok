@@ -26,7 +26,7 @@ import java.util.List;
 public final class Tester {
 
     /** The badge that makes a test build yours. */
-    static final String SUPPORTER = "supporter";
+    static final String SUPPORTER = "sponsor";
 
     /** Faint enough to disappear into a video, solid enough to survive a jpeg. */
     private static final int INK = 0x14FFFFFF;

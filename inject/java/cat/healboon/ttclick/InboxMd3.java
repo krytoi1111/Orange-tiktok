@@ -103,6 +103,7 @@ final class InboxMd3 {
                 if(session.fab!=null)session.fab.setVisibility(View.GONE);
                 continue;
             }
+            try { session.topRules(list.getRootView()); } catch (Throwable ignored) {}
             Header header=session.header;
             if((header!=null&&header.panel.getParent()!=header.row.get())
                     ||(session.fab!=null&&session.fab.getParent()!=session.composeHost(list)))session.update();
@@ -346,6 +347,21 @@ final class InboxMd3 {
             View bar = named(root, "lej"), group = named(bar, "ld1"), add = named(bar, "fnj"), search = named(bar, "kvx");
             if (!(bar instanceof RelativeLayout) || group == null || add == null || search == null) return;
             text(named(group, "title"), 28, ink, true);
+            topRules(group, add, search);
+        }
+
+        /**
+         * Only the placing of the heading and the plus button, cheap enough to do before every frame:
+         * TikTok puts the plus back at the left now and then, and for the half second until the next
+         * full pass it sat under "Inbox".
+         */
+        void topRules(View root) {
+            View bar = named(root, "lej"), group = named(bar, "ld1"), add = named(bar, "fnj"), search = named(bar, "kvx");
+            if (!(bar instanceof RelativeLayout) || group == null || add == null || search == null) return;
+            topRules(group, add, search);
+        }
+
+        private void topRules(View group, View add, View search) {
             if (group.getLayoutParams() instanceof RelativeLayout.LayoutParams) {
                 Saved saved = keep(group);
                 if (saved.rules == null) saved.rules = ((RelativeLayout.LayoutParams) group.getLayoutParams()).getRules().clone();
